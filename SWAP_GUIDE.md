@@ -27,3 +27,18 @@ Run:
 git checkout daniel/stand-in -- src/piano/daniel artifacts/splits.json
 python -m pytest tests/contract -q
 ```
+
+## Hussain pipeline swap
+
+Hussain's implementation must live in `src/piano/hussain/` and expose the metrics and
+`ConvBranch` contract from `CONTRACT.md`.
+
+Hussain pushes branch `hussain/real`, then I run:
+
+```bash
+scripts/swap_in_hussain.sh hussain/real
+```
+
+The script requires a clean worktree, swaps `src/piano/hussain/` and
+`artifacts/hussain/`, runs the Hussain contract tests, prints `STAND_IN`, and reminds me to
+re-run `make all`.
