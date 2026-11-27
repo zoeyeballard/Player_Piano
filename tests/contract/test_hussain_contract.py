@@ -28,7 +28,7 @@ def test_metrics_hand_computed():
 
 def test_mean_predictor_uses_train_mean():
     result = mean_predictor_baseline([1.0, 1.0, 1.0], [3.0, 5.0])
-    assert result["rmse"] == 3.0
+    assert result["rmse"] == pytest.approx(np.sqrt(10))
     assert result["mae"] == 3.0
 
 
