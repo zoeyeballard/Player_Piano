@@ -49,7 +49,8 @@ def run_lr_sweep():
 
     mean_curve = selected_curves["val_rmse"].mean(axis=(0, 1))
     kernel = np.ones(5, dtype=np.float64) / 5
-    smoothed = np.convolve(mean_curve, kernel, mode="same")
+    padded = np.pad(mean_curve, (2, 2), mode="edge")
+    smoothed = np.convolve(padded, kernel, mode="valid")
     threshold = best_rmse * 1.005
     flat_indices = np.flatnonzero(smoothed <= threshold)
     flat_range = (
@@ -65,7 +66,8 @@ def run_lr_sweep():
     fig, ax = plt.subplots(figsize=(9, 6))
     for lr in learning_rates:
         curve = all_curves[lr]["val_rmse"].mean(axis=(0, 1))
-        smooth = np.convolve(curve, np.ones(5) / 5, mode="same")
+        padded_curve = np.pad(curve, (2, 2), mode="edge")
+        smooth = np.convolve(padded_curve, np.ones(5) / 5, mode="valid")
         ax.plot(np.arange(1, len(smooth) + 1), smooth, label=f"{lr:g}")
     ax.axhline(mean_baseline, color="black", linestyle="--", label="mean predictor")
     ax.axvline(best_epoch, color="red", linestyle=":", label=f"best epoch {best_epoch}")

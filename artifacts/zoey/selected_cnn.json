@@ -22,7 +22,7 @@
   ],
   "flat_region": [
     1,
-    1
+    7
   ],
-  "best_smoothed_val_rmse": 0.14855627675710636
+  "best_smoothed_val_rmse": 0.24756106507171372
 }

@@ -123,6 +123,9 @@ def best_epoch_from_curves(curves, smooth=5) -> tuple[int, float]:
     mean_curve = val.mean(axis=(0, 1))
     width = max(1, min(int(smooth), len(mean_curve)))
     kernel = np.ones(width, dtype=np.float64) / width
-    smoothed = np.convolve(mean_curve, kernel, mode="same")
+    left = width // 2
+    right = width - 1 - left
+    padded = np.pad(mean_curve, (left, right), mode="edge")
+    smoothed = np.convolve(padded, kernel, mode="valid")
     index = int(np.argmin(smoothed))
     return index + 1, float(smoothed[index])
