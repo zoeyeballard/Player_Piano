@@ -37,6 +37,18 @@ def main():
             "print('hussain_STAND_IN:', hussain.STAND_IN)\n"
             "print('split_fingerprint:', splits.fingerprint)"
         ),
+        code(
+            "if RERUN:\n"
+            "    from piano.zoey.svr_search import run_svr_search, run_boundary_extension\n"
+            "    from piano.zoey.lr_sweep import run_lr_sweep\n"
+            "    from piano.zoey.oof_compare import run_oof_comparison\n"
+            "    from piano.zoey.final_fit import fit_final\n"
+            "    run_svr_search()\n"
+            "    run_boundary_extension()\n"
+            "    run_lr_sweep()\n"
+            "    run_oof_comparison()\n"
+            "    fit_final()"
+        ),
         markdown("## Skill correlations"),
         code(
             "from piano.daniel.data import load_clean\n"

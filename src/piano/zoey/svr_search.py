@@ -294,3 +294,4 @@ def run_boundary_extension():
 
 if __name__ == "__main__":
     run_svr_search()
+    run_boundary_extension()

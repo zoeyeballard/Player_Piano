@@ -1,24 +1,27 @@
 PYTHON=.venv/Scripts/python.exe
 
-.PHONY: test svr cnn_tune oof final_fit notebook all
+.PHONY: clean test svr cnn_tune oof final_fit notebook all
+
+clean:
+	@$(PYTHON) scripts/run_timed.py clean -- $(PYTHON) scripts/clean_zoey_artifacts.py
 
 test:
-	@$(PYTHON) -m pytest tests/contract tests/zoey -q
+	@$(PYTHON) scripts/run_timed.py test -- $(PYTHON) -m pytest tests/contract tests/zoey -q
 
 svr:
-	@$(PYTHON) -m piano.zoey.svr_search
+	@$(PYTHON) scripts/run_timed.py svr -- $(PYTHON) -m piano.zoey.svr_search
 
 cnn_tune:
-	@$(PYTHON) -m piano.zoey.lr_sweep
+	@$(PYTHON) scripts/run_timed.py cnn_tune -- $(PYTHON) -m piano.zoey.lr_sweep
 
 oof:
-	@$(PYTHON) -m piano.zoey.oof_compare
+	@$(PYTHON) scripts/run_timed.py oof -- $(PYTHON) -m piano.zoey.oof_compare
 
 final_fit:
-	@$(PYTHON) -m piano.zoey.final_fit
+	@$(PYTHON) scripts/run_timed.py final_fit -- $(PYTHON) -m piano.zoey.final_fit
 
 notebook:
-	@$(PYTHON) scripts/build_zoey_notebook.py
-	@$(PYTHON) -m jupyter nbconvert --execute --to notebook --inplace notebooks/zoey_model_tuning.ipynb
+	@$(PYTHON) scripts/run_timed.py notebook -- $(PYTHON) scripts/run_notebook.py
 
-all: test svr cnn_tune oof final_fit notebook
+all:
+	@$(PYTHON) scripts/run_timed.py all -- $(PYTHON) scripts/run_all.py

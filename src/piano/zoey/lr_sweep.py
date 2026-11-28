@@ -11,6 +11,7 @@ import pandas as pd
 from piano.config import ARTIFACT_DIR, SEED
 from piano.daniel.data import load_clean, load_splits
 from piano.hussain.metrics import mean_predictor_baseline
+from piano.zoey.data_access import fold_features
 from piano.zoey.cnn_tuning import cv_curves, best_epoch_from_curves
 from piano.zoey.piano_net import CNNConfig
 
@@ -59,9 +60,10 @@ def run_lr_sweep():
     )
 
     baseline_rows = []
-    for fold in splits.folds:
-        pass
-    mean_baseline = float(pd.read_json(output_dir / "selected_svr.json")["mean_predictor"]) if False else 0.24761593426561018
+    for fold_i in range(len(splits.folds)):
+        fold = fold_features(df, splits, fold_i, order_mode="clustered")
+        baseline_rows.append(mean_predictor_baseline(fold.train.y, fold.val.y)["rmse"])
+    mean_baseline = float(np.mean(baseline_rows))
 
     fig, ax = plt.subplots(figsize=(9, 6))
     for lr in learning_rates:
