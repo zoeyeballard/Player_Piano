@@ -241,3 +241,10 @@ Then run: `python scripts/final_test_eval.py --confirm-final`. Commit the lock f
 - [ ] `STAND_IN = False` set and stand-in banners removed.
 - [ ] The final results file names which components were stand-ins and carries the split fingerprint and commit.
 - [ ] Claims in the write-up stay inside what the simulated data supports.
+- [ ] `artifacts/zoey/selected_mlp.json` is committed before the final test freeze.
+
+## Update 2a (MLP added)
+
+Zoey has added a preregistered, CV-only decision process for whether the team's designated neural model will be the existing two-branch CNN or an additive feedforward MLP. Read `artifacts/zoey/decision_rule.md` (decision-rule commit `ddee15e6b35843b34e8b71502679112e5f0a04e5`) and `artifacts/zoey/pre_mlp_snapshot.md`. The outcome is pending until the head-to-head comparison gate; the test set remains untouched.
+
+The planned additive Zoey API is `MLPConfig`, `load_selected_mlp_config`, `cv_mlp`, `cv_mlp_curves`, and `predict_mlp`; the selected configuration will be in `artifacts/zoey/selected_mlp.json`, and the final manifest will identify `designated_neural`. Existing CNN APIs and contracts are unchanged. If Path A designates the MLP, your convolutional branch becomes a comparison/ablation model and conv filter/kernel tuning is optional if time permits; the final evaluation must report per-seed MLP predictions and paired SVR-versus-MLP bootstrap results as the headline neural comparison, with CNN secondary. If Path B retains the CNN, your deliverables remain unchanged, but final evaluation still adds per-seed MLP predictions as a secondary row. The eventual designation will be recorded after comparison and team confirmation.
