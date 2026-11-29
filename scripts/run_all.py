@@ -13,7 +13,9 @@ STEPS = (
     ("test", [PYTHON, "-m", "pytest", "tests/contract", "tests/zoey", "-q"]),
     ("svr", [PYTHON, "-m", "piano.zoey.svr_search"]),
     ("cnn_tune", [PYTHON, "-m", "piano.zoey.lr_sweep"]),
+    ("mlp_tune", [PYTHON, "-m", "piano.zoey.matched_tuning"]),
     ("oof", [PYTHON, "-m", "piano.zoey.oof_compare"]),
+    ("neural_compare", [PYTHON, "-m", "piano.zoey.compare_neural"]),
     ("final_fit", [PYTHON, "-m", "piano.zoey.final_fit"]),
     ("notebook", [PYTHON, "scripts/run_notebook.py"]),
 )

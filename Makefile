@@ -1,6 +1,6 @@
 PYTHON=.venv/Scripts/python.exe
 
-.PHONY: clean test svr cnn_tune oof final_fit notebook all
+.PHONY: clean test svr cnn_tune mlp_tune oof neural_compare final_fit notebook all
 
 clean:
 	@$(PYTHON) scripts/run_timed.py clean -- $(PYTHON) scripts/clean_zoey_artifacts.py
@@ -14,13 +14,19 @@ svr:
 cnn_tune:
 	@$(PYTHON) scripts/run_timed.py cnn_tune -- $(PYTHON) -m piano.zoey.lr_sweep
 
-oof:
+mlp_tune: cnn_tune
+	@$(PYTHON) scripts/run_timed.py mlp_tune -- $(PYTHON) -m piano.zoey.matched_tuning
+
+oof: mlp_tune
 	@$(PYTHON) scripts/run_timed.py oof -- $(PYTHON) -m piano.zoey.oof_compare
 
-final_fit:
+neural_compare: svr mlp_tune oof
+	@$(PYTHON) scripts/run_timed.py neural_compare -- $(PYTHON) -m piano.zoey.compare_neural
+
+final_fit: neural_compare
 	@$(PYTHON) scripts/run_timed.py final_fit -- $(PYTHON) -m piano.zoey.final_fit
 
-notebook:
+notebook: final_fit
 	@$(PYTHON) scripts/run_timed.py notebook -- $(PYTHON) scripts/run_notebook.py
 
 all:

@@ -8,8 +8,10 @@ import numpy as np
 import pandas as pd
 
 from piano.config import ARTIFACT_DIR, SEED
+from piano.daniel import STAND_IN as DANIEL_STAND_IN
 from piano.daniel.data import load_clean, load_splits
 from piano.daniel.experiments import run_shuffled_control
+from piano.hussain import STAND_IN as HUSSAIN_STAND_IN
 from piano.hussain.metrics import (
     bootstrap_rmse_diff_ci,
     evaluate_all,
@@ -234,8 +236,8 @@ def run_oof_comparison():
         "",
         "## Stand-ins",
         "",
-        "- Daniel pipeline: STAND_IN=True",
-        "- Hussain metrics and convolution branch: STAND_IN=True",
+        f"- Daniel pipeline: STAND_IN={bool(DANIEL_STAND_IN)}",
+        f"- Hussain metrics and convolution branch: STAND_IN={bool(HUSSAIN_STAND_IN)}",
         "",
         "## Daniel shuffled-control integration",
         "",

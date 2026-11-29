@@ -9,7 +9,9 @@ import numpy as np
 import pandas as pd
 
 from piano.config import ARTIFACT_DIR, SEED
+from piano.daniel import STAND_IN as DANIEL_STAND_IN
 from piano.daniel.data import load_clean, load_splits
+from piano.hussain import STAND_IN as HUSSAIN_STAND_IN
 from piano.hussain.metrics import mean_predictor_baseline
 from piano.zoey.data_access import fold_features
 from piano.zoey.cnn_tuning import cv_curves, best_epoch_from_curves
@@ -94,8 +96,8 @@ def run_lr_sweep():
         "conv_out_dim": selected_cfg.conv_out_dim,
         "conv_dropout": selected_cfg.conv_dropout,
         "split_fingerprint": splits.fingerprint,
-        "daniel_stand_in": True,
-        "hussain_stand_in": True,
+        "daniel_stand_in": bool(DANIEL_STAND_IN),
+        "hussain_stand_in": bool(HUSSAIN_STAND_IN),
         "seeds": [0, 1],
         "flat_region": [flat_range[0], flat_range[1]],
         "best_smoothed_val_rmse": best_rmse,

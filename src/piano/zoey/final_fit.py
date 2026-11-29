@@ -7,21 +7,41 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import joblib
-import numpy as np
 import torch
 from sklearn.svm import SVR
 
 from piano.config import ARTIFACT_DIR
+from piano.daniel import STAND_IN as DANIEL_STAND_IN
 from piano.daniel.data import load_clean, load_splits
 from piano.daniel.preprocess import Preprocessor
 from piano.daniel.skill_order import compute_skill_order
+from piano.hussain import STAND_IN as HUSSAIN_STAND_IN
 from piano.zoey.data_access import pool_df
-from piano.zoey.piano_net import CNNConfig, load_selected_cnn_config
-from piano.zoey.train import fit_cnn
+from piano.zoey.mlp_net import load_selected_mlp_config
+from piano.zoey.piano_net import load_selected_cnn_config
+from piano.zoey.train import fit_cnn, fit_mlp
+
+
+DECISION_RULE_COMMIT = "ddee15e6b35843b34e8b71502679112e5f0a04e5"
+
+
+def _mlp_config_dict(cfg):
+    return {
+        "lr": cfg.lr,
+        "weight_decay": cfg.weight_decay,
+        "batch_size": cfg.batch_size,
+        "epochs": cfg.epochs,
+        "hidden": list(cfg.hidden),
+        "dropout": cfg.dropout,
+    }
 
 
 def fit_final(seeds=(0, 1, 2, 3, 4)):
-    """Fit RBF, linear, and CNN final models on the full 80% pool."""
+    """Fit selected models on the full 80% pool without accessing test rows."""
+    seeds = tuple(seeds)
+    if not seeds:
+        raise ValueError("At least one seed is required")
+    torch.set_num_threads(1)
     df = load_clean()
     splits = load_splits()
     pool = pool_df(df, splits)
@@ -44,7 +64,7 @@ def fit_final(seeds=(0, 1, 2, 3, 4)):
     linear = SVR(**linear_params).fit(features.X_all, features.y)
 
     cfg = load_selected_cnn_config()
-    cnn_models = []
+    mlp_cfg = load_selected_mlp_config()
     output_dir = ARTIFACT_DIR / "zoey" / "models"
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -63,22 +83,35 @@ def fit_final(seeds=(0, 1, 2, 3, 4)):
             device="cpu",
         )
         torch.save(model.state_dict(), output_dir / f"cnn_seed_{seed}.pt")
-        cnn_models.append(model)
+        mlp_model, _ = fit_mlp(
+            mlp_cfg,
+            features,
+            seed=seed,
+            epochs=mlp_cfg.epochs,
+            device="cpu",
+        )
+        torch.save(mlp_model.state_dict(), output_dir / f"mlp_seed_{seed}.pt")
+        (output_dir / f"mlp_seed_{seed}_config.json").write_text(
+            json.dumps(
+                {"seed": seed, "config": _mlp_config_dict(mlp_cfg)},
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
 
-    try:
-        commit = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"],
-            cwd=ARTIFACT_DIR.parents[0],
-            stderr=subprocess.DEVNULL,
-            text=True,
-        ).strip()
-    except Exception:
-        commit = "unknown"
+    commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"],
+        cwd=Path(__file__).resolve().parents[3],
+        stderr=subprocess.DEVNULL,
+        text=True,
+    ).strip()
 
     manifest = {
         "git_commit": commit,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "split_fingerprint": splits.fingerprint,
+        "designated_neural": "mlp",
+        "decision_rule_commit_hash": DECISION_RULE_COMMIT,
         "selected_svr": selected_svr,
         "selected_cnn": {
             "lr": cfg.lr,
@@ -93,8 +126,9 @@ def fit_final(seeds=(0, 1, 2, 3, 4)):
             "conv_out_dim": cfg.conv_out_dim,
             "conv_dropout": cfg.conv_dropout,
         },
-        "daniel_stand_in": True,
-        "hussain_stand_in": True,
+        "selected_mlp": _mlp_config_dict(mlp_cfg),
+        "daniel_stand_in": bool(DANIEL_STAND_IN),
+        "hussain_stand_in": bool(HUSSAIN_STAND_IN),
         "seeds": list(seeds),
     }
     (output_dir / "config.json").write_text(

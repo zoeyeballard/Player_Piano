@@ -6,6 +6,7 @@ import time
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import torch
 
 from piano.config import ARTIFACT_DIR
 from piano.daniel.data import load_clean, load_splits
@@ -387,10 +388,9 @@ class MatchedTuning:
         )
         if winner["smoothed_val_rmse"] < current_row["smoothed_val_rmse"]:
             selected_config_backup = self.output_dir / "selected_cnn_pre_mlp.json"
-            if not selected_config_backup.exists():
-                selected_config_backup.write_text(
-                    json.dumps(original, indent=2), encoding="utf-8"
-                )
+            selected_config_backup.write_text(
+                json.dumps(original, indent=2), encoding="utf-8"
+            )
             selected = {
                 **original,
                 "weight_decay": self.selected_cnn.weight_decay,
@@ -594,14 +594,15 @@ class MatchedTuning:
             "| Model | Prior tuning configurations | Prior training runs | "
             "Phase 3 configurations | Phase 3 training runs | Total runs |\n"
             "|---|---:|---:|---:|---:|---:|\n"
-            f"| CNN | 15 evaluations (5 distinct LR values × 3 recorded sweeps) "
-            f"| 150 | {cnn_evaluations} | {cnn_new_runs} | "
-            f"{150 + cnn_new_runs} |\n"
+            f"| CNN | 20 evaluations (5 distinct LR values × 4 recorded sweeps) "
+            f"| 200 | {cnn_evaluations} | {cnn_new_runs} | "
+            f"{200 + cnn_new_runs} |\n"
             f"| MLP | 0 | 0 | {mlp_evaluations} | {mlp_runs} | {mlp_runs} |\n\n"
             "Each Phase 3 configuration uses one seed × five folds; "
             "curve training provides both epoch selection and the CV score. "
             "Prior CNN development tests, OOF comparisons, and final fits are "
-            "not counted as tuning runs.\n\n"
+            "not counted as tuning runs. The fourth CNN learning-rate sweep "
+            "was the required freshness rerun against Daniel's updated pipeline.\n\n"
             "## Boundary checks\n\n"
             f"{self._boundary_status()}\n"
             "The selected MLP architecture's next larger/deeper candidate was "
@@ -618,6 +619,7 @@ class MatchedTuning:
         )
 
     def run(self):
+        torch.set_num_threads(1)
         print(
             f"Phase 3 CV only; fingerprint={self.splits.fingerprint}; "
             f"folds={self.folds}; seeds={SEEDS}; max_epochs={MAX_EPOCHS}; "

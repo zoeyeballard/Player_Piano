@@ -123,3 +123,34 @@ def predict_cnn(models, df_rows) -> np.ndarray
 # src/piano/test_guard.py
 def load_test_once(df, splits, confirm_final=False, force=False) -> pd.DataFrame
 ```
+
+## Zoey API, MLP additions
+
+These additions do not change the existing Zoey API signatures.
+
+```python
+# src/piano/zoey/mlp_net.py
+@dataclass
+class MLPConfig:
+    lr: float = 1e-3
+    weight_decay: float = 1e-4
+    batch_size: int = 64
+    epochs: int = 100
+    hidden: tuple = (64, 32)
+    dropout: float = 0.1
+
+def load_selected_mlp_config() -> MLPConfig
+
+# src/piano/zoey/mlp_tuning.py
+def cv_mlp(cfg, df, splits, seeds=(0,)) -> CVResult
+def cv_mlp_curves(cfg, df, splits, max_epochs=150, seeds=(0,)) -> dict
+
+# src/piano/zoey/predict.py
+def predict_mlp(models, df_rows) -> np.ndarray
+    # Shape (n_seeds, n_rows); outputs are in [0, 1].
+
+# artifacts/zoey/models/manifest.json
+designated_neural: "mlp" | "cnn"
+decision_rule_commit_hash: str
+selected_mlp: MLPConfig
+```

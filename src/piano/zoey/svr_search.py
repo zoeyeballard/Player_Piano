@@ -11,7 +11,9 @@ import pandas as pd
 from sklearn.svm import SVR
 
 from piano.config import ARTIFACT_DIR, SEED
+from piano.daniel import STAND_IN as DANIEL_STAND_IN
 from piano.daniel.data import load_clean, load_splits
+from piano.hussain import STAND_IN as HUSSAIN_STAND_IN
 from piano.hussain.metrics import evaluate_all, mean_predictor_baseline
 from piano.zoey.data_access import fold_features
 
@@ -182,8 +184,8 @@ def run_svr_search(df=None, splits=None):
         "best_linear": summary(best_linear),
         "mean_predictor": mean_baseline,
         "split_fingerprint": splits.fingerprint,
-        "daniel_stand_in": True,
-        "hussain_stand_in": True,
+        "daniel_stand_in": bool(DANIEL_STAND_IN),
+        "hussain_stand_in": bool(HUSSAIN_STAND_IN),
         "boundary_check": boundary_checks,
     }
     (output_dir / "selected_svr.json").write_text(
