@@ -216,7 +216,7 @@ Add a `--rehearsal` mode that runs **the same code** on a random 20% subset of *
 - [ ] `piano.daniel.STAND_IN` is `False` (Daniel's real code swapped in) and `piano.hussain.STAND_IN` is `False`.
 - [ ] All three of you use the same `artifacts/splits.json` (compare fingerprints in chat).
 - [ ] Zoey re-ran `make all` **after** both swaps, and `artifacts/zoey/models/manifest.json` shows both stand-in flags `False` and the current commit.
-- [ ] `selected_svr.json`, `selected_cnn.json`, and your `selected_conv.json` are committed. **No further tuning after this point.**
+- [ ] `selected_svr.json`, `selected_cnn.json`, `selected_mlp.json`, and your `selected_conv.json` are committed. **No further tuning after this point.**
 - [ ] `make test` passes and `artifacts/TEST_USED.lock` does not exist.
 - [ ] The team agreed in chat that today is the day. (The test set can be used once; a second look at it turns it into tuning data.)
 
@@ -245,6 +245,10 @@ Then run: `python scripts/final_test_eval.py --confirm-final`. Commit the lock f
 
 ## Update 2a (MLP added)
 
-Zoey has added a preregistered, CV-only decision process for whether the team's designated neural model will be the existing two-branch CNN or an additive feedforward MLP. Read `artifacts/zoey/decision_rule.md` (decision-rule commit `ddee15e6b35843b34e8b71502679112e5f0a04e5`) and `artifacts/zoey/pre_mlp_snapshot.md`. The outcome is pending until the head-to-head comparison gate; the test set remains untouched.
+The preregistered rule selected **Path A: the MLP is the designated neural model**. Read `artifacts/zoey/decision_rule.md` (commit `ddee15e6b35843b34e8b71502679112e5f0a04e5`) and `artifacts/zoey/decision_outcome.md` for the rule and results. The comparison used the 80% training pool, five folds, and five seeds; the held-out test set remains unused. The current Zoey integration run uses Daniel's updated implementation (`piano.daniel.STAND_IN=False`, split fingerprint `ac599db668cc`); Hussain's current integration package still reports `STAND_IN=True`.
 
-The planned additive Zoey API is `MLPConfig`, `load_selected_mlp_config`, `cv_mlp`, `cv_mlp_curves`, and `predict_mlp`; the selected configuration will be in `artifacts/zoey/selected_mlp.json`, and the final manifest will identify `designated_neural`. Existing CNN APIs and contracts are unchanged. If Path A designates the MLP, your convolutional branch becomes a comparison/ablation model and conv filter/kernel tuning is optional if time permits; the final evaluation must report per-seed MLP predictions and paired SVR-versus-MLP bootstrap results as the headline neural comparison, with CNN secondary. If Path B retains the CNN, your deliverables remain unchanged, but final evaluation still adds per-seed MLP predictions as a secondary row. The eventual designation will be recorded after comparison and team confirmation.
+The additive Zoey API is `MLPConfig`, `load_selected_mlp_config`, `cv_mlp`, `cv_mlp_curves`, and `predict_mlp`; its selected configuration is in `artifacts/zoey/selected_mlp.json`, and `artifacts/zoey/models/manifest.json` records `designated_neural: "mlp"`. Existing CNN APIs and contract signatures are unchanged. Your convolutional branch is now a comparison/ablation model; conv filter/kernel tuning is optional if time permits.
+
+The latest evaluation work is on `hussain/evaluation` (commit `50e882f`), including `scripts/final_test_eval.py`, rehearsal/residual analysis, and MLP reporting helpers. Its real final-evaluation mode remains disabled pending integration. Adapt that script to load the final MLP models and call `predict_mlp` per seed: report MLP metrics as mean and SD across seeds, paired bootstrap CIs per seed for SVR versus MLP, and the CNN as a secondary row. Keep the existing rehearsal path on training-pool rows; do not unlock the test set until every freeze-checklist item is satisfied and the team agrees. The MLP selection and Path A designation do not authorize a test run.
+
+Before the final test freeze, commit `artifacts/zoey/selected_mlp.json` along with the other selected configurations. The final evaluation must also retain the stand-in banner, split fingerprint, and commit provenance.

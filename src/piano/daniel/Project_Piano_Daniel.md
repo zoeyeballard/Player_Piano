@@ -205,9 +205,12 @@ results = run_shuffled_control(fn, n_shuffles=5)
 - [ ] The test rows are never used for the coefficient analysis, ordering, or anything else.
 - [ ] `STAND_IN = False` set, and the stand-in banners removed from rewritten files.
 - [ ] Notebook runs top to bottom, and `make test` passes after the swap.
+- [ ] `artifacts/zoey/selected_mlp.json` is committed before the final test freeze.
 
 ## Update 2a (MLP added)
 
-Zoey has preregistered a CV-only rule to decide whether the team's designated neural model should be the existing two-branch CNN or an added feedforward MLP. Read `artifacts/zoey/decision_rule.md` (decision-rule commit `ddee15e6b35843b34e8b71502679112e5f0a04e5`) and `artifacts/zoey/pre_mlp_snapshot.md` before interpreting the comparison. The rule outcome is pending; both models will be compared on the same 80% pool and five folds, with five seeds, and the test set remains untouched.
+The preregistered rule selected **Path A: the MLP is the designated neural model**. Read `artifacts/zoey/decision_rule.md` (commit `ddee15e6b35843b34e8b71502679112e5f0a04e5`) and `artifacts/zoey/decision_outcome.md` for the rule and results. The comparison used the 80% training pool, five folds, and five seeds; the held-out test set remains unused. The current integration run used the updated Daniel implementation (`piano.daniel.STAND_IN=False`) and split fingerprint `ac599db668cc`.
 
-The MLP API is additive: `MLPConfig`, `load_selected_mlp_config`, `cv_mlp`, `cv_mlp_curves`, and `predict_mlp`, with its configuration saved in `artifacts/zoey/selected_mlp.json` and the designated model recorded in the final manifest. Existing contract signatures, `run_shuffled_control`, and linear-SVR analysis are unchanged. If the eventual decision is Path A (MLP designated), skill ordering and the shuffled-order control remain your deliverables as supporting evidence for the move away from the CNN; if Path B is chosen, your deliverables remain unchanged. The final designation will be recorded after the comparison gate.
+The Zoey API is additive: `MLPConfig`, `load_selected_mlp_config`, `cv_mlp`, `cv_mlp_curves`, and `predict_mlp`; the selected configuration is in `artifacts/zoey/selected_mlp.json`, and `artifacts/zoey/models/manifest.json` records `designated_neural: "mlp"`. No existing contract signature changed. Your skill ordering and shuffled-order control remain deliverables: they are supporting diagnostics for why the CNN's ordering evidence did not justify keeping it as the designated neural model. The shuffled-order control is now a supporting diagnostic; `run_shuffled_control` and the linear-SVR analysis are unchanged.
+
+Before the final test freeze, keep Daniel's implementation and split aligned with the team branch, and ensure `artifacts/zoey/selected_mlp.json` is committed. The MLP decision does not change your preprocessing, ordering, shuffled-control, or linear-SVR responsibilities.
