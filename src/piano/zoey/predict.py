@@ -48,9 +48,16 @@ def load_final_models() -> FinalModels:
     manifest = __import__("json").loads(
         (output_dir / "manifest.json").read_text(encoding="utf-8")
     )
+    tab_scaler = getattr(preprocessor, "tab_scaler_", None)
+    if tab_scaler is None:
+        tab_scaler = getattr(preprocessor, "tab_scaler", None)
+    if tab_scaler is None:
+        raise AttributeError(
+            "The fitted Preprocessor must expose tab_scaler_ or tab_scaler."
+        )
     cnn_models = []
     for seed in manifest["seeds"]:
-        model = PianoNet(cfg, tab_dim=preprocessor.tab_scaler.n_features_in_)
+        model = PianoNet(cfg, tab_dim=tab_scaler.n_features_in_)
         model.load_state_dict(torch.load(
             output_dir / f"cnn_seed_{seed}.pt",
             map_location="cpu",
