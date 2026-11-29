@@ -1,58 +1,27 @@
-# STAND-IN implementation (written by Zoey). Replace with Daniel's real code; must pass tests/contract.
-# STAND-IN implementation (written by Zoey). Replace with Daniel's real code; must pass tests/contract.
-"""Correlation-based and shuffled skill ordering."""
+from __future__ import annotations
 
 import numpy as np
-from scipy.cluster.hierarchy import linkage, optimal_leaf_ordering, leaves_list
+import pandas as pd
+from scipy.cluster.hierarchy import leaves_list, linkage, optimal_leaf_ordering
+from scipy.spatial.distance import squareform
 
-from piano.config import ARTIFACT_DIR, COLS
+from piano.config import COLS
 
 
-def compute_skill_order(train_df) -> list[str]:
-    """Cluster skill features by absolute correlation and return a leaf order."""
-    skills = COLS["skills"]
-    values = train_df[skills].to_numpy(dtype=np.float64)
-    correlation = np.corrcoef(values, rowvar=False)
-    correlation = np.nan_to_num(correlation, nan=0.0)
-    distance = np.clip(1.0 - np.abs(correlation), 0.0, 2.0)
-    condensed = distance[np.triu_indices(len(skills), k=1)]
-    hierarchy = optimal_leaf_ordering(linkage(condensed, method="average"), condensed)
-    order = leaves_list(hierarchy).tolist()
-    return [skills[index] for index in order]
+def compute_skill_order(train_df: pd.DataFrame) -> list[str]:
+    skills = list(COLS["skills"])
+    corr = train_df[skills].astype(np.float64).corr().to_numpy()
+    corr = np.nan_to_num(corr, nan=0.0)  # constant column -> treat as uncorrelated
+    dist = 1.0 - np.abs(corr)
+    np.fill_diagonal(dist, 0.0)
+    dist = (dist + dist.T) / 2.0
+    condensed = squareform(np.clip(dist, 0.0, None), checks=False)
+    Z = optimal_leaf_ordering(linkage(condensed, method="average"), condensed)
+    return [skills[i] for i in leaves_list(Z)]
 
 
 def shuffled_skill_order(seed: int) -> list[str]:
-    """Return a deterministic random permutation of the 10 skill names."""
-    rng = np.random.default_rng(seed)
-    order = list(COLS["skills"])
-    rng.shuffle(order)
-    return order
-
-
-def skill_correlation_report(train_df) -> float:
-    """Save a skill correlation heatmap and return its mean absolute off-diagonal value."""
-    import matplotlib.pyplot as plt
-    import seaborn as sns
-
-    skills = COLS["skills"]
-    correlation = train_df[skills].corr(method="pearson")
-    mask = np.eye(len(skills), dtype=bool)
-    off_diagonal = correlation.to_numpy()[~mask]
-    mean_absolute = float(np.nanmean(np.abs(off_diagonal)))
-
-    ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(9, 7))
-    sns.heatmap(
-        correlation,
-        annot=False,
-        cmap="coolwarm",
-        vmin=-1,
-        vmax=1,
-        ax=ax,
-    )
-    ax.set_title("Skill Correlation Matrix")
-    fig.tight_layout()
-    fig.savefig(ARTIFACT_DIR / "skill_corr.png", dpi=150)
-    plt.close(fig)
-    print(f"Mean absolute off-diagonal skill correlation: {mean_absolute:.6f}")
-    return mean_absolute
+    """Seeded random permutation of the 10 skills (control condition)."""
+    skills = list(COLS["skills"])
+    perm = np.random.default_rng(seed).permutation(len(skills))
+    return [skills[i] for i in perm]
