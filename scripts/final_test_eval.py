@@ -27,7 +27,12 @@ from piano.hussain.analysis import (
 )
 
 from piano.zoey.data_access import load_all, pool_df
-from piano.zoey.predict import load_final_models, predict_svr
+from piano.zoey.predict import (
+    load_final_models,
+    predict_cnn,
+    predict_mlp,
+    predict_svr,
+)
 
 
 # Require an explicit evaluation mode
@@ -89,6 +94,18 @@ def summarize_mlp_results(mlp_results):
     })
 
     return summary
+
+
+# Evaluate CNN predictions separately for each seed, as a secondary model.
+def evaluate_cnn_models(y_true, cnn_predictions):
+    results = []
+
+    for seed, y_pred in enumerate(cnn_predictions):
+        metrics = evaluate_all(y_true, y_pred)
+        metrics["seed_index"] = seed
+        results.append(metrics)
+
+    return pd.DataFrame(results).set_index("seed_index")
 
 
 # Compare SVR against each MLP seed using bootstrap confidence intervals
@@ -303,9 +320,32 @@ if __name__ == "__main__":
         print("Rehearsal rows:", len(rehearsal_df))
         print(results)
 
-        residuals = analyze_svr(models, rehearsal_df)
-
+        y_true = rehearsal_df[COLS["target"]].to_numpy()
+        rbf_pred = predict_svr(models, rehearsal_df, kernel="rbf")
+        mlp_predictions = predict_mlp(models, rehearsal_df)
+        cnn_predictions = predict_cnn(models, rehearsal_df)
         output_dir = ARTIFACT_DIR / "hussain" / "rehearsal"
+
+        save_mlp_results(
+            y_true,
+            rbf_pred,
+            mlp_predictions,
+            output_dir,
+        )
+
+        cnn_results = evaluate_cnn_models(y_true, cnn_predictions)
+        cnn_results.to_csv(output_dir / "cnn_results.csv")
+        cnn_bootstrap = compare_bootstrap(
+            y_true,
+            rbf_pred,
+            cnn_predictions,
+        )
+        cnn_bootstrap.to_csv(
+            output_dir / "cnn_bootstrap_results.csv",
+            index=False,
+        )
+
+        residuals = analyze_svr(models, rehearsal_df)
 
         save_residual_analysis(residuals, output_dir)
 
