@@ -12,8 +12,8 @@
   "seeds": [
     0
   ],
-  "split_fingerprint": "5058ce5ca3d6",
-  "daniel_stand_in": true,
+  "split_fingerprint": "ac599db668cc",
+  "daniel_stand_in": false,
   "hussain_stand_in": true,
-  "best_smoothed_val_rmse": 0.24740154577303708
+  "best_smoothed_val_rmse": 0.24740250924980473
 }

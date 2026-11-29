@@ -4,23 +4,23 @@
     "C": 0.31622776601683794,
     "epsilon": 0.0075,
     "gamma": 0.0001,
-    "cv_rmse_mean": 0.24737956072420286,
-    "cv_rmse_sd": 0.0019050594812607276
+    "cv_rmse_mean": 0.24737956079855955,
+    "cv_rmse_sd": 0.00190505940480867
   },
   "best_rbf": {
     "kernel": "rbf",
     "C": 0.31622776601683794,
     "epsilon": 0.0075,
     "gamma": 0.0001,
-    "cv_rmse_mean": 0.24737956072420286,
-    "cv_rmse_sd": 0.0019050594812607276
+    "cv_rmse_mean": 0.24737956079855955,
+    "cv_rmse_sd": 0.00190505940480867
   },
   "best_linear": {
     "kernel": "linear",
-    "C": 10.0,
+    "C": 0.1,
     "epsilon": 0.1,
-    "cv_rmse_mean": 0.24843488036899392,
-    "cv_rmse_sd": 0.0026561994171502047
+    "cv_rmse_mean": 0.24843762954030554,
+    "cv_rmse_sd": 0.0026494104514980217
   },
   "mean_predictor": {
     "cv_rmse_mean": 0.24761593426561018,
@@ -28,8 +28,8 @@
     "cv_r2_mean": -0.0006019526706075417,
     "cv_r2_sd": 0.0005177184935737749
   },
-  "split_fingerprint": "5058ce5ca3d6",
-  "daniel_stand_in": true,
+  "split_fingerprint": "ac599db668cc",
+  "daniel_stand_in": false,
   "hussain_stand_in": true,
   "boundary_check": {
     "C": "interior",

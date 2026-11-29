@@ -1,30 +1,32 @@
 {
-  "git_commit": "f9ebb7c8ccc637d334a656066bf59b9427b1f811",
-  "timestamp_utc": "2026-11-28T01:28:52.701105+00:00",
-  "split_fingerprint": "5058ce5ca3d6",
+  "git_commit": "acc4d3d44b8304522fe406e7f6d2d542337ca0c3",
+  "timestamp_utc": "2026-11-29T13:07:45.991934+00:00",
+  "split_fingerprint": "ac599db668cc",
+  "designated_neural": "mlp",
+  "decision_rule_commit_hash": "ddee15e6b35843b34e8b71502679112e5f0a04e5",
   "selected_svr": {
     "best_overall": {
       "kernel": "rbf",
       "C": 0.31622776601683794,
       "epsilon": 0.0075,
       "gamma": 0.0001,
-      "cv_rmse_mean": 0.24737956072420286,
-      "cv_rmse_sd": 0.0019050594812607276
+      "cv_rmse_mean": 0.24737956079855955,
+      "cv_rmse_sd": 0.00190505940480867
     },
     "best_rbf": {
       "kernel": "rbf",
       "C": 0.31622776601683794,
       "epsilon": 0.0075,
       "gamma": 0.0001,
-      "cv_rmse_mean": 0.24737956072420286,
-      "cv_rmse_sd": 0.0019050594812607276
+      "cv_rmse_mean": 0.24737956079855955,
+      "cv_rmse_sd": 0.00190505940480867
     },
     "best_linear": {
       "kernel": "linear",
-      "C": 10.0,
+      "C": 0.1,
       "epsilon": 0.1,
-      "cv_rmse_mean": 0.24843488036899392,
-      "cv_rmse_sd": 0.0026561994171502047
+      "cv_rmse_mean": 0.24843762954030554,
+      "cv_rmse_sd": 0.0026494104514980217
     },
     "mean_predictor": {
       "cv_rmse_mean": 0.24761593426561018,
@@ -32,8 +34,8 @@
       "cv_r2_mean": -0.0006019526706075417,
       "cv_r2_sd": 0.0005177184935737749
     },
-    "split_fingerprint": "5058ce5ca3d6",
-    "daniel_stand_in": true,
+    "split_fingerprint": "ac599db668cc",
+    "daniel_stand_in": false,
     "hussain_stand_in": true,
     "boundary_check": {
       "C": "interior",
@@ -44,21 +46,33 @@
   },
   "selected_cnn": {
     "lr": 0.001,
-    "epochs": 1,
-    "weight_decay": 0.0001,
+    "epochs": 10,
+    "weight_decay": 0.001,
     "batch_size": 64,
     "dense_hidden": [
       64,
       32
     ],
-    "dense_dropout": 0.1,
+    "dense_dropout": 0.0,
     "head_hidden": 32,
     "conv_n_filters": 16,
     "conv_kernel_size": 3,
     "conv_out_dim": 32,
-    "conv_dropout": 0.1
+    "conv_dropout": 0.0
   },
-  "daniel_stand_in": true,
+  "selected_mlp": {
+    "lr": 9.999999999999999e-05,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "epochs": 458,
+    "hidden": [
+      64,
+      64,
+      32
+    ],
+    "dropout": 0.7
+  },
+  "daniel_stand_in": false,
   "hussain_stand_in": true,
   "seeds": [
     0,

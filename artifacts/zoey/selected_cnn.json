@@ -13,8 +13,8 @@
   "conv_kernel_size": 3,
   "conv_out_dim": 32,
   "conv_dropout": 0.0,
-  "split_fingerprint": "5058ce5ca3d6",
-  "daniel_stand_in": true,
+  "split_fingerprint": "ac599db668cc",
+  "daniel_stand_in": false,
   "hussain_stand_in": true,
   "seeds": [
     0
@@ -23,5 +23,5 @@
     1,
     7
   ],
-  "best_smoothed_val_rmse": 0.24756745654606896
+  "best_smoothed_val_rmse": 0.24756745678835743
 }

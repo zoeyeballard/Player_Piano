@@ -4,19 +4,18 @@ CV-only; all folds use fold-local preprocessing. Seed used for this time-bounded
 
 | Model | Prior tuning configurations | Prior training runs | Phase 3 configurations | Phase 3 training runs | Total runs |
 |---|---:|---:|---:|---:|---:|
-| CNN | 15 evaluations (5 distinct LR values × 3 recorded sweeps) | 150 | 10 | 50 | 200 |
+| CNN | 20 evaluations (5 distinct LR values × 4 recorded sweeps) | 200 | 10 | 50 | 250 |
 | MLP | 0 | 0 | 24 | 125 | 125 |
 
-Each Phase 3 configuration uses one seed × five folds; curve training provides both epoch selection and the CV score. Prior CNN development tests, OOF comparisons, and final fits are not counted as tuning runs.
+Each Phase 3 configuration uses one seed × five folds; curve training provides both epoch selection and the CV score. Prior CNN development tests, OOF comparisons, and final fits are not counted as tuning runs. The fourth CNN learning-rate sweep was the required freshness rerun against Daniel's updated pipeline.
 
 ## Boundary checks
 
 - MLP LR=0.0001: interior.
-- MLP architecture=(64, 64, 32): interior after testing the next deeper candidate, which did not improve RMSE.
+- MLP architecture=(64, 64, 32): interior.
 - MLP dropout=0.7: EDGE.
 - MLP weight decay=0.0001: interior.
 - CNN dropout=0: EDGE.
 - CNN weight decay=0.001: interior.
-Zero dropout/weight decay are physical lower bounds and cannot be extended below zero.
-
-The MLP dropout winner remains at the upper edge after two extensions. Phase 3 took **34.1 minutes**, exceeding the initial estimate because the selected MLP required epoch-boundary extensions through 600 epochs.
+The selected MLP architecture's next larger/deeper candidate was tested and did not improve RMSE. Zero dropout/weight decay are physical lower bounds and cannot be extended below zero. The MLP dropout winner remains at the upper edge after two extensions.
+Actual Phase 3 runtime was 33.9 minutes; it exceeded the initial estimate because the selected MLP needed epoch-boundary extensions through 600 epochs.
