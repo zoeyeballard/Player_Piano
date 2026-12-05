@@ -1,14 +1,20 @@
-# Rehearsal Evaluation Results
+# Rehearsal Results
 
 **REHEARSAL ONLY - NOT FINAL RESULTS**
 
-**Stand-in components are still in use.**
+Daniel stand-in: False
+
+Hussain stand-in: True
+
+Model Daniel stand-in: False
+
+Model Hussain stand-in: True
 
 Split fingerprint: ac599db668cc
 
-Git commit: fa9329e1763c9f1a4f006a0bc4e2a0cac068b15c
+Git commit: ec697b51a8aa451b3a95e5321ad031158ee750bf
 
-Local uncommitted changes may also be present.
+Model commit: acc4d3d44b8304522fe406e7f6d2d542337ca0c3
 
 ## Model Performance
 
@@ -17,8 +23,50 @@ Local uncommitted changes may also be present.
 | Baseline   | 0.249135 | 0.210037 | -0.001076 |
 | RBF SVR    | 0.248216 | 0.208673 |  0.006299 |
 | Linear SVR | 0.248598 | 0.207942 |  0.003237 |
+| MLP Mean   | 0.247176 | 0.207848 |  0.014602 |
+| CNN Mean   | 0.248650 | 0.209302 |  0.002819 |
 
-## Residual Analysis
+## MLP Mean and Standard Deviation
+
+|      |     mean |      std |
+|:-----|---------:|---------:|
+| rmse | 0.247176 | 0.000270 |
+| mae  | 0.207848 | 0.000280 |
+| r2   | 0.014602 | 0.002156 |
+
+## SVR vs MLP Bootstrap Comparison
+
+|   seed_index |     diff |        lo |       hi | excludes_zero   |
+|-------------:|---------:|----------:|---------:|:----------------|
+|            0 | 0.001389 |  0.000492 | 0.002317 | True            |
+|            1 | 0.001029 |  0.000161 | 0.001871 | True            |
+|            2 | 0.001169 |  0.000185 | 0.002106 | True            |
+|            3 | 0.000658 | -0.000445 | 0.001668 | False           |
+|            4 | 0.000951 |  0.000044 | 0.001813 | True            |
+
+Confidence intervals excluding zero: 4/5
+
+Positive RMSE differences favor MLP.
+
+## CNN Summary (Secondary Model)
+
+|      |     mean |      std |
+|:-----|---------:|---------:|
+| rmse | 0.248650 | 0.000165 |
+| mae  | 0.209302 | 0.000256 |
+| r2   | 0.002819 | 0.001323 |
+
+## SVR vs CNN Bootstrap Comparison
+
+|   seed_index |      diff |        lo |       hi | excludes_zero   |
+|-------------:|----------:|----------:|---------:|:----------------|
+|            0 | -0.000497 | -0.001216 | 0.000244 | False           |
+|            1 | -0.000542 | -0.001252 | 0.000206 | False           |
+|            2 | -0.000613 | -0.001344 | 0.000165 | False           |
+|            3 | -0.000254 | -0.000962 | 0.000486 | False           |
+|            4 | -0.000265 | -0.000865 | 0.000359 | False           |
+
+## SVR Residual Analysis
 
 High-risk RMSE: 0.339673
 
@@ -50,6 +98,6 @@ Heteroscedasticity correlation: -0.010416
 ## Limitations
 
 - The dataset is simulated.
+- Results do not establish real-world automation risk.
 - Rehearsal uses training-pool data.
-- MLP integration is pending.
 - These are not official test results.

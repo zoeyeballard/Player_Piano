@@ -4,7 +4,10 @@ import subprocess
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+import json
 
+from piano import daniel, hussain
+from piano.test_guard import load_test_once
 from piano.config import COLS, ARTIFACT_DIR, SEED
 
 from piano.hussain.metrics import (
@@ -190,10 +193,10 @@ def save_residual_analysis(residuals, output_dir):
 
 
 # Save model evaluation results
-def save_evaluation_results(results, output_dir):
+def save_evaluation_results(results, output_dir, mode):
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    results.to_csv(output_dir / "rehearsal_results.csv")
+    results.to_csv(output_dir / f"{mode}_results.csv")
 
     print("Evaluation results saved to:", output_dir)
 
@@ -233,26 +236,68 @@ def save_mlp_results(y_true, svr_pred, mlp_predictions, output_dir):
 
 
 # Generate a Markdown evaluation report
-def save_markdown_report(results, residuals, splits, output_dir):
+def save_markdown_report(
+    results, residuals, splits, output_dir,
+    mlp_summary, bootstrap_results,
+    cnn_summary, cnn_bootstrap, manifest, mode
+):
     commit = subprocess.check_output(
         ["git", "rev-parse", "HEAD"],
         text=True
     ).strip()
 
-    report = "# Rehearsal Evaluation Results\n\n"
+    report = f"# {mode.replace('_', ' ').title()} Results\n\n"
 
-    report += "**REHEARSAL ONLY - NOT FINAL RESULTS**\n\n"
-    report += "**Stand-in components are still in use.**\n\n"
+    if mode == "rehearsal":
+        report += "**REHEARSAL ONLY - NOT FINAL RESULTS**\n\n"
+
+    report += f"Daniel stand-in: {daniel.STAND_IN}\n\n"
+    report += f"Hussain stand-in: {hussain.STAND_IN}\n\n"
+
+    report += (
+        f"Model Daniel stand-in: "
+        f"{manifest['daniel_stand_in']}\n\n"
+    )
+
+    report += (
+        f"Model Hussain stand-in: "
+        f"{manifest['hussain_stand_in']}\n\n"
+    )
 
     report += f"Split fingerprint: {splits.fingerprint}\n\n"
     report += f"Git commit: {commit}\n\n"
-    report += "Local uncommitted changes may also be present.\n\n"
+    report += f"Model commit: {manifest['git_commit']}\n\n"
 
     report += "## Model Performance\n\n"
     report += results.to_markdown(floatfmt=".6f")
     report += "\n\n"
 
-    report += "## Residual Analysis\n\n"
+    report += "## MLP Mean and Standard Deviation\n\n"
+    report += mlp_summary.to_markdown(floatfmt=".6f")
+    report += "\n\n"
+
+    report += "## SVR vs MLP Bootstrap Comparison\n\n"
+    report += bootstrap_results.to_markdown(floatfmt=".6f")
+    report += "\n\n"
+
+    significant = bootstrap_results["excludes_zero"].sum()
+
+    report += (
+        f"Confidence intervals excluding zero: "
+        f"{significant}/{len(bootstrap_results)}\n\n"
+    )
+
+    report += "Positive RMSE differences favor MLP.\n\n"
+
+    report += "## CNN Summary (Secondary Model)\n\n"
+    report += cnn_summary.to_markdown(floatfmt=".6f")
+    report += "\n\n"
+
+    report += "## SVR vs CNN Bootstrap Comparison\n\n"
+    report += cnn_bootstrap.to_markdown(floatfmt=".6f")
+    report += "\n\n"
+
+    report += "## SVR Residual Analysis\n\n"
 
     report += (
         f"High-risk RMSE: "
@@ -285,11 +330,13 @@ def save_markdown_report(results, residuals, splits, output_dir):
 
     report += "## Limitations\n\n"
     report += "- The dataset is simulated.\n"
-    report += "- Rehearsal uses training-pool data.\n"
-    report += "- MLP integration is pending.\n"
-    report += "- These are not official test results.\n"
+    report += "- Results do not establish real-world automation risk.\n"
 
-    (output_dir / "rehearsal_results.md").write_text(
+    if mode == "rehearsal":
+        report += "- Rehearsal uses training-pool data.\n"
+        report += "- These are not official test results.\n"
+
+    (output_dir / f"{mode}_results.md").write_text(
         report,
         encoding="utf-8"
     )
@@ -299,66 +346,94 @@ def save_markdown_report(results, residuals, splits, output_dir):
 if __name__ == "__main__":
     args = parse_args()
 
+    df, splits = load_all()
+
+    manifest_path = (
+        ARTIFACT_DIR / "zoey" / "models" / "manifest.json"
+    )
+
+    manifest = json.loads(
+        manifest_path.read_text(encoding="utf-8")
+    )
+
+    models = load_final_models()
+
+    y_train = pool_df(df, splits)[COLS["target"]].to_numpy()
+
     if args.rehearsal:
         print(
             "REHEARSAL ON TRAINING DATA: "
             "PLUMBING TEST ONLY, NUMBERS ARE OPTIMISTIC"
         )
 
-        df, splits = load_all()
-
-        rehearsal_df = load_rehearsal_data(df, splits)
-
-        models = load_final_models()
-
-        y_train = pool_df(df, splits)[COLS["target"]].to_numpy()
-
-        results = evaluate_svr_models(
-            models, y_train, rehearsal_df
-        )
-
-        print("Rehearsal rows:", len(rehearsal_df))
-        print(results)
-
-        y_true = rehearsal_df[COLS["target"]].to_numpy()
-        rbf_pred = predict_svr(models, rehearsal_df, kernel="rbf")
-        mlp_predictions = predict_mlp(models, rehearsal_df)
-        cnn_predictions = predict_cnn(models, rehearsal_df)
-        output_dir = ARTIFACT_DIR / "hussain" / "rehearsal"
-
-        save_mlp_results(
-            y_true,
-            rbf_pred,
-            mlp_predictions,
-            output_dir,
-        )
-
-        cnn_results = evaluate_cnn_models(y_true, cnn_predictions)
-        cnn_results.to_csv(output_dir / "cnn_results.csv")
-        cnn_bootstrap = compare_bootstrap(
-            y_true,
-            rbf_pred,
-            cnn_predictions,
-        )
-        cnn_bootstrap.to_csv(
-            output_dir / "cnn_bootstrap_results.csv",
-            index=False,
-        )
-
-        residuals = analyze_svr(models, rehearsal_df)
-
-        save_residual_analysis(residuals, output_dir)
-
-        save_evaluation_results(results, output_dir)
-
-        save_markdown_report(
-            results, residuals, splits, output_dir
-        )
-
-        print("\nRehearsal completed successfully.")
+        mode = "rehearsal"
+        df_rows = load_rehearsal_data(df, splits)
 
     else:
-        raise SystemExit(
-            "Final evaluation is disabled until MLP integration "
-            "and team verification are complete."
-        )
+        mode = "final_test"
+        df_rows = load_test_once(df, splits, confirm_final=True)
+
+    output_dir = ARTIFACT_DIR / "hussain" / mode
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    print("Evaluation rows:", len(df_rows))
+
+    y_true = df_rows[COLS["target"]].to_numpy()
+
+    results = evaluate_svr_models(
+        models, y_train, df_rows
+    )
+
+    rbf_pred = predict_svr(models, df_rows, kernel="rbf")
+    mlp_predictions = predict_mlp(models, df_rows)
+    cnn_predictions = predict_cnn(models, df_rows)
+
+    mlp_results, mlp_summary, bootstrap_results = save_mlp_results(
+        y_true,
+        rbf_pred,
+        mlp_predictions,
+        output_dir
+    )
+
+    cnn_results = evaluate_cnn_models(
+        y_true, cnn_predictions
+    )
+
+    cnn_summary = summarize_mlp_results(cnn_results)
+
+    cnn_bootstrap = compare_bootstrap(
+        y_true,
+        rbf_pred,
+        cnn_predictions
+    )
+
+    cnn_results.to_csv(output_dir / "cnn_results.csv")
+    cnn_summary.to_csv(output_dir / "cnn_summary.csv")
+    cnn_bootstrap.to_csv(output_dir / "cnn_bootstrap_results.csv")
+
+    results.loc["MLP Mean"] = mlp_results.mean()
+    results.loc["CNN Mean"] = cnn_results.mean()
+
+    residuals = analyze_svr(models, df_rows)
+
+    save_residual_analysis(residuals, output_dir)
+
+    save_evaluation_results(results, output_dir, mode)
+
+    save_markdown_report(
+        results,
+        residuals,
+        splits,
+        output_dir,
+        mlp_summary,
+        bootstrap_results,
+        cnn_summary,
+        cnn_bootstrap,
+        manifest,
+        mode
+    )
+
+    print("\nModel Performance:")
+    print(results)
+
+    print(f"\n{mode} completed successfully.")
