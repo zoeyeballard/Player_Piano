@@ -1,0 +1,19 @@
+{
+  "lr": 9.999999999999999e-05,
+  "weight_decay": 0.0001,
+  "batch_size": 64,
+  "epochs": 458,
+  "hidden": [
+    64,
+    64,
+    32
+  ],
+  "dropout": 0.7,
+  "seeds": [
+    0
+  ],
+  "split_fingerprint": "ac599db668cc",
+  "daniel_stand_in": false,
+  "hussain_stand_in": true,
+  "best_smoothed_val_rmse": 0.24740250924980473
+}

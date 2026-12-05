@@ -10,3 +10,4 @@ jupyter
 nbformat
 nbconvert
 pytest
+tabulate

@@ -51,3 +51,106 @@ Daniel's code must live under `src/piano/daniel/` and satisfy this contract. If 
 differ, re-export the contract functions from `src/piano/daniel/__init__.py` or provide
 `src/piano/daniel/adapter.py`. Daniel must also produce `artifacts/splits.json` in the same
 format. Detailed swap steps are maintained in `SWAP_GUIDE.md` during Phase 4.
+
+## Hussain contract
+
+```python
+# src/piano/hussain/__init__.py
+STAND_IN: bool
+
+# src/piano/hussain/metrics.py
+def rmse(y_true, y_pred) -> float
+def mae(y_true, y_pred) -> float
+def r2(y_true, y_pred) -> float
+def evaluate_all(y_true, y_pred) -> dict
+def mean_predictor_baseline(y_train, y_eval) -> dict
+def bootstrap_rmse_diff_ci(y_true, pred_a, pred_b, n_boot=2000, alpha=0.05, seed=SEED) -> dict
+
+# src/piano/hussain/conv_branch.py
+class ConvBranch(torch.nn.Module):
+    def __init__(n_skills=10, n_filters=16, kernel_size=3, out_dim=32, dropout=0.1): ...
+    def forward(x_skills): ...
+```
+
+Other Hussain files may write `artifacts/hussain/selected_conv.json` with optional conv hyperparameters
+and epochs/lr fields. Present keys override matching values in the Zoey CNN configuration.
+
+## Zoey API
+
+```python
+# src/piano/zoey/data_access.py
+def load_all() -> tuple[pd.DataFrame, Splits]
+def pool_df(df, splits) -> pd.DataFrame
+@dataclass
+class FoldData: train: FeatureSet; val: FeatureSet; skill_order: list[str]; train_ids: np.ndarray; val_ids: np.ndarray
+def fold_features(df, splits, fold_i, order_mode="clustered", skill_order=None, shuffle_seed=0) -> FoldData
+
+# src/piano/zoey/piano_net.py
+@dataclass
+class CNNConfig:
+    lr: float = 1e-3
+    weight_decay: float = 1e-4
+    batch_size: int = 64
+    epochs: int = 100
+    dense_hidden: tuple = (64, 32)
+    dense_dropout: float = 0.1
+    head_hidden: int = 32
+    conv_n_filters: int = 16
+    conv_kernel_size: int = 3
+    conv_out_dim: int = 32
+    conv_dropout: float = 0.1
+
+def load_selected_cnn_config() -> CNNConfig
+
+# src/piano/zoey/cnn_tuning.py
+@dataclass
+class CVResult:
+    per_seed_fold_rmse: np.ndarray
+    mean_rmse: float
+    sd_rmse: float
+    oof_pred: np.ndarray
+    oof_row_ids: np.ndarray
+
+def cv_cnn(cfg, df, splits, seeds=(0,), order_mode="clustered", skill_order=None, shuffle_seed=0) -> CVResult
+def cv_curves(cfg, df, splits, max_epochs=150, seeds=(0,), order_mode="clustered", skill_order=None, shuffle_seed=0) -> dict
+def best_epoch_from_curves(curves, smooth=5) -> tuple[int, float]
+
+# src/piano/zoey/predict.py
+def load_final_models() -> "FinalModels"
+def predict_svr(models, df_rows, kernel="rbf") -> np.ndarray
+def predict_cnn(models, df_rows) -> np.ndarray
+
+# src/piano/test_guard.py
+def load_test_once(df, splits, confirm_final=False, force=False) -> pd.DataFrame
+```
+
+## Zoey API, MLP additions
+
+These additions do not change the existing Zoey API signatures.
+
+```python
+# src/piano/zoey/mlp_net.py
+@dataclass
+class MLPConfig:
+    lr: float = 1e-3
+    weight_decay: float = 1e-4
+    batch_size: int = 64
+    epochs: int = 100
+    hidden: tuple = (64, 32)
+    dropout: float = 0.1
+
+def load_selected_mlp_config() -> MLPConfig
+
+# src/piano/zoey/mlp_tuning.py
+def cv_mlp(cfg, df, splits, seeds=(0,)) -> CVResult
+def cv_mlp_curves(cfg, df, splits, max_epochs=150, seeds=(0,)) -> dict
+
+# src/piano/zoey/predict.py
+def predict_mlp(models, df_rows) -> np.ndarray
+    # Shape (n_seeds, n_rows); outputs are in [0, 1].
+
+# artifacts/zoey/models/manifest.json
+designated_neural: "mlp" | "cnn"
+decision_rule_commit_hash: str
+selected_mlp: MLPConfig
+```
