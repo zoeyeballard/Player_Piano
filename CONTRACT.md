@@ -56,7 +56,12 @@ format. Detailed swap steps are maintained in `SWAP_GUIDE.md` during Phase 4.
 
 ```python
 # src/piano/hussain/__init__.py
-STAND_IN: bool
+STAND_IN: bool                 # False: Hussain's evaluation/analysis are real implementations
+EVALUATION_STAND_IN: bool      # False
+ANALYSIS_STAND_IN: bool        # False
+METRICS_STAND_IN: bool         # True: legacy metrics.py is Zoey-authored
+CONV_BRANCH_STAND_IN: bool     # True: legacy CNN branch is Zoey-authored
+LEGACY_STAND_IN: bool          # True when either legacy component is a stand-in
 
 # src/piano/hussain/metrics.py
 def rmse(y_true, y_pred) -> float

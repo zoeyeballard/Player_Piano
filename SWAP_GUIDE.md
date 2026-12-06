@@ -28,10 +28,12 @@ git checkout daniel/stand-in -- src/piano/daniel artifacts/splits.json
 python -m pytest tests/contract -q
 ```
 
-## Hussain pipeline swap
+## Hussain implementation status
 
-Hussain's implementation must live in `src/piano/hussain/` and expose the metrics and
-`ConvBranch` contract from `CONTRACT.md`.
+Hussain's evaluation and analysis implementations are integrated in
+`src/piano/hussain/evaluation.py` and `analysis.py`. The legacy `metrics.py` and
+CNN-only `conv_branch.py` remain explicitly marked stand-ins; the current submission
+notebooks do not use CNN.
 
 Hussain pushes branch `hussain/real`, then I run:
 
@@ -40,5 +42,5 @@ scripts/swap_in_hussain.sh hussain/real
 ```
 
 The script requires a clean worktree, swaps `src/piano/hussain/` and
-`artifacts/hussain/`, runs the Hussain contract tests, prints `STAND_IN`, and reminds me to
-re-run `make all`.
+`artifacts/hussain/`, runs the Hussain contract tests, prints the evaluation, analysis,
+metrics, and legacy convolution status separately, and reminds me to re-run `make all`.

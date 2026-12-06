@@ -252,7 +252,10 @@ def save_markdown_report(
         report += "**REHEARSAL ONLY - NOT FINAL RESULTS**\n\n"
 
     report += f"Daniel stand-in: {daniel.STAND_IN}\n\n"
-    report += f"Hussain stand-in: {hussain.STAND_IN}\n\n"
+    report += f"Hussain evaluation stand-in: {hussain.EVALUATION_STAND_IN}\n\n"
+    report += f"Hussain analysis stand-in: {hussain.ANALYSIS_STAND_IN}\n\n"
+    report += f"Hussain metrics stand-in: {hussain.METRICS_STAND_IN}\n\n"
+    report += f"Hussain legacy conv-branch stand-in: {hussain.CONV_BRANCH_STAND_IN}\n\n"
 
     report += (
         f"Model Daniel stand-in: "
@@ -260,7 +263,7 @@ def save_markdown_report(
     )
 
     report += (
-        f"Model Hussain stand-in: "
+        f"Model Hussain legacy-component stand-in: "
         f"{manifest['hussain_stand_in']}\n\n"
     )
 

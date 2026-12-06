@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 import torch
 
+import piano.hussain as hussain
 from piano.hussain.conv_branch import ConvBranch
 from piano.hussain.metrics import (
     bootstrap_rmse_diff_ci,
@@ -10,6 +11,15 @@ from piano.hussain.metrics import (
     r2,
     rmse,
 )
+
+
+def test_hussain_implementation_status_is_component_specific():
+    assert hussain.STAND_IN is False
+    assert hussain.EVALUATION_STAND_IN is False
+    assert hussain.ANALYSIS_STAND_IN is False
+    assert hussain.METRICS_STAND_IN is True
+    assert hussain.CONV_BRANCH_STAND_IN is True
+    assert hussain.LEGACY_STAND_IN is True
 
 
 def test_metrics_hand_computed():

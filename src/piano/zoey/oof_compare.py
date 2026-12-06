@@ -11,7 +11,12 @@ from piano.config import ARTIFACT_DIR, SEED
 from piano.daniel import STAND_IN as DANIEL_STAND_IN
 from piano.daniel.data import load_clean, load_splits
 from piano.daniel.experiments import run_shuffled_control
-from piano.hussain import STAND_IN as HUSSAIN_STAND_IN
+from piano.hussain import (
+    ANALYSIS_STAND_IN as HUSSAIN_ANALYSIS_STAND_IN,
+    CONV_BRANCH_STAND_IN as HUSSAIN_CONV_BRANCH_STAND_IN,
+    EVALUATION_STAND_IN as HUSSAIN_EVALUATION_STAND_IN,
+    METRICS_STAND_IN as HUSSAIN_METRICS_STAND_IN,
+)
 from piano.hussain.metrics import (
     bootstrap_rmse_diff_ci,
     evaluate_all,
@@ -237,7 +242,10 @@ def run_oof_comparison():
         "## Stand-ins",
         "",
         f"- Daniel pipeline: STAND_IN={bool(DANIEL_STAND_IN)}",
-        f"- Hussain metrics and convolution branch: STAND_IN={bool(HUSSAIN_STAND_IN)}",
+        f"- Hussain evaluation: STAND_IN={bool(HUSSAIN_EVALUATION_STAND_IN)}",
+        f"- Hussain analysis: STAND_IN={bool(HUSSAIN_ANALYSIS_STAND_IN)}",
+        f"- Hussain metrics: STAND_IN={bool(HUSSAIN_METRICS_STAND_IN)}",
+        f"- Hussain legacy convolution branch: STAND_IN={bool(HUSSAIN_CONV_BRANCH_STAND_IN)}",
         "",
         "## Daniel shuffled-control integration",
         "",

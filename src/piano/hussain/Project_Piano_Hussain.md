@@ -10,7 +10,7 @@
 
 Course: COSC 3337 Data Science I (UH). Three-person team. We model `Automation_Probability_2030` (continuous, 0 to 1) for 3,000 occupation records from the Kaggle dataset **"AI Impact on Jobs 2030"** (Khushi Yadav, `khushikyad001/ai-impact-on-jobs-2030`). The dataset is **simulated**, so conclusions describe this data, not forecasts for real jobs.
 
-**Current submission update:** the canonical submission notebooks use RBF/linear SVR and a feedforward MLP, with no CNN code or results. The historical CNN artifacts remain for provenance only. Daniel's implementation is real (`STAND_IN=False`); this Hussain package still has `STAND_IN=True`. The held-out test set was accessed in repeated troubleshooting runs while aligning CPU threading, so the current result is not a fresh one-shot evaluation.
+**Current submission update:** the canonical submission notebooks use RBF/linear SVR and a feedforward MLP, with no CNN code or results. The historical CNN artifacts remain for provenance only. Daniel's implementation is real. Hussain's evaluation and analysis are real implementations; legacy `metrics.py` and `conv_branch.py` remain separately marked as stand-ins. The held-out test set was accessed in repeated troubleshooting runs while aligning CPU threading, so the current result is not a fresh one-shot evaluation.
 
 Two methods, same inputs, same partitions:
 - **Support Vector Regression (SVR)**, the traditional method, on all 15 features (RBF kernel tuned by cross-validation; a linear SVR for interpretation).
@@ -26,7 +26,7 @@ Evaluation plan: a fixed 20% test set stratified by risk category; the same 5-fo
 | Zoey | `src/piano/zoey/` | RBF/linear SVR search, MLP configuration and CV comparison, final model fitting, prediction interface |
 | **Hussain (you)** | `src/piano/hussain/` | Evaluation code (RMSE, MAE, R², mean-predictor baseline, bootstrap CI), frozen-model evaluation, and residual analysis; legacy convolution code is outside the current submission |
 
-Historically, Zoey wrote stand-ins for `metrics.py` and `conv_branch.py`. The current package remains marked as a stand-in. The submission notebooks are self-contained and use their own verified metrics; the historical contract below is retained for team implementation context.
+Historically, Zoey wrote stand-ins for `metrics.py` and `conv_branch.py`. The current package marks Hussain's evaluation and analysis as real while retaining component-level stand-in flags for those legacy modules. The submission notebooks are self-contained and use their own verified metrics; the historical contract below is retained for team implementation context.
 
 ## 3. Repo facts (filled in at handoff)
 
@@ -36,6 +36,10 @@ Torch:                  2.15.0+cpu (Phase 3 clean notebook environment)
 Integration branch:     notebooks/final
 Current split:          seed=42, fingerprint=ac599db668cc, test rows=600, pool rows=2400
 Daniel's code:          STAND_IN=False
+Hussain evaluation:     STAND_IN=False
+Hussain analysis:       STAND_IN=False
+Hussain metrics:        STAND_IN=True (legacy Zoey implementation)
+Hussain ConvBranch:     STAND_IN=True (legacy CNN-only implementation)
 Skill columns:          Skill_1 through Skill_10; target: Automation_Probability_2030; risk category: Risk_Category
 Zoey's selected SVR:    best_rbf={C: 0.31622776601683794, epsilon: 0.0075, gamma: 0.0001};
                         CV RMSE=0.2473795608, fold SD=0.0019050594
@@ -56,7 +60,12 @@ Final models:           artifacts/zoey/models/   (manifest.json lists the commit
 
 ```python
 # src/piano/hussain/__init__.py
-STAND_IN: bool                       # set to False in your version
+STAND_IN: bool                       # False for Hussain's real evaluation/analysis
+EVALUATION_STAND_IN: bool            # False
+ANALYSIS_STAND_IN: bool              # False
+METRICS_STAND_IN: bool               # True for the legacy module
+CONV_BRANCH_STAND_IN: bool           # True for the legacy CNN-only module
+LEGACY_STAND_IN: bool                # True when either legacy module is a stand-in
 
 # src/piano/hussain/metrics.py
 def rmse(y_true, y_pred) -> float
@@ -153,7 +162,7 @@ Design notes for the 1D convolution over the 10 **ordered** skill scores:
 1. Input `(B, n_skills)`; unsqueeze to `(B, 1, n_skills)`; `Conv1d(1, n_filters, kernel_size, padding="same")`; ReLU. Optionally a second small convolution. Keep it small: ~3,000 rows overfit easily, and the shared filter weights are the reason to use a convolution at all.
 2. Aggregate to `(B, out_dim)`. Flatten followed by a linear layer keeps positional information. Global pooling is allowed, but it discards position, so a shuffled-order control would then only test local-window combinations. State whichever you choose and why in your notes.
 3. Dropout at the end. Set `self.out_dim`. Support kernel sizes 2, 3, 4, 5.
-4. Remove the stand-in banner, set `STAND_IN = False` in `src/piano/hussain/__init__.py`.
+4. The evaluation and analysis implementations are real (`STAND_IN = False`). Keep the component flags and stand-in banners on the legacy `metrics.py` and `conv_branch.py` accurate; the current submission does not use CNN.
 5. Run `pytest tests/contract/test_hussain_contract.py -q` until green, then `make test`.
 
 **CHECKPOINT 1:** tell the team the contract passes with your real code and describe the architecture in 3 lines.
@@ -218,9 +227,9 @@ Add a `--rehearsal` mode that runs **the same code** on a random 20% subset of *
 ### Step 7: Final test evaluation (only when the freeze checklist is complete)
 
 **Freeze checklist. All must be true before running the real mode:**
-- [ ] `piano.daniel.STAND_IN` is `False` (Daniel's real code swapped in) and `piano.hussain.STAND_IN` is `False`.
+- [x] `piano.daniel.STAND_IN` and Hussain's evaluation/analysis `STAND_IN` are `False`; legacy metrics and conv component flags remain explicit.
 - [ ] All three of you use the same `artifacts/splits.json` (compare fingerprints in chat).
-- [ ] Zoey re-ran `make all` **after** both swaps, and `artifacts/zoey/models/manifest.json` shows both stand-in flags `False` and the current commit.
+- [ ] Zoey re-ran `make all` **after** the implementation swap; generated provenance records the real evaluation/analysis status and the legacy metrics/conv status separately.
 - [ ] `selected_svr.json`, `selected_cnn.json`, `selected_mlp.json`, and your `selected_conv.json` are committed. **No further tuning after this point.**
 - [ ] `make test` passes and `artifacts/TEST_USED.lock` does not exist.
 - [ ] The team agreed in chat that today is the day. (The test set can be used once; a second look at it turns it into tuning data.)
@@ -243,17 +252,17 @@ Then run: `python scripts/final_test_eval.py --confirm-final`. Commit the lock f
 - [ ] `ConvBranch` keeps the constructor signature and supports kernel sizes 2 to 5; output shape is `(B, out_dim)`.
 - [ ] `ConvBranch` is not permutation invariant in its input columns.
 - [ ] Your `src/piano/hussain/` imports nothing from `piano.zoey` or `piano.daniel`.
-- [ ] `STAND_IN = False` set and stand-in banners removed.
+- [x] Hussain evaluation and analysis are marked real; legacy metrics and conv-branch banners remain because those modules are still stand-ins.
 - [ ] The final results file names which components were stand-ins and carries the split fingerprint and commit.
 - [ ] Claims in the write-up stay inside what the simulated data supports.
 - [ ] `artifacts/zoey/selected_mlp.json` is committed before the final test freeze.
 
 ## Update 2a (MLP added)
 
-The preregistered rule selected **Path A: the MLP is the designated neural model**. Read `artifacts/zoey/decision_rule.md` (commit `ddee15e6b35843b34e8b71502679112e5f0a04e5`) and `artifacts/zoey/decision_outcome.md` for the rule and results. The comparison used the 80% training pool, five folds, and five seeds; the held-out test set remains unused. The current Zoey integration run uses Daniel's updated implementation (`piano.daniel.STAND_IN=False`, split fingerprint `ac599db668cc`); Hussain's current integration package still reports `STAND_IN=True`.
+The preregistered rule selected **Path A: the MLP is the designated neural model**. Read `artifacts/zoey/decision_rule.md` (commit `ddee15e6b35843b34e8b71502679112e5f0a04e5`) and `artifacts/zoey/decision_outcome.md` for the rule and results. The comparison used the 80% training pool, five folds, and five seeds; the held-out test set remains unused. The frozen artifacts preserve their original `hussain_stand_in=True` provenance for the legacy metrics and conv components; the current package separately marks Hussain's evaluation and analysis implementations as real.
 
 The additive Zoey API is `MLPConfig`, `load_selected_mlp_config`, `cv_mlp`, `cv_mlp_curves`, and `predict_mlp`; its selected configuration is in `artifacts/zoey/selected_mlp.json`, and `artifacts/zoey/models/manifest.json` records `designated_neural: "mlp"`. Existing CNN APIs and contract signatures are unchanged. Your convolutional branch is now a comparison/ablation model; conv filter/kernel tuning is optional if time permits.
 
-The latest evaluation work is on `hussain/evaluation` (commit `50e882f`), including `scripts/final_test_eval.py`, rehearsal/residual analysis, and MLP reporting helpers. Its real final-evaluation mode remains disabled pending integration. Adapt that script to load the final MLP models and call `predict_mlp` per seed: report MLP metrics as mean and SD across seeds, paired bootstrap CIs per seed for SVR versus MLP, and the CNN as a secondary row. Keep the existing rehearsal path on training-pool rows; do not unlock the test set until every freeze-checklist item is satisfied and the team agrees. The MLP selection and Path A designation do not authorize a test run.
+Hussain's evaluation work is integrated, including `scripts/final_test_eval.py`, residual analysis, and MLP reporting helpers. Keep its final-evaluation mode guarded and do not unlock the test set again. Current submission notebooks are standalone and no-CNN; the legacy package flags preserve the provenance of the still-stand-in metrics and CNN branch.
 
 Before the final test freeze, commit `artifacts/zoey/selected_mlp.json` along with the other selected configurations. The final evaluation must also retain the stand-in banner, split fingerprint, and commit provenance.

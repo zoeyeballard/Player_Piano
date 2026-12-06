@@ -15,7 +15,13 @@ from piano.daniel import STAND_IN as DANIEL_STAND_IN
 from piano.daniel.data import load_clean, load_splits
 from piano.daniel.preprocess import Preprocessor
 from piano.daniel.skill_order import compute_skill_order
-from piano.hussain import STAND_IN as HUSSAIN_STAND_IN
+from piano.hussain import (
+    ANALYSIS_STAND_IN as HUSSAIN_ANALYSIS_STAND_IN,
+    CONV_BRANCH_STAND_IN as HUSSAIN_CONV_BRANCH_STAND_IN,
+    EVALUATION_STAND_IN as HUSSAIN_EVALUATION_STAND_IN,
+    LEGACY_STAND_IN as HUSSAIN_STAND_IN,
+    METRICS_STAND_IN as HUSSAIN_METRICS_STAND_IN,
+)
 from piano.zoey.data_access import pool_df
 from piano.zoey.mlp_net import load_selected_mlp_config
 from piano.zoey.piano_net import load_selected_cnn_config
@@ -129,6 +135,10 @@ def fit_final(seeds=(0, 1, 2, 3, 4)):
         "selected_mlp": _mlp_config_dict(mlp_cfg),
         "daniel_stand_in": bool(DANIEL_STAND_IN),
         "hussain_stand_in": bool(HUSSAIN_STAND_IN),
+        "hussain_evaluation_stand_in": bool(HUSSAIN_EVALUATION_STAND_IN),
+        "hussain_analysis_stand_in": bool(HUSSAIN_ANALYSIS_STAND_IN),
+        "hussain_metrics_stand_in": bool(HUSSAIN_METRICS_STAND_IN),
+        "hussain_conv_branch_stand_in": bool(HUSSAIN_CONV_BRANCH_STAND_IN),
         "seeds": list(seeds),
     }
     (output_dir / "config.json").write_text(

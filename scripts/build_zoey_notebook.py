@@ -34,7 +34,10 @@ def main():
             "artifacts = repo_root / 'artifacts'\n"
             "splits = load_splits()\n"
             "print('daniel_STAND_IN:', daniel.STAND_IN)\n"
-            "print('hussain_STAND_IN:', hussain.STAND_IN)\n"
+            "print('hussain_evaluation_STAND_IN:', hussain.EVALUATION_STAND_IN)\n"
+            "print('hussain_analysis_STAND_IN:', hussain.ANALYSIS_STAND_IN)\n"
+            "print('hussain_metrics_STAND_IN:', hussain.METRICS_STAND_IN)\n"
+            "print('hussain_legacy_conv_STAND_IN:', hussain.CONV_BRANCH_STAND_IN)\n"
             "print('split_fingerprint:', splits.fingerprint)"
         ),
         code(

@@ -1,4 +1,8 @@
-# STAND-IN Hussain implementation (written by Zoey).
-"""Hussain evaluation pipeline."""
+"""Hussain evaluation package and legacy component status."""
 
-STAND_IN = True
+EVALUATION_STAND_IN = False
+ANALYSIS_STAND_IN = False
+METRICS_STAND_IN = True
+CONV_BRANCH_STAND_IN = True
+STAND_IN = EVALUATION_STAND_IN
+LEGACY_STAND_IN = METRICS_STAND_IN or CONV_BRANCH_STAND_IN

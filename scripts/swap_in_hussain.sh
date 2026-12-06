@@ -19,6 +19,9 @@ python -m pytest tests/contract/test_hussain_contract.py -q
 
 python - <<'PY'
 import piano.hussain as hussain
-print(f"STAND_IN: {hussain.STAND_IN}")
+print(f"Evaluation STAND_IN: {hussain.EVALUATION_STAND_IN}")
+print(f"Analysis STAND_IN: {hussain.ANALYSIS_STAND_IN}")
+print(f"Metrics STAND_IN: {hussain.METRICS_STAND_IN}")
+print(f"Legacy ConvBranch STAND_IN: {hussain.CONV_BRANCH_STAND_IN}")
 print("Reminder: re-run make all because Hussain results may have changed.")
 PY

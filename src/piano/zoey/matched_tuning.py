@@ -12,7 +12,13 @@ from piano.config import ARTIFACT_DIR
 from piano.daniel.data import load_clean, load_splits
 from piano.daniel import STAND_IN as DANIEL_STAND_IN
 from piano.hussain.metrics import mean_predictor_baseline
-from piano.hussain import STAND_IN as HUSSAIN_STAND_IN
+from piano.hussain import (
+    ANALYSIS_STAND_IN as HUSSAIN_ANALYSIS_STAND_IN,
+    CONV_BRANCH_STAND_IN as HUSSAIN_CONV_BRANCH_STAND_IN,
+    EVALUATION_STAND_IN as HUSSAIN_EVALUATION_STAND_IN,
+    LEGACY_STAND_IN as HUSSAIN_STAND_IN,
+    METRICS_STAND_IN as HUSSAIN_METRICS_STAND_IN,
+)
 from piano.zoey.cnn_tuning import best_epoch_from_curves, cv_curves
 from piano.zoey.data_access import fold_features
 from piano.zoey.mlp_net import MLPConfig
@@ -514,6 +520,10 @@ class MatchedTuning:
             "split_fingerprint": self.splits.fingerprint,
             "daniel_stand_in": bool(DANIEL_STAND_IN),
             "hussain_stand_in": bool(HUSSAIN_STAND_IN),
+            "hussain_evaluation_stand_in": bool(HUSSAIN_EVALUATION_STAND_IN),
+            "hussain_analysis_stand_in": bool(HUSSAIN_ANALYSIS_STAND_IN),
+            "hussain_metrics_stand_in": bool(HUSSAIN_METRICS_STAND_IN),
+            "hussain_conv_branch_stand_in": bool(HUSSAIN_CONV_BRANCH_STAND_IN),
             "best_smoothed_val_rmse": self.selected_mlp_score,
         }
         (self.output_dir / "selected_mlp.json").write_text(

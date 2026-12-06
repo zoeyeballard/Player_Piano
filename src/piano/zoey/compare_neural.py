@@ -11,7 +11,12 @@ import torch
 from piano.config import ARTIFACT_DIR, COLS, SEED
 from piano.daniel import STAND_IN as DANIEL_STAND_IN
 from piano.daniel.data import load_clean, load_splits, rows
-from piano.hussain import STAND_IN as HUSSAIN_STAND_IN
+from piano.hussain import (
+    ANALYSIS_STAND_IN as HUSSAIN_ANALYSIS_STAND_IN,
+    CONV_BRANCH_STAND_IN as HUSSAIN_CONV_BRANCH_STAND_IN,
+    EVALUATION_STAND_IN as HUSSAIN_EVALUATION_STAND_IN,
+    METRICS_STAND_IN as HUSSAIN_METRICS_STAND_IN,
+)
 from piano.hussain.metrics import (
     bootstrap_rmse_diff_ci,
     evaluate_all,
@@ -367,7 +372,10 @@ def run_neural_comparison():
     neural_beats_svr = bool((neural_rbf["hi"] < 0).any())
     standin_banner = (
         f"Stand-ins: Daniel={bool(DANIEL_STAND_IN)}; "
-        f"Hussain={bool(HUSSAIN_STAND_IN)}."
+        f"Hussain evaluation={bool(HUSSAIN_EVALUATION_STAND_IN)}, "
+        f"analysis={bool(HUSSAIN_ANALYSIS_STAND_IN)}, "
+        f"metrics={bool(HUSSAIN_METRICS_STAND_IN)}, "
+        f"legacy conv={bool(HUSSAIN_CONV_BRANCH_STAND_IN)}."
     )
     boot_lines = []
     for row in bootstrap_rows:

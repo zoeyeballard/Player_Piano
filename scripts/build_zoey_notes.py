@@ -64,7 +64,7 @@ def main():
         "## Caveats",
         "",
         "- The data are simulated; findings describe fit quality on this dataset, not real-world occupation outcomes.",
-        "- Daniel's pipeline and Hussain's metrics/convolution branch are stand-ins until their real implementations pass the contracts.",
+        "- Daniel's pipeline and Hussain's evaluation/analysis are real implementations; Hussain's metrics and legacy convolution branch remain stand-ins. CNN is excluded from the current submission.",
         "- Ordered skill clustering is recomputed on each fold's training rows for CV, while the team plan uses ordering conventions that should be reconciled after swaps.",
         "- The fixed final epoch was selected from 64%-size training folds and reused on the final 80% pool.",
         "- CNN uncertainty is represented across seeds and folds only.",

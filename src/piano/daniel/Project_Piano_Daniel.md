@@ -10,7 +10,7 @@
 
 Course: COSC 3337 Data Science I (UH). Three-person team. We model `Automation_Probability_2030` (continuous, 0 to 1) for 3,000 occupation records from the Kaggle dataset **"AI Impact on Jobs 2030"** (Khushi Yadav, `khushikyad001/ai-impact-on-jobs-2030`). The data are **simulated**, so conclusions describe this dataset, not forecasts for real jobs.
 
-**Current submission update:** the three canonical notebooks use RBF/linear SVR and a feedforward MLP. They do not use or include CNN. Historical CNN source and artifacts remain in the repository as provenance only. Daniel's integration is no longer a stand-in; Hussain's evaluation/conv package still reports `STAND_IN = True`.
+**Current submission update:** the three canonical notebooks use RBF/linear SVR and a feedforward MLP. They do not use or include CNN. Historical CNN source and artifacts remain in the repository as provenance only. Daniel's integration is real. Hussain's evaluation and analysis are real implementations; his legacy metrics and CNN branch are separately marked as stand-ins.
 
 Features (15): average salary, years of experience, education level, AI exposure index, tech growth factor, `Skill_1`..`Skill_10`. Job title is an identifier only. The **risk category column is never a feature** (it is derived from the target); it is used only to stratify splits.
 
