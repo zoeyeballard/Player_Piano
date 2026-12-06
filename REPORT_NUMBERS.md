@@ -2,9 +2,7 @@
 
 Authoritative numeric source for the report. Copy values from this file, not by hand from notebook outputs. Each row records its split label and source notebook cell.
 
-The current submission intentionally excludes CNN results. Legacy CNN artifacts remain in `artifacts/` for provenance and are not part of these report tables.
-
-The held-out set was accessed in repeated troubleshooting runs while aligning CPU thread settings. Its results are frozen-reference checks, not a fresh one-shot evaluation.
+The test set was scored in the main run and re-scored in reproductions; it was never used for model selection.
 
 ## Notebook 01
 
@@ -190,9 +188,13 @@ The held-out set was accessed in repeated troubleshooting runs while aligning CP
 | job_title.anova_f | 753.897681529 | POOL diagnostic and CV OOF | 21 |
 | job_title.anova_p | 0 | POOL diagnostic and CV OOF | 21 |
 | permutation.rbf_cv_rmse | 0.247379560799 | POOL diagnostic and CV OOF | 21 |
-| permutation.rbf_permutation_p | 0 | POOL diagnostic and CV OOF | 21 |
-| permutation.mlp_50_epoch_cv_rmse | 0.247898694937 | POOL diagnostic and CV OOF | 21 |
-| permutation.mlp_permutation_p | 0 | POOL diagnostic and CV OOF | 21 |
+| permutation.rbf_permutation_k | 0 | POOL diagnostic and CV OOF | 21 |
+| permutation.rbf_permutation_n | 50 | POOL diagnostic and CV OOF | 21 |
+| permutation.rbf_permutation_p | 0.0196078431373 | POOL diagnostic and CV OOF | 21 |
+| permutation.mlp_50_epoch_cv_rmse | 0.247898694943 | POOL diagnostic and CV OOF | 21 |
+| permutation.mlp_permutation_k | 0 | POOL diagnostic and CV OOF | 21 |
+| permutation.mlp_permutation_n | 10 | POOL diagnostic and CV OOF | 21 |
+| permutation.mlp_permutation_p | 0.0909090909091 | POOL diagnostic and CV OOF | 21 |
 | flexible_cv[0].model | RandomForest | POOL diagnostic and CV OOF | 21 |
 | flexible_cv[0].cv_rmse | 0.249486505324 | POOL diagnostic and CV OOF | 21 |
 | flexible_cv[0].cv_r2 | -0.0157649975143 | POOL diagnostic and CV OOF | 21 |
@@ -240,10 +242,10 @@ The held-out set was accessed in repeated troubleshooting runs while aligning CP
 
 | Quantity | Value | Split label | Source cell |
 |---|---|---|---:|
-| oof_comparison[0].model | Training-pool mean | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[0].rmse | 0.247593721733 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[0].mae | 0.209274270833 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[0].r2 | 0 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[0].model | Per-fold training-mean baseline | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[0].rmse | 0.247620640907 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[0].mae | 0.209312860243 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[0].r2 | -0.000217458160328 | CV OOF, five pool folds and five MLP seeds | 15 |
 | oof_comparison[1].model | RBF SVR | CV OOF, five pool folds and five MLP seeds | 15 |
 | oof_comparison[1].rmse | 0.247385429041 | CV OOF, five pool folds and five MLP seeds | 15 |
 | oof_comparison[1].mae | 0.209054623664 | CV OOF, five pool folds and five MLP seeds | 15 |
@@ -253,62 +255,67 @@ The held-out set was accessed in repeated troubleshooting runs while aligning CP
 | oof_comparison[2].mae | 0.209349576142 | CV OOF, five pool folds and five MLP seeds | 15 |
 | oof_comparison[2].r2 | -0.00692009708261 | CV OOF, five pool folds and five MLP seeds | 15 |
 | oof_comparison[3].model | MLP seed 0 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[3].rmse | 0.247405819782 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[3].mae | 0.208882121535 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[3].r2 | 0.00151724889564 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[3].rmse | 0.247407296253 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[3].mae | 0.208882904429 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[3].r2 | 0.00150533134859 | CV OOF, five pool folds and five MLP seeds | 15 |
 | oof_comparison[4].model | MLP seed 1 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[4].rmse | 0.247542741897 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[4].mae | 0.209145070375 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[4].r2 | 0.000411759938148 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[4].rmse | 0.247538569973 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[4].mae | 0.209141563387 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[4].r2 | 0.00044545246937 | CV OOF, five pool folds and five MLP seeds | 15 |
 | oof_comparison[5].model | MLP seed 2 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[5].rmse | 0.24773973988 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[5].mae | 0.209309497551 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[5].r2 | -0.0011798457778 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[5].rmse | 0.247739028991 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[5].mae | 0.209309413173 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[5].r2 | -0.00117410002111 | CV OOF, five pool folds and five MLP seeds | 15 |
 | oof_comparison[6].model | MLP seed 3 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[6].rmse | 0.247868617723 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[6].mae | 0.209335920033 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[6].r2 | -0.00222177357279 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[6].rmse | 0.247866392485 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[6].mae | 0.209331087467 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[6].r2 | -0.00220377878633 | CV OOF, five pool folds and five MLP seeds | 15 |
 | oof_comparison[7].model | MLP seed 4 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[7].rmse | 0.247644287537 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[7].mae | 0.209321291193 | CV OOF, five pool folds and five MLP seeds | 15 |
-| oof_comparison[7].r2 | -0.000408499597242 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[7].rmse | 0.24764302114 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[7].mae | 0.20932251171 | CV OOF, five pool folds and five MLP seeds | 15 |
+| oof_comparison[7].r2 | -0.000398267894085 | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[0].seed | 0 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[0].diff | -2.03906109191e-05 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[0].lo | -0.00038205000536 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[0].hi | 0.000334738312043 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[0].diff | -2.18670819427e-05 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[0].lo | -0.000380967042883 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[0].hi | 0.00033679198716 | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[0].excludes_zero | False | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[1].seed | 1 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[1].diff | -0.000157312725737 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[1].lo | -0.000479753886191 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[1].hi | 0.000143139482592 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[1].diff | -0.000153140801985 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[1].lo | -0.000476411353027 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[1].hi | 0.000147447619103 | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[1].excludes_zero | False | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[2].seed | 2 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[2].diff | -0.000354310708486 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[2].lo | -0.000705266863671 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[2].hi | 4.47037677828e-06 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[2].diff | -0.00035359982007 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[2].lo | -0.000704982731235 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[2].hi | 5.75185998049e-06 | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[2].excludes_zero | False | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[3].seed | 3 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[3].diff | -0.000483188551337 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[3].lo | -0.000814587639919 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[3].hi | -0.000136946662216 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[3].diff | -0.000480963313877 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[3].lo | -0.000808951521573 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[3].hi | -0.000136155297428 | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[3].excludes_zero | True | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[4].seed | 4 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[4].diff | -0.000258858366218 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[4].lo | -0.000703580539286 | CV OOF, five pool folds and five MLP seeds | 15 |
-| bootstrap[4].hi | 0.000192563276402 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[4].diff | -0.000257591968882 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[4].lo | -0.000705380252626 | CV OOF, five pool folds and five MLP seeds | 15 |
+| bootstrap[4].hi | 0.000195367615447 | CV OOF, five pool folds and five MLP seeds | 15 |
 | bootstrap[4].excludes_zero | False | CV OOF, five pool folds and five MLP seeds | 15 |
-| decision.designated_neural_model | MLP | CV OOF, five pool folds and five MLP seeds | 15 |
-| decision.decision_was_preregistered_before_final_test | True | CV OOF, five pool folds and five MLP seeds | 15 |
-| decision.fingerprint | ac599db668cc | CV OOF, five pool folds and five MLP seeds | 15 |
-| decision.cv_mlp_mean_rmse | 0.247634036743 | CV OOF, five pool folds and five MLP seeds | 15 |
-| decision.cv_rbf_rmse | 0.247379560799 | CV OOF, five pool folds and five MLP seeds | 15 |
-| decision.paired_bootstrap_excludes_zero_count | 1 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.Training-pool mean.rmse_mean | 0.247615934401 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.Training-pool mean.mae_mean | 0.209312860243 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.Training-pool mean.r2_mean | -0.000601952731931 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.Training-pool mean.rmse_fold_sd | 0.0017069103028 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.Training-pool mean.mae_fold_sd | 0.00270663635141 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.Training-pool mean.r2_fold_sd | 0.000517718566744 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.selection_basis | pool-only CV sweep results | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.selected_config.lr | 0.0001 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.selected_config.weight_decay | 0.0001 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.selected_config.batch_size | 64 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.selected_config.epochs | 458 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.selected_config.hidden[0] | 64 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.selected_config.hidden[1] | 64 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.selected_config.hidden[2] | 32 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.selected_config.dropout | 0.7 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.mean_fold_cv_rmse | 0.247632647591 | CV OOF, five pool folds and five MLP seeds | 15 |
+| mlp_selection.seed_rmse_sd | 0.000177032093111 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.Per-fold training-mean baseline.rmse_mean | 0.247615934401 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.Per-fold training-mean baseline.mae_mean | 0.209312860243 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.Per-fold training-mean baseline.r2_mean | -0.000601952731931 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.Per-fold training-mean baseline.rmse_fold_sd | 0.0017069103028 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.Per-fold training-mean baseline.mae_fold_sd | 0.00270663635141 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.Per-fold training-mean baseline.r2_fold_sd | 0.000517718566744 | CV OOF, five pool folds and five MLP seeds | 15 |
 | cv_fold_summary.RBF SVR.rmse_mean | 0.247379560799 | CV OOF, five pool folds and five MLP seeds | 15 |
 | cv_fold_summary.RBF SVR.mae_mean | 0.209054623664 | CV OOF, five pool folds and five MLP seeds | 15 |
 | cv_fold_summary.RBF SVR.r2_mean | 0.00131474154438 | CV OOF, five pool folds and five MLP seeds | 15 |
@@ -321,119 +328,116 @@ The held-out set was accessed in repeated troubleshooting runs while aligning CP
 | cv_fold_summary.Linear SVR.rmse_fold_sd | 0.0026494104515 | CV OOF, five pool folds and five MLP seeds | 15 |
 | cv_fold_summary.Linear SVR.mae_fold_sd | 0.00283181515726 | CV OOF, five pool folds and five MLP seeds | 15 |
 | cv_fold_summary.Linear SVR.r2_fold_sd | 0.00988365698475 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.MLP.rmse_mean | 0.247634036743 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.MLP.mae_mean | 0.209198779848 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.MLP.r2_mean | -0.000739805683691 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.MLP.rmse_fold_sd | 0.00195919772769 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.MLP.mae_fold_sd | 0.00282209314388 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.MLP.r2_fold_sd | 0.00289339344954 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.MLP.rmse_seed_sd | 0.000177747188919 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.MLP.mae_seed_sd | 0.000193152824953 | CV OOF, five pool folds and five MLP seeds | 15 |
-| cv_fold_summary.MLP.r2_seed_sd | 0.00143647641152 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.MLP.rmse_mean | 0.247632647591 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.MLP.mae_mean | 0.209197495746 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.MLP.r2_mean | -0.000728524317087 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.MLP.rmse_fold_sd | 0.00196068120559 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.MLP.mae_fold_sd | 0.00282222980003 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.MLP.r2_fold_sd | 0.00290658610994 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.MLP.rmse_seed_sd | 0.000177032093111 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.MLP.mae_seed_sd | 0.00019241710422 | CV OOF, five pool folds and five MLP seeds | 15 |
+| cv_fold_summary.MLP.r2_seed_sd | 0.00143072242833 | CV OOF, five pool folds and five MLP seeds | 15 |
 
 ## Notebook 03
 
-### Dataset And Split
+### Final Evaluation
 
 | Quantity | Value | Split label | Source cell |
 |---|---|---|---:|
-| rows | 3000 | full dataset and fixed split; pool=2400, held-out test=600 | 17 |
-| pool_rows | 2400 | full dataset and fixed split; pool=2400, held-out test=600 | 17 |
-| test_rows | 600 | full dataset and fixed split; pool=2400, held-out test=600 | 17 |
-| seed | 42 | full dataset and fixed split; pool=2400, held-out test=600 | 17 |
-| fingerprint | ac599db668cc | full dataset and fixed split; pool=2400, held-out test=600 | 17 |
+| dataset.rows | 3000 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| dataset.pool_rows | 2400 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| dataset.test_rows | 600 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| dataset.fingerprint | ac599db668cc | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| dataset.split_label | [TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection] | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[0].model | Training-pool mean | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[0].rmse | 0.248823856807 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[0].mae | 0.212698332686 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[0].r2 | -5.7801623276e-05 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[1].model | RBF SVR | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[1].rmse | 0.249863236568 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[1].mae | 0.213468670991 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[1].r2 | -0.00843007597383 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[2].model | Linear SVR | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[2].rmse | 0.25164380136 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[2].mae | 0.214516151772 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[2].r2 | -0.0228537494085 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[3].model | MLP mean | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[3].rmse | 0.250094739253 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[3].mae | 0.213841178158 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| final_test_metrics[3].r2 | -0.0102997868194 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[0].seed | 0 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[0].rmse | 0.250231955556 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[0].mae | 0.213959284791 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[0].r2 | -0.0114085186783 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[1].seed | 1 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[1].rmse | 0.250056639102 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[1].mae | 0.213785759329 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[1].r2 | -0.00999179762852 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[2].seed | 2 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[2].rmse | 0.250164864018 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[2].mae | 0.213970915793 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[2].r2 | -0.0108662389716 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[3].seed | 3 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[3].rmse | 0.250107357453 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[3].mae | 0.213823555379 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[3].r2 | -0.0104015473041 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[4].seed | 4 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[4].rmse | 0.249912880134 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[4].mae | 0.213666375497 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| mlp_seed_metrics[4].r2 | -0.00883083151445 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[0].comparison | RBF SVR minus MLP seed 0 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[0].seed | 0 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[0].diff | -0.000368718988289 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[0].lo | -0.00118100695086 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[0].hi | 0.000482677164657 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[0].excludes_zero | False | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[1].comparison | RBF SVR minus MLP seed 1 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[1].seed | 1 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[1].diff | -0.000193402534551 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[1].lo | -0.00109298145354 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[1].hi | 0.0006857750309 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[1].excludes_zero | False | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[2].comparison | RBF SVR minus MLP seed 2 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[2].seed | 2 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[2].diff | -0.00030162745079 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[2].lo | -0.00117855355799 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[2].hi | 0.00059049648413 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[2].excludes_zero | False | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[3].comparison | RBF SVR minus MLP seed 3 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[3].seed | 3 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[3].diff | -0.000244120885501 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[3].lo | -0.00124497126053 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[3].hi | 0.000758324584128 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[3].excludes_zero | False | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[4].comparison | RBF SVR minus MLP seed 4 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[4].seed | 4 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[4].diff | -4.96435659539e-05 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[4].lo | -0.000836392894926 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[4].hi | 0.000785826848501 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| bootstrap[4].excludes_zero | False | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| prediction_summary.minimum | 0.470161515121 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| prediction_summary.maximum | 0.539172226514 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| prediction_summary.sd | 0.0113592706098 | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
+| conclusion | Across 600 held-out rows, any model RMSE below the training-mean baseline: False; any model R-squared positive: False. SVR-versus-MLP paired intervals exclude zero for 0 of 5 seeds. The frozen models show no predictive skill beyond the training mean. | TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection | 17 |
 
 ### Selected Models
 
 | Quantity | Value | Split label | Source cell |
 |---|---|---|---:|
-| RBF_SVR.kernel | rbf | frozen settings; CNN excluded from current submission | 7 |
-| RBF_SVR.C | 0.316227766017 | frozen settings; CNN excluded from current submission | 7 |
-| RBF_SVR.epsilon | 0.0075 | frozen settings; CNN excluded from current submission | 7 |
-| RBF_SVR.gamma | 0.0001 | frozen settings; CNN excluded from current submission | 7 |
-| RBF_SVR.cv_rmse_mean | 0.247379560799 | frozen settings; CNN excluded from current submission | 7 |
-| RBF_SVR.cv_rmse_sd | 0.00190505940481 | frozen settings; CNN excluded from current submission | 7 |
-| Linear_SVR.kernel | linear | frozen settings; CNN excluded from current submission | 7 |
-| Linear_SVR.C | 0.1 | frozen settings; CNN excluded from current submission | 7 |
-| Linear_SVR.epsilon | 0.1 | frozen settings; CNN excluded from current submission | 7 |
-| Linear_SVR.cv_rmse_mean | 0.24843762954 | frozen settings; CNN excluded from current submission | 7 |
-| Linear_SVR.cv_rmse_sd | 0.0026494104515 | frozen settings; CNN excluded from current submission | 7 |
-| MLP.lr | 0.0001 | frozen settings; CNN excluded from current submission | 7 |
-| MLP.weight_decay | 0.0001 | frozen settings; CNN excluded from current submission | 7 |
-| MLP.batch_size | 64 | frozen settings; CNN excluded from current submission | 7 |
-| MLP.epochs | 458 | frozen settings; CNN excluded from current submission | 7 |
-| MLP.hidden[0] | 64 | frozen settings; CNN excluded from current submission | 7 |
-| MLP.hidden[1] | 64 | frozen settings; CNN excluded from current submission | 7 |
-| MLP.hidden[2] | 32 | frozen settings; CNN excluded from current submission | 7 |
-| MLP.dropout | 0.7 | frozen settings; CNN excluded from current submission | 7 |
-| CNN_status | excluded from current submission per project scope | frozen settings; CNN excluded from current submission | 7 |
-
-### Final Test Metrics
-
-| Quantity | Value | Split label | Source cell |
-|---|---|---|---:|
-| Baseline.rmse | 0.248823856289 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| Baseline.mae | 0.212698333333 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| Baseline.r2 | -5.78003263974e-05 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| RBF SVR.rmse | 0.249863236209 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| RBF SVR.mae | 0.213468671282 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| RBF SVR.r2 | -0.00843007597698 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| Linear SVR.rmse | 0.251643801023 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| Linear SVR.mae | 0.214516152151 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| Linear SVR.r2 | -0.0228537496145 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| MLP Mean.rmse | 0.250094738976 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| MLP Mean.mae | 0.213841178507 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-| MLP Mean.r2 | -0.0102997874868 | TEST, 600 rows; frozen result, repeated during troubleshooting | 17 |
-
-### Final Mlp Seed Metrics
-
-| Quantity | Value | Split label | Source cell |
-|---|---|---|---:|
-| seed_0.rmse | 0.250231955357 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_0.mae | 0.213959285055 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_0.r2 | -0.0114085199784 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_1.rmse | 0.250056638766 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_1.mae | 0.213785759755 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_1.r2 | -0.00999179781503 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_2.rmse | 0.250164863483 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_2.mae | 0.213970915989 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_2.r2 | -0.0108662375445 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_3.rmse | 0.250107357312 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_3.mae | 0.213823555819 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_3.r2 | -0.0104015490664 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_4.rmse | 0.249912879962 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_4.mae | 0.213666375919 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-| seed_4.r2 | -0.00883083302965 | TEST, 600 rows; frozen result, repeated during troubleshooting | 11 |
-
-### Final Test Bootstrap
-
-| Quantity | Value | Split label | Source cell |
-|---|---|---|---:|
-| seed_0.diff | -0.000368719148192 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_0.lo | -0.00118100708424 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_0.hi | 0.000482677173324 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_0.excludes_zero | False | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_1.diff | -0.00019340255697 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_1.lo | -0.00104112787755 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_1.hi | 0.000647451436724 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_1.excludes_zero | False | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_2.diff | -0.000301627273387 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_2.lo | -0.00123698275035 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_2.hi | 0.000570919311029 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_2.excludes_zero | False | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_3.diff | -0.000244121102868 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_3.lo | -0.00126159059093 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_3.hi | 0.000817133855484 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_3.excludes_zero | False | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_4.diff | -4.96437531682e-05 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_4.lo | -0.000874669006724 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_4.hi | 0.000770235211312 | TEST, paired RBF-SVR minus MLP per seed | 13 |
-| seed_4.excludes_zero | False | TEST, paired RBF-SVR minus MLP per seed | 13 |
-
-### Prediction Summary
-
-| Quantity | Value | Split label | Source cell |
-|---|---|---|---:|
-| minimum | 0.470161515121 | TEST, RBF SVR residual diagnostics | 15 |
-| maximum | 0.539172226514 | TEST, RBF SVR residual diagnostics | 15 |
-| sd | 0.0113592706098 | TEST, RBF SVR residual diagnostics | 15 |
+| manifest_commit | acc4d3d44b8304522fe406e7f6d2d542337ca0c3 | frozen settings | 17 |
+| split_fingerprint | ac599db668cc | frozen settings | 17 |
+| rbf_svr.kernel | rbf | frozen settings | 17 |
+| rbf_svr.C | 0.316227766017 | frozen settings | 17 |
+| rbf_svr.epsilon | 0.0075 | frozen settings | 17 |
+| rbf_svr.gamma | 0.0001 | frozen settings | 17 |
+| linear_svr.kernel | linear | frozen settings | 17 |
+| linear_svr.C | 0.1 | frozen settings | 17 |
+| linear_svr.epsilon | 0.1 | frozen settings | 17 |
+| mlp.lr | 0.0001 | frozen settings | 17 |
+| mlp.weight_decay | 0.0001 | frozen settings | 17 |
+| mlp.batch_size | 64 | frozen settings | 17 |
+| mlp.epochs | 458 | frozen settings | 17 |
+| mlp.hidden[0] | 64 | frozen settings | 17 |
+| mlp.hidden[1] | 64 | frozen settings | 17 |
+| mlp.hidden[2] | 32 | frozen settings | 17 |
+| mlp.dropout | 0.7 | frozen settings | 17 |

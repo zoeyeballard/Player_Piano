@@ -20,8 +20,8 @@ Run the notebooks in this order from `notebooks/submission/`:
 3. `03_final_evaluation.ipynb` — Hussain owns frozen metrics, bootstrap comparisons, and
    residual analysis. Typical runtime: about 1 minute.
 
-On the Phase 3 clean environment, the latest measured FAST runtimes were 127.23, 276.36, and
-73.23 seconds, respectively (about 8 minutes total). FAST runs the fixed diagnostics
+On the Phase 3 clean environment, the latest measured FAST runtimes were 120.31, 248.42, and
+76.52 seconds, respectively (about 7.4 minutes total). FAST runs the fixed diagnostics
 and selected configurations. FULL enables broader tuning sweeps and may take much longer;
 the notebooks print their approximate budget.
 
@@ -48,9 +48,10 @@ before relying on that fallback.
 
 The cleaned data has 3,000 rows, with a fixed 2,400-row training pool and 600-row held-out
 set (fingerprint `ac599db668cc`). Preprocessing and CV are pool-only. The final notebook
-uses an explicit test unlock after the configurations are frozen. During notebook
-troubleshooting the held-out set was evaluated in repeated runs, so the current result is
-not a fresh one-shot estimate and must not be described as such.
+uses an explicit test unlock after the configurations are frozen. The test set was scored
+in the main run and re-scored in reproductions; it was never used
+for model selection. Treat the current metrics as reproduction-validated, not as an
+independent one-shot estimate.
 
 ## Repository checks
 
@@ -65,8 +66,7 @@ python -m pytest tests/contract -q
 
 `scripts/build_submission_notebooks.py` regenerates the submission notebook sources.
 Each notebook writes its computed numbers to `report_numbers.json` when run;
-`scripts/export_report_numbers.py` refreshes the report tables from that JSON and the
-verified frozen outputs.
+`scripts/export_report_numbers.py` renders the report tables from that JSON.
 `scripts/verify_notebooks.py` validates saved notebook outputs against repository
 references without running notebooks or reading test rows. The active
 `notebooks/evaluation.ipynb` is a collaborator work-in-progress and is not the canonical

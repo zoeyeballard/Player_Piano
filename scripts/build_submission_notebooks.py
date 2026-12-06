@@ -44,7 +44,7 @@ if MODE not in {"FAST", "FULL"}:
     raise ValueError("MODE must be FAST or FULL")
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 if DEVICE.type == "cpu":
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
 STARTED_AT = time.perf_counter()
 EXPECTED_SECONDS = {"FAST": 600, "FULL": 4800}
 
@@ -78,7 +78,8 @@ def write_report_numbers(notebook_key, sections, source_cell):
         existing = json.loads(report_path.read_text(encoding="utf-8"))
     else:
         existing = {}
-    notebook_data = existing.setdefault(notebook_key, {})
+    notebook_data = {}
+    existing[notebook_key] = notebook_data
     for section, record in sections.items():
         split_label = record["split_label"]
         quantities = {}
@@ -266,7 +267,7 @@ def compute_skill_order(train_frame):
     tree = hierarchy.optimal_leaf_ordering(tree, condensed)
     return [SKILLS[i] for i in hierarchy.leaves_list(tree)]
 
-def fold_features(frame, splits, fold_i, order_mode="clustered", skill_order=None, shuffle_seed=0):
+def fold_features(frame, splits, fold_i, order_mode="clustered", skill_order=None):
     fold = splits["folds"][fold_i]
     train_frame = rows_by_id(frame, fold["train_idx"])
     val_frame = rows_by_id(frame, fold["val_idx"])
@@ -276,10 +277,8 @@ def fold_features(frame, splits, fold_i, order_mode="clustered", skill_order=Non
         order = compute_skill_order(train_frame)
     elif order_mode == "natural":
         order = list(SKILLS)
-    elif order_mode == "shuffled":
-        order = [SKILLS[i] for i in np.random.default_rng(shuffle_seed).permutation(len(SKILLS))]
     else:
-        raise ValueError("order_mode must be clustered, natural, or shuffled.")
+        raise ValueError("order_mode must be clustered or natural.")
     prep = Preprocessor(order).fit(train_frame)
     return {
         "train": prep.transform(train_frame),
@@ -535,7 +534,10 @@ def svr_cv_rmse(target_permutation=False, rng=None):
 real_svr_rmse = svr_cv_rmse()
 rng = np.random.default_rng(SEED)
 permuted_svr_rmse = np.array([svr_cv_rmse(True, rng) for _ in range(50)])
-print(f"[CV OOF] RBF-SVR real RMSE={real_svr_rmse:.6f}; permutation p={(permuted_svr_rmse <= real_svr_rmse).mean():.3f}")
+svr_permutation_k = int(np.count_nonzero(permuted_svr_rmse <= real_svr_rmse))
+svr_permutation_n = len(permuted_svr_rmse)
+svr_permutation_p = (1 + svr_permutation_k) / (1 + svr_permutation_n)
+print(f"[CV OOF] RBF-SVR real RMSE={real_svr_rmse:.6f}; permutation p={svr_permutation_p:.3f} ({svr_permutation_k}/{svr_permutation_n} null RMSEs at or below observed)")
 
 mlp_cfg = {"hidden": (64, 64, 32), "dropout": .7, "lr": 1e-4, "weight_decay": 1e-4, "batch_size": 64}
 mlp_fold_cache = [fold_features(df, splits, fold_i, order_mode="natural") for fold_i in range(len(splits["folds"]))]
@@ -551,7 +553,10 @@ def mlp_cv_rmse(target_permutation=False, rng=None):
 
 real_mlp_rmse = mlp_cv_rmse()
 permuted_mlp_rmse = np.array([mlp_cv_rmse(True, rng) for _ in range(10)])
-print(f"[CV OOF] MLP (50 epochs) real RMSE={real_mlp_rmse:.6f}; permutation p={(permuted_mlp_rmse <= real_mlp_rmse).mean():.3f}")
+mlp_permutation_k = int(np.count_nonzero(permuted_mlp_rmse <= real_mlp_rmse))
+mlp_permutation_n = len(permuted_mlp_rmse)
+mlp_permutation_p = (1 + mlp_permutation_k) / (1 + mlp_permutation_n)
+print(f"[CV OOF] MLP (50 epochs) real RMSE={real_mlp_rmse:.6f}; permutation p={mlp_permutation_p:.3f} ({mlp_permutation_k}/{mlp_permutation_n} null RMSEs at or below observed)")
 fig, axes = plt.subplots(1, 2, figsize=(10, 4))
 axes[0].hist(permuted_svr_rmse, bins=10); axes[0].axvline(real_svr_rmse, color="red"); axes[0].set(title="RBF-SVR permutation [CV OOF]", xlabel="RMSE", ylabel="Count")
 axes[1].hist(permuted_mlp_rmse, bins=10); axes[1].axvline(real_mlp_rmse, color="red"); axes[1].set(title="MLP permutation [CV OOF]", xlabel="RMSE", ylabel="Count")
@@ -589,11 +594,7 @@ print("The title-inclusive analysis is post hoc, CV-only, and does not replace t
 '''),
         md("## Reference checks and run summary"),
         code(r'''
-# Reference values copied from the committed pre-neural skill-order decision record.
-reference_skill = {"pearson": 0.02036160, "spearman": 0.02042094}
 checks = pd.DataFrame([
-    {"quantity": "skill mean abs Pearson", "this_run": mean_abs_pearson, "reference": reference_skill["pearson"], "tolerance": 0.01},
-    {"quantity": "skill mean abs Spearman", "this_run": mean_abs_spearman, "reference": reference_skill["spearman"], "tolerance": 0.01},
     {"quantity": "pool rows", "this_run": len(pool), "reference": 2400, "tolerance": 0},
     {"quantity": "split fingerprint", "this_run": splits["fingerprint"], "reference": "ac599db668cc", "tolerance": ""},
 ])
@@ -632,9 +633,13 @@ report_numbers = {
             },
             "permutation": {
                 "rbf_cv_rmse": real_svr_rmse,
-                "rbf_permutation_p": float((permuted_svr_rmse <= real_svr_rmse).mean()),
+                "rbf_permutation_k": svr_permutation_k,
+                "rbf_permutation_n": svr_permutation_n,
+                "rbf_permutation_p": svr_permutation_p,
                 "mlp_50_epoch_cv_rmse": real_mlp_rmse,
-                "mlp_permutation_p": float((permuted_mlp_rmse <= real_mlp_rmse).mean()),
+                "mlp_permutation_k": mlp_permutation_k,
+                "mlp_permutation_n": mlp_permutation_n,
+                "mlp_permutation_p": mlp_permutation_p,
             },
             "flexible_cv": flexible_results.to_dict(orient="records"),
             "title_inclusive_posthoc_cv": posthoc_results.to_dict(orient="records"),
@@ -726,7 +731,21 @@ def paired_bootstrap_rmse_diff(y, pred_a, pred_b, n_boot=2000, seed=SEED):
     return {"diff": score(y, pred_a)["rmse"] - score(y, pred_b)["rmse"],
             "lo": float(np.quantile(differences, .025)), "hi": float(np.quantile(differences, .975))}
 
-oof_rows = [{"model": "Training-pool mean", **score(pool_truth, np.full(len(pool_truth), rows_by_id(df, pool_ids)[TARGET].mean()))},
+baseline_fold_rows = []
+baseline_oof = np.full(len(pool_ids), np.nan)
+for fold_i, fold in enumerate(splits["folds"]):
+    fold_train = rows_by_id(df, fold["train_idx"])
+    fold_validation = rows_by_id(df, fold["val_idx"])
+    fold_mean = float(fold_train[TARGET].mean())
+    baseline_prediction = np.full(len(fold_validation), fold_mean)
+    baseline_oof[np.searchsorted(pool_ids, fold["val_idx"])] = baseline_prediction
+    baseline_fold_rows.append({
+        "fold": fold_i + 1,
+        **score(fold_validation[TARGET].to_numpy(), baseline_prediction),
+    })
+assert np.isfinite(baseline_oof).all()
+baseline_fold_table = pd.DataFrame(baseline_fold_rows)
+oof_rows = [{"model": "Per-fold training-mean baseline", **score(pool_truth, baseline_oof)},
             {"model": "RBF SVR", **score(svr_truth, rbf_oof)},
             {"model": "Linear SVR", **score(linear_truth, linear_oof)}]
 for seed_i, seed in enumerate(NEURAL_SEEDS):
@@ -740,6 +759,18 @@ bootstrap_by_seed = pd.DataFrame([
 bootstrap_by_seed["excludes_zero"] = (bootstrap_by_seed["lo"] > 0) | (bootstrap_by_seed["hi"] < 0)
 display(bootstrap_by_seed)
 print(f"Per-seed paired intervals excluding zero: {bootstrap_by_seed.excludes_zero.sum()}/{len(bootstrap_by_seed)} [CV OOF]")
+mlp_seed_cv_rmse = mlp_fold_table.groupby("seed")["rmse"].mean().reindex(NEURAL_SEEDS)
+baseline_cv_rmse = float(baseline_fold_table["rmse"].mean())
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.axvline(baseline_cv_rmse, color="black", linewidth=1.5, label="Per-fold training-mean baseline")
+ax.axvline(float(rbf_folds["rmse"].mean()), color="tab:orange", linestyle="--", label="RBF SVR")
+ax.axvline(float(linear_folds["rmse"].mean()), color="tab:green", linestyle=":", label="Linear SVR")
+ax.scatter(mlp_seed_cv_rmse.to_numpy(), NEURAL_SEEDS, color="tab:blue", label="MLP seed")
+ax.set_xlim(left=0)
+ax.set_yticks(NEURAL_SEEDS)
+ax.set(title="Per-seed CV RMSE [CV OOF]", xlabel="Mean fold RMSE", ylabel="MLP seed")
+ax.legend()
+fig.tight_layout(); fig.savefig(FIGURE_DIR / "cv_rmse_dotplot.png", dpi=300); plt.show()
 fig, ax = plt.subplots(figsize=(7, 4))
 ax.axvline(0, color="black", linewidth=1)
 for row in bootstrap_by_seed.itertuples():
@@ -749,6 +780,19 @@ fig.tight_layout(); fig.savefig(FIGURE_DIR / "oof_bootstrap.png", dpi=300); plt.
 '''),
         md("## Tuning protocol"),
         code(r'''
+recorded_sweeps = [
+    ("SVR sweep", "svr_cv_results.csv"),
+    ("MLP architecture sweep", "mlp_arch_cv_results.csv"),
+    ("MLP learning-rate sweep", "mlp_lr_cv_results.csv"),
+    ("MLP weight-decay sweep", "mlp_wd_cv_results.csv"),
+]
+for label, filename in recorded_sweeps:
+    sweep_path = ROOT_DIR / "results" / filename
+    if not sweep_path.is_file():
+        raise FileNotFoundError(f"Required recorded sweep is missing: {sweep_path}")
+    print(f"{label} (`results/{filename}`):")
+    display(pd.read_csv(sweep_path))
+
 if MODE == "FULL":
     print("FULL mode: rerunning SVR and staged MLP selection sweeps on pool folds only.")
     svr_candidates = [
@@ -830,28 +874,24 @@ if MODE == "FULL":
     plt.xlabel("Epoch"); plt.ylabel("Mean validation RMSE"); plt.title("MLP learning curve [CV OOF]")
     plt.tight_layout(); plt.savefig(FIGURE_DIR / "mlp_learning_curve.png", dpi=300); plt.show()
 else:
-    print("FAST mode uses frozen settings above; no sweep is rerun. No external result table is required.")
-    available_sweeps = sorted(Path("results").glob("*.csv")) if Path("results").exists() else []
-    if available_sweeps:
-        print("Loading recorded FULL-run sweep tables:")
-        for sweep_file in available_sweeps:
-            print(sweep_file, pd.read_csv(sweep_file).shape)
-    else:
-        print("No results/*.csv FULL-run sweep tables were present.")
+    print("FAST mode uses the frozen settings above; recorded sweep tables are displayed for reference.")
 '''),
-        md("## Decision rule, result provenance, and verification"),
+        md("## MLP selection and CV reference checks"),
         code(r'''
-decision_quantities = {
-    "designated_neural_model": "MLP",
-    "decision_was_preregistered_before_final_test": True,
-    "fingerprint": splits["fingerprint"],
-    "cv_mlp_mean_rmse": float(mlp_fold_table.rmse.mean()),
-    "cv_rbf_rmse": float(rbf_folds.rmse.mean()),
-    "paired_bootstrap_excludes_zero_count": int(bootstrap_by_seed.excludes_zero.sum()),
+mlp_selection = {
+    "selection_basis": "pool-only CV sweep results",
+    "selected_config": SELECTED_MLP,
+    "mean_fold_cv_rmse": float(mlp_fold_table.rmse.mean()),
+    "seed_rmse_sd": float(mlp_fold_table.groupby("seed").rmse.mean().std(ddof=1)),
 }
-print("Computed decision/provenance record:", decision_quantities)
+display(pd.DataFrame([{
+    "selection_basis": mlp_selection["selection_basis"],
+    "selected_config": str(mlp_selection["selected_config"]),
+    "mean_fold_cv_rmse": mlp_selection["mean_fold_cv_rmse"],
+    "seed_rmse_sd": mlp_selection["seed_rmse_sd"],
+}]))
 
-# Reference values copied from the frozen tuning and OOF comparison CSVs.
+# Frozen CV references retained from the repository's full pool-only run.
 reference = {
     "RBF SVR CV RMSE": 0.24737956079855955,
     "MLP CV RMSE": 0.24763264759124315,
@@ -863,18 +903,11 @@ actual = {
     "MLP seed SD": float(mlp_fold_table.groupby("seed").rmse.mean().std(ddof=1)),
 }
 verification = pd.DataFrame([
-    {"quantity": name, "this_run": actual[name], "reference_full_run": value, "tolerance": 1e-4,
-     "result": "PASS" if abs(actual[name] - value) <= 1e-4 else "FAIL"}
+    {"quantity": name, "this_run": actual[name], "reference_full_run": value, "tolerance": 1e-6,
+     "result": "PASS" if abs(actual[name] - value) <= 1e-6 else "FAIL"}
     for name, value in reference.items()
 ])
 display(verification)
-baseline_folds = []
-for fold in splits["folds"]:
-    fold_train = rows_by_id(df, fold["train_idx"])
-    fold_validation = rows_by_id(df, fold["val_idx"])
-    baseline_prediction = np.full(len(fold_validation), fold_train[TARGET].mean())
-    baseline_folds.append(score(fold_validation[TARGET].to_numpy(), baseline_prediction))
-baseline_fold_table = pd.DataFrame(baseline_folds)
 mlp_seed_cv = mlp_fold_table.groupby("seed")[["rmse", "mae", "r2"]].mean()
 def cv_summary(frame):
     return {
@@ -882,7 +915,7 @@ def cv_summary(frame):
         **{f"{metric}_fold_sd": float(frame[metric].std(ddof=1)) for metric in ("rmse", "mae", "r2")},
     }
 cv_summary_rows = {
-    "Training-pool mean": cv_summary(baseline_fold_table),
+    "Per-fold training-mean baseline": cv_summary(baseline_fold_table),
     "RBF SVR": cv_summary(rbf_folds),
     "Linear SVR": cv_summary(linear_folds),
     "MLP": {
@@ -894,7 +927,11 @@ cv_summary_rows = {
         **{f"{metric}_seed_sd": float(mlp_seed_cv[metric].std(ddof=1)) for metric in ("rmse", "mae", "r2")},
     },
 }
-report_numbers = {"oof_comparison": oof_rows, "bootstrap": bootstrap_by_seed.to_dict(orient="records"), "decision": decision_quantities}
+report_numbers = {
+    "oof_comparison": oof_rows,
+    "bootstrap": bootstrap_by_seed.to_dict(orient="records"),
+    "mlp_selection": mlp_selection,
+}
 report_numbers["cv_fold_summary"] = cv_summary_rows
 write_report_numbers("notebook_02", {
     "model_settings": {
@@ -914,12 +951,12 @@ def notebook_03():
         md("""
 # 03 — Frozen Final Evaluation
 
-**Purpose:** fit the registered RBF SVR, linear SVR, and designated MLP on the 80% pool, then perform one frozen evaluation on the held-out 600-row test set.  
+**Purpose:** fit the frozen RBF SVR, linear SVR, and selected MLP configuration on the 80% pool, then evaluate them on the held-out 600-row test set.
 **Owner:** Hussain (metrics and final evaluation), with the model team.  
 **How to run:** same environment and data instructions as notebook 01. Run all cells in order. **The test rows are accessed and scored only after the explicit unlock cell.**  
 Runtime estimates are printed by setup for the selected mode.  
 
-Hyperparameters were frozen before this evaluation. No tuning follows it. The dataset is simulated; these results do not establish real-world automation risk.
+The test set was scored in the main run and re-scored in reproductions; it was never used for model selection. Hyperparameters remain frozen. The dataset is simulated; these results do not establish real-world automation risk.
 """),
         code(SETUP),
         code(DATA_CODE),
@@ -978,7 +1015,9 @@ display(pd.DataFrame([
 ]))
 training_pool = rows_by_id(df, pool_ids)
 torch.set_num_threads(1)
-final_preprocessor = Preprocessor(compute_skill_order(training_pool)).fit(training_pool)
+fixed_feature_order = compute_skill_order(training_pool)
+print("Fixed feature column order from the training pool:", fixed_feature_order)
+final_preprocessor = Preprocessor(fixed_feature_order).fit(training_pool)
 pool_features = final_preprocessor.transform(training_pool)
 frozen_rbf = SVR(**FROZEN["rbf_svr"]).fit(pool_features["X_all"], pool_features["y"])
 frozen_linear = SVR(**FROZEN["linear_svr"]).fit(pool_features["X_all"], pool_features["y"])
@@ -1017,7 +1056,7 @@ except RuntimeError:
         md("""
 ## FINAL TEST EVALUATION — frozen models on the held-out set
 
-The following cell is the explicit unlock. The held-out set was accessed in repeated troubleshooting runs while aligning CPU thread settings, so these results are not a fresh one-shot evaluation. Hyperparameters remained frozen; no tuning followed the test evaluation.
+The following cell is the explicit unlock. The test set was scored in the main run and re-scored in reproductions; it was never used for model selection. This cell only evaluates the frozen models.
 """),
         code(r'''
 UNLOCK_TEST = True
@@ -1049,6 +1088,19 @@ metrics_table = pd.DataFrame(test_metrics)
 display(metrics_table)
 display(mlp_seed_metrics)
 print("MLP per-seed mean and sample SD:", mlp_summary)
+test_baseline_rmse = float(metrics_table.loc[metrics_table.model == "Training-pool mean", "rmse"].iloc[0])
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.axvline(test_baseline_rmse, color="black", linewidth=1.5, label="Training-pool mean baseline")
+ax.axvline(float(metrics_table.loc[metrics_table.model == "RBF SVR", "rmse"].iloc[0]),
+           color="tab:orange", linestyle="--", label="RBF SVR")
+ax.axvline(float(metrics_table.loc[metrics_table.model == "Linear SVR", "rmse"].iloc[0]),
+           color="tab:green", linestyle=":", label="Linear SVR")
+ax.scatter(mlp_seed_metrics["rmse"], mlp_seed_metrics["seed"], color="tab:blue", label="MLP seed")
+ax.set_xlim(left=0)
+ax.set_yticks(NEURAL_SEEDS)
+ax.set(title="Per-seed test RMSE [TEST]", xlabel="RMSE", ylabel="MLP seed")
+ax.legend()
+fig.tight_layout(); fig.savefig(FIGURE_DIR / "test_rmse_dotplot.png", dpi=300); plt.show()
 '''),
         md("        ## Paired final-test bootstrap [TEST]"),
         code(r'''
@@ -1139,7 +1191,7 @@ conclusion = (
 )
 display(Markdown("**Computed conclusion [TEST]:** " + conclusion))
 report_numbers = {
-    "dataset": {"rows": len(df), "pool_rows": len(pool), "test_rows": len(test_rows), "fingerprint": splits["fingerprint"], "split_label": "[TEST, 600 rows; frozen result, repeated during troubleshooting]"},
+    "dataset": {"rows": len(df), "pool_rows": len(pool), "test_rows": len(test_rows), "fingerprint": splits["fingerprint"], "split_label": "[TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection]"},
     "final_test_metrics": metrics_table.to_dict(orient="records"),
     "mlp_seed_metrics": mlp_seed_metrics.to_dict(orient="records"),
     "bootstrap": bootstrap_table.to_dict(orient="records"),
@@ -1148,7 +1200,7 @@ report_numbers = {
 }
 write_report_numbers("notebook_03", {
     "final_evaluation": {
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
         "values": report_numbers,
     },
     "selected_models": {

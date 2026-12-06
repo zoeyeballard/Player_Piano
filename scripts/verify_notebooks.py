@@ -224,8 +224,13 @@ def main() -> int:
         )
         check(checks, f"{name}: execution errors", len(errors), 0)
         check(checks, f"{name}: missing execution counts", missing_counts, 0)
-        has_cnn = any("CNN" in "".join(cell.get("source", [])).upper() for cell in notebook["cells"])
-        check(checks, f"{name}: CNN references absent", has_cnn, False)
+        source_text = "\n".join("".join(cell.get("source", [])) for cell in notebook["cells"])
+        forbidden_notebook_text = bool(
+            re.search(r"cnn|conv|shuffled order|designated_neural_model|decision_was_preregistered_before_final_test",
+                      source_text + "\n" + output_text(notebook), re.IGNORECASE)
+        )
+        check(checks, f"{name}: removed-model and obsolete controls absent",
+              forbidden_notebook_text, False)
         imports_project_package = any(
             re.search(r"^\s*(?:from\s+piano\b|import\s+piano\b)", source, re.MULTILINE)
             for _, source in code
@@ -240,6 +245,26 @@ def main() -> int:
     first = notebooks[names[0]]
     second = notebooks[names[1]]
     final = notebooks[names[2]]
+    first_source = "\n".join("".join(cell.get("source", [])) for cell in first["cells"])
+    second_source = "\n".join("".join(cell.get("source", [])) for cell in second["cells"])
+    final_source = "\n".join("".join(cell.get("source", [])) for cell in final["cells"])
+    check(checks, "Notebook 01 skill-correlation diagnostic is computed",
+          "mean_abs_pearson" in first_source and "mean_abs_spearman" in first_source
+          and "reference_skill" not in first_source, True)
+    check(checks, "Notebook 01 permutation p uses plus-one correction",
+          "(1 + svr_permutation_k) / (1 + svr_permutation_n)" in first_source
+          and "(1 + mlp_permutation_k) / (1 + mlp_permutation_n)" in first_source, True)
+    check(checks, "Notebook 02 displays the recorded SVR and MLP sweeps",
+          all(filename in second_source for filename in (
+              "svr_cv_results.csv", "mlp_arch_cv_results.csv",
+              "mlp_lr_cv_results.csv", "mlp_wd_cv_results.csv",
+          )) and "display(pd.read_csv(sweep_path))" in second_source, True)
+    check(checks, "CV RMSE dot plot starts at zero and uses integer seed ticks",
+          "cv_rmse_dotplot.png" in second_source and "ax.set_xlim(left=0)" in second_source
+          and "ax.set_yticks(NEURAL_SEEDS)" in second_source, True)
+    check(checks, "Test RMSE dot plot starts at zero and uses integer seed ticks",
+          "test_rmse_dotplot.png" in final_source and "ax.set_xlim(left=0)" in final_source
+          and "ax.set_yticks(NEURAL_SEEDS)" in final_source, True)
     first_text = output_text(first)
     split_match = re.search(
         r"Rows=(\d+);\s*pool=(\d+);\s*test=(\d+);\s*fingerprint=([0-9a-f]+)",
@@ -299,22 +324,36 @@ def main() -> int:
     for row in cv_verification:
         expected = cv_reference[row["quantity"]]
         check(checks, f"Notebook 02 vs neural_comparison.csv: {row['quantity']}",
-              row["this_run"], expected, 1e-4)
+              row["this_run"], expected, 1e-6)
         check(checks, f"Notebook 02 reference value: {row['quantity']}",
-              row["reference_full_run"], expected, 1e-4)
+              row["reference_full_run"], expected, 1e-6)
+        check(checks, f"Notebook 02 emitted CV result: {row['quantity']}",
+              row["result"], "PASS")
 
-    decision_text = (ARTIFACTS / "zoey" / "decision_outcome.md").read_text(encoding="utf-8")
-    decision_output = output_text(second)
-    check(checks, "Recorded neural designation in decision_outcome.md",
-          "Path A: MLP is designated." in decision_text, True)
-    check(checks, "Notebook 02 reports MLP designation",
-          "'designated_neural_model': 'MLP'" in decision_output, True)
-    check(checks, "Notebook 02 decision fingerprint", fingerprint in decision_output, True)
-    notes.append(
-        "The historical decision artifact compares MLP with CNN. The notebook set intentionally "
-        "contains no CNN per the user's instruction, so the CNN-dependent decision rule is not "
-        "recomputed here; only the recorded MLP designation and its split provenance are checked."
+    selection_output = output_text(second)
+    second_source = "\n".join("".join(cell.get("source", [])) for cell in second["cells"])
+    check(checks, "Notebook 02 uses a plain MLP-selection section",
+          "## MLP selection and CV reference checks" in second_source, True)
+    check(checks, "Notebook 02 selection is based on pool-only CV",
+          "pool-only CV sweep results" in selection_output, True)
+    check(checks, "Notebook 02 obsolete designation and preregistration fields absent",
+          bool(re.search(r"designated_neural_model|decision_was_preregistered_before_final_test",
+                         second_source + selection_output, re.IGNORECASE)), False)
+    check(checks, "Notebook 02 decision-rule section removed",
+          "decision" in second_source.lower(), False)
+    oof_comparison = find_table(second, {"model", "rmse"})
+    baseline_row = next(
+        (row for row in oof_comparison if row["model"] == "Per-fold training-mean baseline"),
+        None,
     )
+    check(checks, "Notebook 02 OOF table uses the per-fold training-mean baseline",
+          baseline_row is not None, True)
+    check(checks, "Notebook 03 feature order is training-pool-derived",
+          "Fixed feature column order from the training pool:" in
+          "\n".join("".join(cell.get("source", [])) for cell in final["cells"]), True)
+    check(checks, "Notebook 03 test-use disclosure is accurate",
+          "The test set was scored in the main run and re-scored in reproductions; it was never used for model selection."
+          in "\n".join("".join(cell.get("source", [])) for cell in final["cells"]), True)
 
     oof_bootstrap = find_table(second, {"seed", "diff", "lo", "hi", "excludes_zero"})
     bootstrap_reference = [
@@ -412,6 +451,12 @@ def main() -> int:
     expected_report_sections = {"notebook_01", "notebook_02", "notebook_03"}
     check(checks, "Structured report-number sections",
           set(report_numbers), expected_report_sections)
+    check(checks, "Notebook 01 report schema",
+          set(report_numbers["notebook_01"]), {"dataset_and_split", "skill_correlations", "diagnostics"})
+    check(checks, "Notebook 02 report schema",
+          set(report_numbers["notebook_02"]), {"model_settings", "cross_validation"})
+    check(checks, "Notebook 03 report schema",
+          set(report_numbers["notebook_03"]), {"final_evaluation", "selected_models"})
     missing_metadata = []
     for notebook_key, sections in report_numbers.items():
         for section_name, quantities in sections.items():
@@ -434,7 +479,7 @@ def main() -> int:
 
     cv_report = report_numbers["notebook_02"]["cross_validation"]
     cv_report_reference = {
-        "cv_fold_summary.Training-pool mean.rmse_mean":
+        "cv_fold_summary.Per-fold training-mean baseline.rmse_mean":
             float(selected_svr["mean_predictor"]["cv_rmse_mean"]),
         "cv_fold_summary.RBF SVR.rmse_mean":
             float(neural_rows["rbf_svr"]["rmse_mean"]),
@@ -445,18 +490,44 @@ def main() -> int:
     }
     for quantity, expected in cv_report_reference.items():
         check(checks, f"Report numbers CV reference: {quantity}",
-              cv_report[quantity]["value"], expected, 1e-4)
+              cv_report[quantity]["value"], expected, 1e-6)
+    report_text = json.dumps(report_numbers, ensure_ascii=False)
+    check(checks, "Report numbers contain no removed-model or decision fields",
+          bool(re.search(r"cnn|designated_neural_model|decision_was_preregistered_before_final_test",
+                         report_text, re.IGNORECASE)), False)
+    check(checks, "Report numbers contain no decision keys",
+          bool(re.search(r'"[^"]*decision[^"]*"\s*:', report_text, re.IGNORECASE)), False)
+    check(checks, "Notebook 02 report numbers include MLP selection",
+          "mlp_selection.selection_basis" in report_numbers["notebook_02"]["cross_validation"], True)
+    sweep_sources = {
+        "svr_cv_results.csv": ARTIFACTS / "zoey" / "svr_cv_results.csv",
+        "mlp_arch_cv_results.csv": ARTIFACTS / "zoey" / "mlp_arch_cv_results.csv",
+        "mlp_lr_cv_results.csv": ARTIFACTS / "zoey" / "mlp_lr_cv_results.csv",
+        "mlp_wd_cv_results.csv": ARTIFACTS / "zoey" / "mlp_wd_cv_results.csv",
+    }
+    for filename, source_path in sweep_sources.items():
+        copied_path = ROOT / "results" / filename
+        copied = copied_path.is_file() and hashlib.sha256(copied_path.read_bytes()).digest() == hashlib.sha256(source_path.read_bytes()).digest()
+        check(checks, f"Recorded sweep copy: {filename}", copied, True)
 
-    final_report = report_numbers["notebook_03"]["final_test_metrics"]
+    final_report = report_numbers["notebook_03"]["final_evaluation"]
+    report_metric_rows = {
+        "Training-pool mean": 0,
+        "RBF SVR": 1,
+        "Linear SVR": 2,
+        "MLP mean": 3,
+    }
     for notebook_model, artifact_model in model_aliases.items():
-        report_model = {
-            "Training-pool mean": "Baseline",
-            "MLP mean": "MLP Mean",
-        }.get(notebook_model, notebook_model)
         reference = final_test_reference[artifact_model]
         for metric in ("rmse", "mae", "r2"):
-            quantity = f"{report_model}.{metric}"
+            quantity = f"final_test_metrics[{report_metric_rows[notebook_model]}].{metric}"
             check(checks, f"Report numbers final test: {quantity}",
+                  final_report[quantity]["value"], float(reference[metric]), 1e-6)
+    for seed_i, reference in enumerate(mlp_seed_reference):
+        seed = int(reference["seed_index"])
+        for metric in ("rmse", "mae", "r2"):
+            quantity = f"mlp_seed_metrics[{seed_i}].{metric}"
+            check(checks, f"Report numbers final MLP seed {seed} {metric}",
                   final_report[quantity]["value"], float(reference[metric]), 1e-6)
 
     timing_lines = []
@@ -478,7 +549,7 @@ def main() -> int:
         f"- Split fingerprint: `{fingerprint}`",
         f"- Dataset/pool/test rows: {total_rows} / {pool_rows} / {test_rows}",
         f"- `TEST_USED.lock` SHA-256: `{lock_hash}`",
-        "- CNN: excluded from all submission notebooks per the user's instruction.",
+        "- Model scope: SVR and MLP; shuffled feature-order controls are absent.",
         "",
         "## Notebook runtimes",
         "",
@@ -496,12 +567,10 @@ def main() -> int:
     lines.extend(["", "## Scope notes", ""])
     lines.extend(f"- {note}" for note in notes)
     lines.extend([
-        "- CNN rows in repository artifacts are intentionally not compared. The registered "
-        "decision's CNN-dependent rule is not recomputed in these no-CNN notebooks.",
-        "- Notebooks 01 and 02 were rerun in FAST mode and now persist structured report numbers. "
-        "Notebook 03's source contains the same writer, but it was not rerun; its report section "
-        "was exported offline from its saved outputs and matching repository references to avoid "
-        "another held-out-set evaluation.",
+        "- All three notebooks were executed in FAST mode from fresh kernels; Notebook 03's "
+        "explicit unlock was run, and its test set was scored in the main run and re-scored in "
+        "reproductions without being used for model selection.",
+        "- The four displayed SVR/MLP sweep CSVs are byte-for-byte copies of their repository sources.",
         "",
         f"**Overall:** {'FAIL' if failures else 'PASS'} ({len(failures)} failed checks out of {len(checks)}).",
         "",

@@ -845,18 +845,38 @@
         "split_label": "POOL diagnostic and CV OOF",
         "source_cell": 21
       },
+      "permutation.rbf_permutation_k": {
+        "value": 0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "permutation.rbf_permutation_n": {
+        "value": 50,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
       "permutation.rbf_permutation_p": {
-        "value": 0.0,
+        "value": 0.0196078431372549,
         "split_label": "POOL diagnostic and CV OOF",
         "source_cell": 21
       },
       "permutation.mlp_50_epoch_cv_rmse": {
-        "value": 0.24789869493662317,
+        "value": 0.24789869494264366,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "permutation.mlp_permutation_k": {
+        "value": 0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "permutation.mlp_permutation_n": {
+        "value": 10,
         "split_label": "POOL diagnostic and CV OOF",
         "source_cell": 21
       },
       "permutation.mlp_permutation_p": {
-        "value": 0.0,
+        "value": 0.09090909090909091,
         "split_label": "POOL diagnostic and CV OOF",
         "source_cell": 21
       },
@@ -1042,22 +1062,22 @@
     },
     "cross_validation": {
       "oof_comparison[0].model": {
-        "value": "Training-pool mean",
+        "value": "Per-fold training-mean baseline",
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[0].rmse": {
-        "value": 0.2475937217331382,
+        "value": 0.24762064090738767,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[0].mae": {
-        "value": 0.20927427083333333,
+        "value": 0.20931286024305554,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[0].r2": {
-        "value": 0.0,
+        "value": -0.00021745816032803233,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1107,17 +1127,17 @@
         "source_cell": 15
       },
       "oof_comparison[3].rmse": {
-        "value": 0.24740581978214282,
+        "value": 0.24740729625316646,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[3].mae": {
-        "value": 0.20888212153464555,
+        "value": 0.20888290442923704,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[3].r2": {
-        "value": 0.001517248895636425,
+        "value": 0.0015053313485884345,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1127,17 +1147,17 @@
         "source_cell": 15
       },
       "oof_comparison[4].rmse": {
-        "value": 0.24754274189696104,
+        "value": 0.24753856997320892,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[4].mae": {
-        "value": 0.2091450703750054,
+        "value": 0.20914156338671844,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[4].r2": {
-        "value": 0.00041175993814757117,
+        "value": 0.00044545246937000016,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1147,17 +1167,17 @@
         "source_cell": 15
       },
       "oof_comparison[5].rmse": {
-        "value": 0.24773973987970968,
+        "value": 0.24773902899129346,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[5].mae": {
-        "value": 0.2093094975511233,
+        "value": 0.20930941317329804,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[5].r2": {
-        "value": -0.0011798457778011695,
+        "value": -0.0011741000211122898,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1167,17 +1187,17 @@
         "source_cell": 15
       },
       "oof_comparison[6].rmse": {
-        "value": 0.24786861772256044,
+        "value": 0.24786639248510087,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[6].mae": {
-        "value": 0.20933592003285886,
+        "value": 0.2093310874665777,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[6].r2": {
-        "value": -0.002221773572786523,
+        "value": -0.002203778786329602,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1187,17 +1207,17 @@
         "source_cell": 15
       },
       "oof_comparison[7].rmse": {
-        "value": 0.24764428753744167,
+        "value": 0.24764302114010575,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[7].mae": {
-        "value": 0.20932129119336607,
+        "value": 0.20932251171022653,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "oof_comparison[7].r2": {
-        "value": -0.00040849959724220675,
+        "value": -0.0003982678940848139,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1207,17 +1227,17 @@
         "source_cell": 15
       },
       "bootstrap[0].diff": {
-        "value": -2.0390610919102103e-05,
+        "value": -2.186708194273912e-05,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[0].lo": {
-        "value": -0.000382050005359745,
+        "value": -0.00038096704288279395,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[0].hi": {
-        "value": 0.0003347383120425137,
+        "value": 0.00033679198715954104,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1232,17 +1252,17 @@
         "source_cell": 15
       },
       "bootstrap[1].diff": {
-        "value": -0.00015731272573732413,
+        "value": -0.00015314080198519653,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[1].lo": {
-        "value": -0.00047975388619086247,
+        "value": -0.00047641135302656305,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[1].hi": {
-        "value": 0.00014313948259229227,
+        "value": 0.0001474476191026073,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1257,17 +1277,17 @@
         "source_cell": 15
       },
       "bootstrap[2].diff": {
-        "value": -0.0003543107084859609,
+        "value": -0.00035359982006974433,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[2].lo": {
-        "value": -0.0007052668636705298,
+        "value": -0.0007049827312345721,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[2].hi": {
-        "value": 4.470376778275998e-06,
+        "value": 5.751859980487855e-06,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1282,17 +1302,17 @@
         "source_cell": 15
       },
       "bootstrap[3].diff": {
-        "value": -0.0004831885513367218,
+        "value": -0.0004809633138771474,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[3].lo": {
-        "value": -0.000814587639918963,
+        "value": -0.000808951521573123,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[3].hi": {
-        "value": -0.0001369466622161463,
+        "value": -0.00013615529742761522,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1307,17 +1327,17 @@
         "source_cell": 15
       },
       "bootstrap[4].diff": {
-        "value": -0.00025885836621794556,
+        "value": -0.0002575919688820316,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[4].lo": {
-        "value": -0.0007035805392862568,
+        "value": -0.0007053802526257806,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "bootstrap[4].hi": {
-        "value": 0.00019256327640203842,
+        "value": 0.00019536761544660015,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
@@ -1326,62 +1346,87 @@
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "decision.designated_neural_model": {
-        "value": "MLP",
+      "mlp_selection.selection_basis": {
+        "value": "pool-only CV sweep results",
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "decision.decision_was_preregistered_before_final_test": {
-        "value": true,
+      "mlp_selection.selected_config.lr": {
+        "value": 0.0001,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "decision.fingerprint": {
-        "value": "ac599db668cc",
+      "mlp_selection.selected_config.weight_decay": {
+        "value": 0.0001,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "decision.cv_mlp_mean_rmse": {
-        "value": 0.24763403674298368,
+      "mlp_selection.selected_config.batch_size": {
+        "value": 64,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "decision.cv_rbf_rmse": {
-        "value": 0.24737956079855955,
+      "mlp_selection.selected_config.epochs": {
+        "value": 458,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "decision.paired_bootstrap_excludes_zero_count": {
-        "value": 1,
+      "mlp_selection.selected_config.hidden[0]": {
+        "value": 64,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "cv_fold_summary.Training-pool mean.rmse_mean": {
+      "mlp_selection.selected_config.hidden[1]": {
+        "value": 64,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "mlp_selection.selected_config.hidden[2]": {
+        "value": 32,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "mlp_selection.selected_config.dropout": {
+        "value": 0.7,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "mlp_selection.mean_fold_cv_rmse": {
+        "value": 0.24763264759124323,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "mlp_selection.seed_rmse_sd": {
+        "value": 0.0001770320931109687,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Per-fold training-mean baseline.rmse_mean": {
         "value": 0.24761593440075697,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "cv_fold_summary.Training-pool mean.mae_mean": {
+      "cv_fold_summary.Per-fold training-mean baseline.mae_mean": {
         "value": 0.20931286024305557,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "cv_fold_summary.Training-pool mean.r2_mean": {
+      "cv_fold_summary.Per-fold training-mean baseline.r2_mean": {
         "value": -0.0006019527319307105,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "cv_fold_summary.Training-pool mean.rmse_fold_sd": {
+      "cv_fold_summary.Per-fold training-mean baseline.rmse_fold_sd": {
         "value": 0.0017069103027968653,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "cv_fold_summary.Training-pool mean.mae_fold_sd": {
+      "cv_fold_summary.Per-fold training-mean baseline.mae_fold_sd": {
         "value": 0.002706636351412318,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
-      "cv_fold_summary.Training-pool mean.r2_fold_sd": {
+      "cv_fold_summary.Per-fold training-mean baseline.r2_fold_sd": {
         "value": 0.0005177185667437573,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
@@ -1447,438 +1492,515 @@
         "source_cell": 15
       },
       "cv_fold_summary.MLP.rmse_mean": {
-        "value": 0.24763403674298368,
+        "value": 0.2476326475912432,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "cv_fold_summary.MLP.mae_mean": {
-        "value": 0.2091987798484042,
+        "value": 0.20919749574580543,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "cv_fold_summary.MLP.r2_mean": {
-        "value": -0.0007398056836910794,
+        "value": -0.0007285243170871247,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "cv_fold_summary.MLP.rmse_fold_sd": {
-        "value": 0.001959197727694097,
+        "value": 0.001960681205593676,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "cv_fold_summary.MLP.mae_fold_sd": {
-        "value": 0.002822093143880779,
+        "value": 0.0028222298000334296,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "cv_fold_summary.MLP.r2_fold_sd": {
-        "value": 0.0028933934495405335,
+        "value": 0.002906586109940964,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "cv_fold_summary.MLP.rmse_seed_sd": {
-        "value": 0.00017774718891931738,
+        "value": 0.0001770320931109687,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "cv_fold_summary.MLP.mae_seed_sd": {
-        "value": 0.00019315282495271463,
+        "value": 0.00019241710421985598,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       },
       "cv_fold_summary.MLP.r2_seed_sd": {
-        "value": 0.0014364764115231375,
+        "value": 0.0014307224283309074,
         "split_label": "CV OOF, five pool folds and five MLP seeds",
         "source_cell": 15
       }
     }
   },
   "notebook_03": {
-    "dataset_and_split": {
-      "rows": {
+    "final_evaluation": {
+      "dataset.rows": {
         "value": 3000,
-        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
         "source_cell": 17
       },
-      "pool_rows": {
+      "dataset.pool_rows": {
         "value": 2400,
-        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
         "source_cell": 17
       },
-      "test_rows": {
+      "dataset.test_rows": {
         "value": 600,
-        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
         "source_cell": 17
       },
-      "seed": {
-        "value": 42,
-        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
-        "source_cell": 17
-      },
-      "fingerprint": {
+      "dataset.fingerprint": {
         "value": "ac599db668cc",
-        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "dataset.split_label": {
+        "value": "[TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection]",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[0].model": {
+        "value": "Training-pool mean",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[0].rmse": {
+        "value": 0.24882385680734243,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[0].mae": {
+        "value": 0.2126983326859772,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[0].r2": {
+        "value": -5.780162327595484e-05,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[1].model": {
+        "value": "RBF SVR",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[1].rmse": {
+        "value": 0.2498632365676879,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[1].mae": {
+        "value": 0.21346867099082908,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[1].r2": {
+        "value": -0.008430075973827611,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[2].model": {
+        "value": "Linear SVR",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[2].rmse": {
+        "value": 0.25164380135951225,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[2].mae": {
+        "value": 0.2145161517720687,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[2].r2": {
+        "value": -0.022853749408483948,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[3].model": {
+        "value": "MLP mean",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[3].rmse": {
+        "value": 0.2500947392527048,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[3].mae": {
+        "value": 0.21384117815767728,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "final_test_metrics[3].r2": {
+        "value": -0.010299786819404976,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[0].seed": {
+        "value": 0,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[0].rmse": {
+        "value": 0.2502319555559765,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[0].mae": {
+        "value": 0.21395928479110202,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[0].r2": {
+        "value": -0.01140851867834769,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[1].seed": {
+        "value": 1,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[1].rmse": {
+        "value": 0.25005663910223863,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[1].mae": {
+        "value": 0.21378575932855406,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[1].r2": {
+        "value": -0.009991797628520205,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[2].seed": {
+        "value": 2,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[2].rmse": {
+        "value": 0.25016486401847776,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[2].mae": {
+        "value": 0.2139709157931308,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[2].r2": {
+        "value": -0.010866238971566355,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[3].seed": {
+        "value": 3,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[3].rmse": {
+        "value": 0.25010735745318935,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[3].mae": {
+        "value": 0.21382355537886422,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[3].r2": {
+        "value": -0.010401547304141667,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[4].seed": {
+        "value": 4,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[4].rmse": {
+        "value": 0.24991288013364185,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[4].mae": {
+        "value": 0.21366637549673517,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "mlp_seed_metrics[4].r2": {
+        "value": -0.008830831514448967,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[0].comparison": {
+        "value": "RBF SVR minus MLP seed 0",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[0].seed": {
+        "value": 0,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[0].diff": {
+        "value": -0.00036871898828857996,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[0].lo": {
+        "value": -0.0011810069508610467,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[0].hi": {
+        "value": 0.0004826771646574119,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[0].excludes_zero": {
+        "value": false,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[1].comparison": {
+        "value": "RBF SVR minus MLP seed 1",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[1].seed": {
+        "value": 1,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[1].diff": {
+        "value": -0.00019340253455071843,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[1].lo": {
+        "value": -0.001092981453543112,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[1].hi": {
+        "value": 0.0006857750309002203,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[1].excludes_zero": {
+        "value": false,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[2].comparison": {
+        "value": "RBF SVR minus MLP seed 2",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[2].seed": {
+        "value": 2,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[2].diff": {
+        "value": -0.00030162745078984865,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[2].lo": {
+        "value": -0.0011785535579912903,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[2].hi": {
+        "value": 0.0005904964841296485,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[2].excludes_zero": {
+        "value": false,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[3].comparison": {
+        "value": "RBF SVR minus MLP seed 3",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[3].seed": {
+        "value": 3,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[3].diff": {
+        "value": -0.0002441208855014365,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[3].lo": {
+        "value": -0.001244971260527944,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[3].hi": {
+        "value": 0.0007583245841276639,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[3].excludes_zero": {
+        "value": false,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[4].comparison": {
+        "value": "RBF SVR minus MLP seed 4",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[4].seed": {
+        "value": 4,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[4].diff": {
+        "value": -4.9643565953938484e-05,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[4].lo": {
+        "value": -0.0008363928949263154,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[4].hi": {
+        "value": 0.0007858268485005469,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "bootstrap[4].excludes_zero": {
+        "value": false,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "prediction_summary.minimum": {
+        "value": 0.4701615151207648,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "prediction_summary.maximum": {
+        "value": 0.5391722265144347,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "prediction_summary.sd": {
+        "value": 0.011359270609770761,
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "source_cell": 17
+      },
+      "conclusion": {
+        "value": "Across 600 held-out rows, any model RMSE below the training-mean baseline: False; any model R-squared positive: False. SVR-versus-MLP paired intervals exclude zero for 0 of 5 seeds. The frozen models show no predictive skill beyond the training mean.",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
         "source_cell": 17
       }
     },
     "selected_models": {
-      "RBF_SVR.kernel": {
+      "manifest_commit": {
+        "value": "acc4d3d44b8304522fe406e7f6d2d542337ca0c3",
+        "split_label": "frozen settings",
+        "source_cell": 17
+      },
+      "split_fingerprint": {
+        "value": "ac599db668cc",
+        "split_label": "frozen settings",
+        "source_cell": 17
+      },
+      "rbf_svr.kernel": {
         "value": "rbf",
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "RBF_SVR.C": {
+      "rbf_svr.C": {
         "value": 0.31622776601683794,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "RBF_SVR.epsilon": {
+      "rbf_svr.epsilon": {
         "value": 0.0075,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "RBF_SVR.gamma": {
+      "rbf_svr.gamma": {
         "value": 0.0001,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "RBF_SVR.cv_rmse_mean": {
-        "value": 0.24737956079855955,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
-      },
-      "RBF_SVR.cv_rmse_sd": {
-        "value": 0.00190505940480867,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
-      },
-      "Linear_SVR.kernel": {
+      "linear_svr.kernel": {
         "value": "linear",
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "Linear_SVR.C": {
+      "linear_svr.C": {
         "value": 0.1,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "Linear_SVR.epsilon": {
+      "linear_svr.epsilon": {
         "value": 0.1,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "Linear_SVR.cv_rmse_mean": {
-        "value": 0.24843762954030554,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
-      },
-      "Linear_SVR.cv_rmse_sd": {
-        "value": 0.0026494104514980217,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
-      },
-      "MLP.lr": {
-        "value": 9.999999999999999e-05,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
-      },
-      "MLP.weight_decay": {
+      "mlp.lr": {
         "value": 0.0001,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "MLP.batch_size": {
+      "mlp.weight_decay": {
+        "value": 0.0001,
+        "split_label": "frozen settings",
+        "source_cell": 17
+      },
+      "mlp.batch_size": {
         "value": 64,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "MLP.epochs": {
+      "mlp.epochs": {
         "value": 458,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "MLP.hidden[0]": {
+      "mlp.hidden[0]": {
         "value": 64,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "MLP.hidden[1]": {
+      "mlp.hidden[1]": {
         "value": 64,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "MLP.hidden[2]": {
+      "mlp.hidden[2]": {
         "value": 32,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
+        "split_label": "frozen settings",
+        "source_cell": 17
       },
-      "MLP.dropout": {
+      "mlp.dropout": {
         "value": 0.7,
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
-      },
-      "CNN_status": {
-        "value": "excluded from current submission per project scope",
-        "split_label": "frozen settings; CNN excluded from current submission",
-        "source_cell": 7
-      }
-    },
-    "final_test_metrics": {
-      "Baseline.rmse": {
-        "value": 0.24882385628860698,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "split_label": "frozen settings",
         "source_cell": 17
-      },
-      "Baseline.mae": {
-        "value": 0.21269833333333332,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "Baseline.r2": {
-        "value": -5.780032639735033e-05,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "RBF SVR.rmse": {
-        "value": 0.24986323620918824,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "RBF SVR.mae": {
-        "value": 0.21346867128214678,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "RBF SVR.r2": {
-        "value": -0.008430075976982643,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "Linear SVR.rmse": {
-        "value": 0.25164380102340544,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "Linear SVR.mae": {
-        "value": 0.21451615215080655,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "Linear SVR.r2": {
-        "value": -0.022853749614492047,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "MLP Mean.rmse": {
-        "value": 0.2500947389761051,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "MLP Mean.mae": {
-        "value": 0.21384117850740753,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      },
-      "MLP Mean.r2": {
-        "value": -0.010299787486800493,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 17
-      }
-    },
-    "final_mlp_seed_metrics": {
-      "seed_0.rmse": {
-        "value": 0.25023195535738024,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_0.mae": {
-        "value": 0.21395928505460424,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_0.r2": {
-        "value": -0.011408519978410858,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_1.rmse": {
-        "value": 0.250056638766158,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_1.mae": {
-        "value": 0.21378575975497563,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_1.r2": {
-        "value": -0.009991797815025016,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_2.rmse": {
-        "value": 0.250164863482575,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_2.mae": {
-        "value": 0.21397091598908105,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_2.r2": {
-        "value": -0.010866237544525648,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_3.rmse": {
-        "value": 0.25010735731205574,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_3.mae": {
-        "value": 0.21382355581919352,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_3.r2": {
-        "value": -0.010401549066394455,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_4.rmse": {
-        "value": 0.2499128799623564,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_4.mae": {
-        "value": 0.2136663759191831,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      },
-      "seed_4.r2": {
-        "value": -0.00883083302964649,
-        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
-        "source_cell": 11
-      }
-    },
-    "final_test_bootstrap": {
-      "seed_0.diff": {
-        "value": -0.0003687191481920038,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_0.lo": {
-        "value": -0.001181007084244351,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_0.hi": {
-        "value": 0.0004826771733239745,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_0.excludes_zero": {
-        "value": false,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_1.diff": {
-        "value": -0.00019340255696978503,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_1.lo": {
-        "value": -0.0010411278775484423,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_1.hi": {
-        "value": 0.0006474514367243089,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_1.excludes_zero": {
-        "value": false,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_2.diff": {
-        "value": -0.00030162727338675643,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_2.lo": {
-        "value": -0.0012369827503522265,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_2.hi": {
-        "value": 0.0005709193110286698,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_2.excludes_zero": {
-        "value": false,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_3.diff": {
-        "value": -0.0002441211028675061,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_3.lo": {
-        "value": -0.001261590590929114,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_3.hi": {
-        "value": 0.0008171338554840593,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_3.excludes_zero": {
-        "value": false,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_4.diff": {
-        "value": -4.9643753168154836e-05,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_4.lo": {
-        "value": -0.0008746690067236364,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_4.hi": {
-        "value": 0.0007702352113119392,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      },
-      "seed_4.excludes_zero": {
-        "value": false,
-        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
-        "source_cell": 13
-      }
-    },
-    "prediction_summary": {
-      "minimum": {
-        "value": 0.4701615151207648,
-        "split_label": "TEST, RBF SVR residual diagnostics",
-        "source_cell": 15
-      },
-      "maximum": {
-        "value": 0.5391722265144347,
-        "split_label": "TEST, RBF SVR residual diagnostics",
-        "source_cell": 15
-      },
-      "sd": {
-        "value": 0.011359270609770761,
-        "split_label": "TEST, RBF SVR residual diagnostics",
-        "source_cell": 15
       }
     }
   }
