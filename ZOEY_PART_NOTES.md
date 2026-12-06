@@ -1,37 +1,38 @@
-# Zoey Part 2 Notes
+# Zoey Part Notes: Current Submission
 
-## RBF/linear SVR search
+## Methods and ownership
 
-I searched RBF and linear SVR configurations with five-fold cross-validation on the 2,400-row 80% pool and aligned OOF predictions to stable row IDs. The RBF and linear candidates used fold features fit only within each fold.
+The submission notebooks use RBF SVR, linear SVR, and a feedforward MLP. CNN is not used
+in the current submission; legacy CNN artifacts are retained only for historical
+provenance. Notebook 02 is the canonical model/CV analysis, and report values are sourced
+from [REPORT_NUMBERS.md](REPORT_NUMBERS.md).
 
-Selected RBF: C=0.316228, epsilon=0.007500, gamma=0.0001, CV RMSE=0.247380 (sd=0.001905). Selected linear: C=0.100000, epsilon=0.100000, CV RMSE=0.248438 (sd=0.002649).
+## Selected configurations
 
-## Dense branch and combining layers
+- RBF SVR: C=0.31622776601683794, epsilon=0.0075, gamma=0.0001.
+- Linear SVR: C=0.1, epsilon=0.1.
+- MLP: hidden layers (64, 64, 32), dropout=0.7, learning rate=0.0001,
+  weight decay=0.0001, batch size 64, 458 epochs; final comparison uses five seeds.
+- Split fingerprint: `ac599db668cc`; 2,400 pool rows and 600 test rows.
 
-The dense branch receives the standardized salary, experience, ordinal education, AI exposure, and tech-growth inputs. It feeds ReLU/dropout hidden stacks into a shared combining head with the positional 1D convolution branch. The final head uses ReLU then a sigmoid output.
+## Results and limitations
 
-## CNN tuning protocol
+The five-fold CV RMSE means are 0.247380 (RBF SVR), 0.248438 (linear SVR), and
+0.247634 (MLP). Final-test RMSE values are 0.249863, 0.251644, and 0.250095,
+respectively, compared with the training-pool-mean baseline of 0.248824. None of the
+fitted models beats the baseline on the final test set; their R² values are negative.
 
-I tested learning rates 1e-4, 3e-4, 1e-3, 3e-3, and 1e-2 for 150 epochs using 2 seeds and all 5 folds. The selected learning rate is 0.001; the selected fixed epoch is 10, with the within-0.5% flat region spanning epochs 1-7.
+The held-out set was accessed in repeated troubleshooting runs while matching the
+persisted MLP's single-thread fit policy. These figures are not a fresh one-shot estimate.
+The dataset is simulated and results should not be interpreted as real-world occupation
+forecasts.
 
-## OOF comparison
+## Pool-only diagnostics
 
-| method         |     rmse |      mae |        r2 |   rmse_sd |   mae_sd |    r2_sd |
-|:---------------|---------:|---------:|----------:|----------:|---------:|---------:|
-| mean_predictor | 0.247616 | 0.209313 | -0.000602 |  0.001707 | 0.002707 | 0.000518 |
-| linear_svr     | 0.248438 | 0.209350 | -0.007239 |  0.002649 | 0.002832 | 0.009884 |
-| rbf_svr        | 0.247380 | 0.209055 |  0.001315 |  0.001905 | 0.002736 | 0.002407 |
-| cnn_clustered  | 0.247639 | 0.209080 | -0.000783 |  0.001817 | 0.002534 | 0.003791 |
-| cnn_natural    | 0.247640 | 0.209070 | -0.000793 |  0.001772 | 0.002451 | 0.002991 |
-| cnn_shuffled   | 0.247641 | 0.209070 | -0.000797 |  0.001850 | 0.002535 | 0.003891 |
+Job_Title has 20 levels and a large association with the simulated target (eta-squared
+0.857520, ANOVA F=753.898). This post-hoc signal is diagnostic only; Job_Title is not
+used by the registered SVR/MLP models. The strongest absolute univariate feature-target
+Spearman correlation is 0.044442 (Skill_1), which remains weak.
 
-## Caveats
-
-- The data are simulated; findings describe fit quality on this dataset, not real-world occupation outcomes.
-- Daniel's pipeline and Hussain's metrics/convolution branch are stand-ins until their real implementations pass the contracts.
-- Ordered skill clustering is recomputed on each fold's training rows for CV, while the team plan uses ordering conventions that should be reconciled after swaps.
-- The fixed final epoch was selected from 64%-size training folds and reused on the final 80% pool.
-- CNN uncertainty is represented across seeds and folds only.
-- The held-out test set was not used for tuning or reported metrics.
-
-Final-fit split fingerprint: ac599db668cc
+The test-lock file hash is unchanged, and the Phase 4 verifier checks saved notebook
+outputs without accessing test rows.

@@ -1,0 +1,1885 @@
+{
+  "notebook_01": {
+    "dataset_and_split": {
+      "rows": {
+        "value": 3000,
+        "split_label": "full cleaned dataset and fixed train/test split",
+        "source_cell": 21
+      },
+      "pool_rows": {
+        "value": 2400,
+        "split_label": "full cleaned dataset and fixed train/test split",
+        "source_cell": 21
+      },
+      "test_rows": {
+        "value": 600,
+        "split_label": "full cleaned dataset and fixed train/test split",
+        "source_cell": 21
+      },
+      "fingerprint": {
+        "value": "ac599db668cc",
+        "split_label": "full cleaned dataset and fixed train/test split",
+        "source_cell": 21
+      },
+      "seed": {
+        "value": 42,
+        "split_label": "full cleaned dataset and fixed train/test split",
+        "source_cell": 21
+      }
+    },
+    "skill_correlations": {
+      "mean_abs_pearson": {
+        "value": 0.017749738729750365,
+        "split_label": "POOL, diagnostic",
+        "source_cell": 21
+      },
+      "mean_abs_spearman": {
+        "value": 0.017817906236217807,
+        "split_label": "POOL, diagnostic",
+        "source_cell": 21
+      }
+    },
+    "diagnostics": {
+      "cleaning[0].raw_rows": {
+        "value": 3000,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "cleaning[0].clean_rows": {
+        "value": 3000,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "cleaning[0].removed_rows": {
+        "value": 0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "cleaning[0].columns": {
+        "value": 18,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[0].Risk_Category": {
+        "value": "Low",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[0].count": {
+        "value": 591,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[0].min": {
+        "value": 0.05,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[0].max": {
+        "value": 0.3,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[0].mean": {
+        "value": 0.1759560067681895,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[0].std": {
+        "value": 0.07311280877573995,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[1].Risk_Category": {
+        "value": "Medium",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[1].count": {
+        "value": 1217,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[1].min": {
+        "value": 0.31,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[1].max": {
+        "value": 0.7,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[1].mean": {
+        "value": 0.4997041906327034,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[1].std": {
+        "value": 0.11108204911408807,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[2].Risk_Category": {
+        "value": "High",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[2].count": {
+        "value": 592,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[2].min": {
+        "value": 0.71,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[2].max": {
+        "value": 0.95,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[2].mean": {
+        "value": 0.8286655405405405,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "risk_summary[2].std": {
+        "value": 0.0708283807607962,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[0].quantile": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[0].target": {
+        "value": 0.05,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[1].quantile": {
+        "value": 0.05,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[1].target": {
+        "value": 0.1,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[2].quantile": {
+        "value": 0.25,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[2].target": {
+        "value": 0.31,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[3].quantile": {
+        "value": 0.5,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[3].target": {
+        "value": 0.5,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[4].quantile": {
+        "value": 0.75,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[4].target": {
+        "value": 0.7,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[5].quantile": {
+        "value": 0.95,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[5].target": {
+        "value": 0.9,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[6].quantile": {
+        "value": 1.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "target_quantiles[6].target": {
+        "value": 0.95,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[0].feature": {
+        "value": "Average_Salary",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[0].pearson": {
+        "value": -0.019313607764008905,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[0].pearson_lo": {
+        "value": -0.05875058385823648,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[0].pearson_hi": {
+        "value": 0.020303529001769634,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[0].spearman": {
+        "value": -0.017728944355603484,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[0].spearman_lo": {
+        "value": -0.057699676998709946,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[0].spearman_hi": {
+        "value": 0.022798144416588735,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[0].mutual_information": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[1].feature": {
+        "value": "Years_Experience",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[1].pearson": {
+        "value": -0.023583107114677777,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[1].pearson_lo": {
+        "value": -0.06287867549218772,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[1].pearson_hi": {
+        "value": 0.01407036777726159,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[1].spearman": {
+        "value": -0.024881320820900134,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[1].spearman_lo": {
+        "value": -0.0641417460552159,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[1].spearman_hi": {
+        "value": 0.013216455838731454,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[1].mutual_information": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[2].feature": {
+        "value": "Education_Level",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[2].pearson": {
+        "value": -0.018555710098441234,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[2].pearson_lo": {
+        "value": -0.05842097896643709,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[2].pearson_hi": {
+        "value": 0.022473929995705785,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[2].spearman": {
+        "value": -0.01999997142649217,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[2].spearman_lo": {
+        "value": -0.06049033165587853,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[2].spearman_hi": {
+        "value": 0.021005352920004168,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[2].mutual_information": {
+        "value": 0.0018798123449843551,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[3].feature": {
+        "value": "AI_Exposure_Index",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[3].pearson": {
+        "value": 0.012253391330495075,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[3].pearson_lo": {
+        "value": -0.02853353035723833,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[3].pearson_hi": {
+        "value": 0.05113080516113407,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[3].spearman": {
+        "value": 0.010896641953482352,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[3].spearman_lo": {
+        "value": -0.03005826087636126,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[3].spearman_hi": {
+        "value": 0.049707990998456214,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[3].mutual_information": {
+        "value": 0.042010106351842325,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[4].feature": {
+        "value": "Tech_Growth_Factor",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[4].pearson": {
+        "value": 0.04291536068626843,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[4].pearson_lo": {
+        "value": 0.0013682850221992595,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[4].pearson_hi": {
+        "value": 0.08536549465147862,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[4].spearman": {
+        "value": 0.043476355277597786,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[4].spearman_lo": {
+        "value": 0.0015758339424789649,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[4].spearman_hi": {
+        "value": 0.08614660007688305,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[4].mutual_information": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[5].feature": {
+        "value": "Skill_1",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[5].pearson": {
+        "value": 0.04507580115472132,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[5].pearson_lo": {
+        "value": 0.004784014432481407,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[5].pearson_hi": {
+        "value": 0.08399045848750364,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[5].spearman": {
+        "value": 0.044442292393913695,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[5].spearman_lo": {
+        "value": 0.003639150328778552,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[5].spearman_hi": {
+        "value": 0.08269221873246896,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[5].mutual_information": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[6].feature": {
+        "value": "Skill_2",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[6].pearson": {
+        "value": 0.023479049896844535,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[6].pearson_lo": {
+        "value": -0.020432674035779082,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[6].pearson_hi": {
+        "value": 0.06668998911585554,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[6].spearman": {
+        "value": 0.023416193734931597,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[6].spearman_lo": {
+        "value": -0.020498624050164428,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[6].spearman_hi": {
+        "value": 0.06650936943132107,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[6].mutual_information": {
+        "value": 0.01033947400194446,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[7].feature": {
+        "value": "Skill_3",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[7].pearson": {
+        "value": -0.023484768879549818,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[7].pearson_lo": {
+        "value": -0.06291787826015276,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[7].pearson_hi": {
+        "value": 0.018199112667676924,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[7].spearman": {
+        "value": -0.0230813480913643,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[7].spearman_lo": {
+        "value": -0.06275332935200283,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[7].spearman_hi": {
+        "value": 0.018518487490815277,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[7].mutual_information": {
+        "value": 0.006220973947684172,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[8].feature": {
+        "value": "Skill_4",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[8].pearson": {
+        "value": 0.0056403145142126816,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[8].pearson_lo": {
+        "value": -0.03462935751233774,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[8].pearson_hi": {
+        "value": 0.04708359581984751,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[8].spearman": {
+        "value": 0.006526285589895176,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[8].spearman_lo": {
+        "value": -0.03432702994809605,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[8].spearman_hi": {
+        "value": 0.046999203639026245,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[8].mutual_information": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[9].feature": {
+        "value": "Skill_5",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[9].pearson": {
+        "value": -0.020792807112043125,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[9].pearson_lo": {
+        "value": -0.059482564684089544,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[9].pearson_hi": {
+        "value": 0.017145890697794396,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[9].spearman": {
+        "value": -0.022096371288132976,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[9].spearman_lo": {
+        "value": -0.060595114064414785,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[9].spearman_hi": {
+        "value": 0.016149548235975326,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[9].mutual_information": {
+        "value": 0.014067459125998383,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[10].feature": {
+        "value": "Skill_6",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[10].pearson": {
+        "value": -0.0033603994038385477,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[10].pearson_lo": {
+        "value": -0.04165935065854317,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[10].pearson_hi": {
+        "value": 0.03597435961469322,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[10].spearman": {
+        "value": -0.0032009653761691107,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[10].spearman_lo": {
+        "value": -0.04165333621516855,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[10].spearman_hi": {
+        "value": 0.03623071551446368,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[10].mutual_information": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[11].feature": {
+        "value": "Skill_7",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[11].pearson": {
+        "value": 0.0037841352504218917,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[11].pearson_lo": {
+        "value": -0.03366820524699799,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[11].pearson_hi": {
+        "value": 0.044723598715074676,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[11].spearman": {
+        "value": 0.00424573333033006,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[11].spearman_lo": {
+        "value": -0.03384849509734934,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[11].spearman_hi": {
+        "value": 0.046163361398030005,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[11].mutual_information": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[12].feature": {
+        "value": "Skill_8",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[12].pearson": {
+        "value": -0.031208084785316653,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[12].pearson_lo": {
+        "value": -0.07269552771712272,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[12].pearson_hi": {
+        "value": 0.009710226564002996,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[12].spearman": {
+        "value": -0.03174648386415042,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[12].spearman_lo": {
+        "value": -0.07310126136213192,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[12].spearman_hi": {
+        "value": 0.009215805209674932,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[12].mutual_information": {
+        "value": 0.005116313323536126,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[13].feature": {
+        "value": "Skill_9",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[13].pearson": {
+        "value": 0.027636879398089533,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[13].pearson_lo": {
+        "value": -0.01339066600974658,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[13].pearson_hi": {
+        "value": 0.06777505622135561,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[13].spearman": {
+        "value": 0.027216318014277513,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[13].spearman_lo": {
+        "value": -0.014463954099461778,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[13].spearman_hi": {
+        "value": 0.06752085473539492,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[13].mutual_information": {
+        "value": 0.003765282007240245,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[14].feature": {
+        "value": "Skill_10",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[14].pearson": {
+        "value": 0.006039904282010792,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[14].pearson_lo": {
+        "value": -0.03364291813405655,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[14].pearson_hi": {
+        "value": 0.045211813608605864,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[14].spearman": {
+        "value": 0.004151093077917969,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[14].spearman_lo": {
+        "value": -0.03540280282767789,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[14].spearman_hi": {
+        "value": 0.043550601876008725,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "univariate_screen[14].mutual_information": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "job_title.levels": {
+        "value": 20,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "job_title.eta_squared": {
+        "value": 0.8575196343175518,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "job_title.anova_f": {
+        "value": 753.8976815286852,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "job_title.anova_p": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "permutation.rbf_cv_rmse": {
+        "value": 0.24737956079855955,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "permutation.rbf_permutation_p": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "permutation.mlp_50_epoch_cv_rmse": {
+        "value": 0.24789869493662317,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "permutation.mlp_permutation_p": {
+        "value": 0.0,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "flexible_cv[0].model": {
+        "value": "RandomForest",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "flexible_cv[0].cv_rmse": {
+        "value": 0.24948650532435462,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "flexible_cv[0].cv_r2": {
+        "value": -0.015764997514251443,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "flexible_cv[0].rmse_sd": {
+        "value": 0.0022368343478945474,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "flexible_cv[1].model": {
+        "value": "GradientBoosting",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "flexible_cv[1].cv_rmse": {
+        "value": 0.24995835313691747,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "flexible_cv[1].cv_r2": {
+        "value": -0.019648791460627146,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "flexible_cv[1].rmse_sd": {
+        "value": 0.0018812975995500965,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[0].model": {
+        "value": "RBF_SVR_with_Job_Title",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[0].cv_rmse": {
+        "value": 0.1685674684509739,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[0].cv_r2": {
+        "value": 0.5362909633022536,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[0].rmse_sd": {
+        "value": 0.002344112190599533,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[1].model": {
+        "value": "RandomForest_with_Job_Title",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[1].cv_rmse": {
+        "value": 0.10690579342568791,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[1].cv_r2": {
+        "value": 0.8134411849482845,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[1].rmse_sd": {
+        "value": 0.003010684441911895,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[2].model": {
+        "value": "GradientBoosting_with_Job_Title",
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[2].cv_rmse": {
+        "value": 0.10321640531069236,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[2].cv_r2": {
+        "value": 0.8260954142821453,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      },
+      "title_inclusive_posthoc_cv[2].rmse_sd": {
+        "value": 0.0029895405357843,
+        "split_label": "POOL diagnostic and CV OOF",
+        "source_cell": 21
+      }
+    }
+  },
+  "notebook_02": {
+    "model_settings": {
+      "RBF SVR.kernel": {
+        "value": "rbf",
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "RBF SVR.C": {
+        "value": 0.31622776601683794,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "RBF SVR.epsilon": {
+        "value": 0.0075,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "RBF SVR.gamma": {
+        "value": 0.0001,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "Linear SVR.kernel": {
+        "value": "linear",
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "Linear SVR.C": {
+        "value": 0.1,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "Linear SVR.epsilon": {
+        "value": 0.1,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "MLP.lr": {
+        "value": 0.0001,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "MLP.weight_decay": {
+        "value": 0.0001,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "MLP.batch_size": {
+        "value": 64,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "MLP.epochs": {
+        "value": 458,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "MLP.hidden[0]": {
+        "value": 64,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "MLP.hidden[1]": {
+        "value": 64,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "MLP.hidden[2]": {
+        "value": 32,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      },
+      "MLP.dropout": {
+        "value": 0.7,
+        "split_label": "frozen configuration",
+        "source_cell": 15
+      }
+    },
+    "cross_validation": {
+      "oof_comparison[0].model": {
+        "value": "Training-pool mean",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[0].rmse": {
+        "value": 0.2475937217331382,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[0].mae": {
+        "value": 0.20927427083333333,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[0].r2": {
+        "value": 0.0,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[1].model": {
+        "value": "RBF SVR",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[1].rmse": {
+        "value": 0.24738542904131786,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[1].mae": {
+        "value": 0.20905462366411412,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[1].r2": {
+        "value": 0.0016818273341262513,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[2].model": {
+        "value": "Linear SVR",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[2].rmse": {
+        "value": 0.2484489309137765,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[2].mae": {
+        "value": 0.20934957614162847,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[2].r2": {
+        "value": -0.006920097082614651,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[3].model": {
+        "value": "MLP seed 0",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[3].rmse": {
+        "value": 0.24740581978214282,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[3].mae": {
+        "value": 0.20888212153464555,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[3].r2": {
+        "value": 0.001517248895636425,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[4].model": {
+        "value": "MLP seed 1",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[4].rmse": {
+        "value": 0.24754274189696104,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[4].mae": {
+        "value": 0.2091450703750054,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[4].r2": {
+        "value": 0.00041175993814757117,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[5].model": {
+        "value": "MLP seed 2",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[5].rmse": {
+        "value": 0.24773973987970968,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[5].mae": {
+        "value": 0.2093094975511233,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[5].r2": {
+        "value": -0.0011798457778011695,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[6].model": {
+        "value": "MLP seed 3",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[6].rmse": {
+        "value": 0.24786861772256044,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[6].mae": {
+        "value": 0.20933592003285886,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[6].r2": {
+        "value": -0.002221773572786523,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[7].model": {
+        "value": "MLP seed 4",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[7].rmse": {
+        "value": 0.24764428753744167,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[7].mae": {
+        "value": 0.20932129119336607,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "oof_comparison[7].r2": {
+        "value": -0.00040849959724220675,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[0].seed": {
+        "value": 0,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[0].diff": {
+        "value": -2.0390610919102103e-05,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[0].lo": {
+        "value": -0.000382050005359745,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[0].hi": {
+        "value": 0.0003347383120425137,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[0].excludes_zero": {
+        "value": false,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[1].seed": {
+        "value": 1,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[1].diff": {
+        "value": -0.00015731272573732413,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[1].lo": {
+        "value": -0.00047975388619086247,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[1].hi": {
+        "value": 0.00014313948259229227,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[1].excludes_zero": {
+        "value": false,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[2].seed": {
+        "value": 2,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[2].diff": {
+        "value": -0.0003543107084859609,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[2].lo": {
+        "value": -0.0007052668636705298,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[2].hi": {
+        "value": 4.470376778275998e-06,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[2].excludes_zero": {
+        "value": false,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[3].seed": {
+        "value": 3,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[3].diff": {
+        "value": -0.0004831885513367218,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[3].lo": {
+        "value": -0.000814587639918963,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[3].hi": {
+        "value": -0.0001369466622161463,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[3].excludes_zero": {
+        "value": true,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[4].seed": {
+        "value": 4,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[4].diff": {
+        "value": -0.00025885836621794556,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[4].lo": {
+        "value": -0.0007035805392862568,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[4].hi": {
+        "value": 0.00019256327640203842,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "bootstrap[4].excludes_zero": {
+        "value": false,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "decision.designated_neural_model": {
+        "value": "MLP",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "decision.decision_was_preregistered_before_final_test": {
+        "value": true,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "decision.fingerprint": {
+        "value": "ac599db668cc",
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "decision.cv_mlp_mean_rmse": {
+        "value": 0.24763403674298368,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "decision.cv_rbf_rmse": {
+        "value": 0.24737956079855955,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "decision.paired_bootstrap_excludes_zero_count": {
+        "value": 1,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Training-pool mean.rmse_mean": {
+        "value": 0.24761593440075697,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Training-pool mean.mae_mean": {
+        "value": 0.20931286024305557,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Training-pool mean.r2_mean": {
+        "value": -0.0006019527319307105,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Training-pool mean.rmse_fold_sd": {
+        "value": 0.0017069103027968653,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Training-pool mean.mae_fold_sd": {
+        "value": 0.002706636351412318,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Training-pool mean.r2_fold_sd": {
+        "value": 0.0005177185667437573,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.RBF SVR.rmse_mean": {
+        "value": 0.24737956079855955,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.RBF SVR.mae_mean": {
+        "value": 0.20905462366411415,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.RBF SVR.r2_mean": {
+        "value": 0.0013147415443848676,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.RBF SVR.rmse_fold_sd": {
+        "value": 0.00190505940480867,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.RBF SVR.mae_fold_sd": {
+        "value": 0.0027358295752437497,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.RBF SVR.r2_fold_sd": {
+        "value": 0.0024068652022354257,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Linear SVR.rmse_mean": {
+        "value": 0.24843762954030554,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Linear SVR.mae_mean": {
+        "value": 0.20934957614162847,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Linear SVR.r2_mean": {
+        "value": -0.007238792416276585,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Linear SVR.rmse_fold_sd": {
+        "value": 0.0026494104514980217,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Linear SVR.mae_fold_sd": {
+        "value": 0.002831815157257623,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.Linear SVR.r2_fold_sd": {
+        "value": 0.009883656984749422,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.MLP.rmse_mean": {
+        "value": 0.24763403674298368,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.MLP.mae_mean": {
+        "value": 0.2091987798484042,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.MLP.r2_mean": {
+        "value": -0.0007398056836910794,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.MLP.rmse_fold_sd": {
+        "value": 0.001959197727694097,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.MLP.mae_fold_sd": {
+        "value": 0.002822093143880779,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.MLP.r2_fold_sd": {
+        "value": 0.0028933934495405335,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.MLP.rmse_seed_sd": {
+        "value": 0.00017774718891931738,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.MLP.mae_seed_sd": {
+        "value": 0.00019315282495271463,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      },
+      "cv_fold_summary.MLP.r2_seed_sd": {
+        "value": 0.0014364764115231375,
+        "split_label": "CV OOF, five pool folds and five MLP seeds",
+        "source_cell": 15
+      }
+    }
+  },
+  "notebook_03": {
+    "dataset_and_split": {
+      "rows": {
+        "value": 3000,
+        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
+        "source_cell": 17
+      },
+      "pool_rows": {
+        "value": 2400,
+        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
+        "source_cell": 17
+      },
+      "test_rows": {
+        "value": 600,
+        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
+        "source_cell": 17
+      },
+      "seed": {
+        "value": 42,
+        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
+        "source_cell": 17
+      },
+      "fingerprint": {
+        "value": "ac599db668cc",
+        "split_label": "full dataset and fixed split; pool=2400, held-out test=600",
+        "source_cell": 17
+      }
+    },
+    "selected_models": {
+      "RBF_SVR.kernel": {
+        "value": "rbf",
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "RBF_SVR.C": {
+        "value": 0.31622776601683794,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "RBF_SVR.epsilon": {
+        "value": 0.0075,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "RBF_SVR.gamma": {
+        "value": 0.0001,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "RBF_SVR.cv_rmse_mean": {
+        "value": 0.24737956079855955,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "RBF_SVR.cv_rmse_sd": {
+        "value": 0.00190505940480867,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "Linear_SVR.kernel": {
+        "value": "linear",
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "Linear_SVR.C": {
+        "value": 0.1,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "Linear_SVR.epsilon": {
+        "value": 0.1,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "Linear_SVR.cv_rmse_mean": {
+        "value": 0.24843762954030554,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "Linear_SVR.cv_rmse_sd": {
+        "value": 0.0026494104514980217,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "MLP.lr": {
+        "value": 9.999999999999999e-05,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "MLP.weight_decay": {
+        "value": 0.0001,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "MLP.batch_size": {
+        "value": 64,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "MLP.epochs": {
+        "value": 458,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "MLP.hidden[0]": {
+        "value": 64,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "MLP.hidden[1]": {
+        "value": 64,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "MLP.hidden[2]": {
+        "value": 32,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "MLP.dropout": {
+        "value": 0.7,
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      },
+      "CNN_status": {
+        "value": "excluded from current submission per project scope",
+        "split_label": "frozen settings; CNN excluded from current submission",
+        "source_cell": 7
+      }
+    },
+    "final_test_metrics": {
+      "Baseline.rmse": {
+        "value": 0.24882385628860698,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "Baseline.mae": {
+        "value": 0.21269833333333332,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "Baseline.r2": {
+        "value": -5.780032639735033e-05,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "RBF SVR.rmse": {
+        "value": 0.24986323620918824,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "RBF SVR.mae": {
+        "value": 0.21346867128214678,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "RBF SVR.r2": {
+        "value": -0.008430075976982643,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "Linear SVR.rmse": {
+        "value": 0.25164380102340544,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "Linear SVR.mae": {
+        "value": 0.21451615215080655,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "Linear SVR.r2": {
+        "value": -0.022853749614492047,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "MLP Mean.rmse": {
+        "value": 0.2500947389761051,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "MLP Mean.mae": {
+        "value": 0.21384117850740753,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      },
+      "MLP Mean.r2": {
+        "value": -0.010299787486800493,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 17
+      }
+    },
+    "final_mlp_seed_metrics": {
+      "seed_0.rmse": {
+        "value": 0.25023195535738024,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_0.mae": {
+        "value": 0.21395928505460424,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_0.r2": {
+        "value": -0.011408519978410858,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_1.rmse": {
+        "value": 0.250056638766158,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_1.mae": {
+        "value": 0.21378575975497563,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_1.r2": {
+        "value": -0.009991797815025016,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_2.rmse": {
+        "value": 0.250164863482575,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_2.mae": {
+        "value": 0.21397091598908105,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_2.r2": {
+        "value": -0.010866237544525648,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_3.rmse": {
+        "value": 0.25010735731205574,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_3.mae": {
+        "value": 0.21382355581919352,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_3.r2": {
+        "value": -0.010401549066394455,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_4.rmse": {
+        "value": 0.2499128799623564,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_4.mae": {
+        "value": 0.2136663759191831,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      },
+      "seed_4.r2": {
+        "value": -0.00883083302964649,
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "source_cell": 11
+      }
+    },
+    "final_test_bootstrap": {
+      "seed_0.diff": {
+        "value": -0.0003687191481920038,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_0.lo": {
+        "value": -0.001181007084244351,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_0.hi": {
+        "value": 0.0004826771733239745,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_0.excludes_zero": {
+        "value": false,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_1.diff": {
+        "value": -0.00019340255696978503,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_1.lo": {
+        "value": -0.0010411278775484423,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_1.hi": {
+        "value": 0.0006474514367243089,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_1.excludes_zero": {
+        "value": false,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_2.diff": {
+        "value": -0.00030162727338675643,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_2.lo": {
+        "value": -0.0012369827503522265,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_2.hi": {
+        "value": 0.0005709193110286698,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_2.excludes_zero": {
+        "value": false,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_3.diff": {
+        "value": -0.0002441211028675061,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_3.lo": {
+        "value": -0.001261590590929114,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_3.hi": {
+        "value": 0.0008171338554840593,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_3.excludes_zero": {
+        "value": false,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_4.diff": {
+        "value": -4.9643753168154836e-05,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_4.lo": {
+        "value": -0.0008746690067236364,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_4.hi": {
+        "value": 0.0007702352113119392,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      },
+      "seed_4.excludes_zero": {
+        "value": false,
+        "split_label": "TEST, paired RBF-SVR minus MLP per seed",
+        "source_cell": 13
+      }
+    },
+    "prediction_summary": {
+      "minimum": {
+        "value": 0.4701615151207648,
+        "split_label": "TEST, RBF SVR residual diagnostics",
+        "source_cell": 15
+      },
+      "maximum": {
+        "value": 0.5391722265144347,
+        "split_label": "TEST, RBF SVR residual diagnostics",
+        "source_cell": 15
+      },
+      "sd": {
+        "value": 0.011359270609770761,
+        "split_label": "TEST, RBF SVR residual diagnostics",
+        "source_cell": 15
+      }
+    }
+  }
+}

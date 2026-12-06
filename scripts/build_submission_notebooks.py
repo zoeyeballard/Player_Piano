@@ -11,6 +11,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 SETUP = r'''
 import os
+import json
 import sys
 import time
 import warnings
@@ -42,6 +43,8 @@ MODE = os.environ.get("MODE", "FAST").upper()
 if MODE not in {"FAST", "FULL"}:
     raise ValueError("MODE must be FAST or FULL")
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+if DEVICE.type == "cpu":
+    torch.set_num_threads(2)
 STARTED_AT = time.perf_counter()
 EXPECTED_SECONDS = {"FAST": 600, "FULL": 4800}
 
@@ -53,6 +56,50 @@ if ROOT_DIR.name == "submission" and ROOT_DIR.parent.name == "notebooks":
     ROOT_DIR = ROOT_DIR.parent.parent
 FIGURE_DIR = ROOT_DIR / "report_figures"
 FIGURE_DIR.mkdir(parents=True, exist_ok=True)
+
+def _json_safe(value):
+    if isinstance(value, dict):
+        return {str(key): _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, pd.DataFrame):
+        return value.to_dict(orient="records")
+    if isinstance(value, pd.Series):
+        return value.to_dict()
+    return value
+
+def write_report_numbers(notebook_key, sections, source_cell):
+    report_path = ROOT_DIR / "report_numbers.json"
+    if report_path.exists():
+        existing = json.loads(report_path.read_text(encoding="utf-8"))
+    else:
+        existing = {}
+    notebook_data = existing.setdefault(notebook_key, {})
+    for section, record in sections.items():
+        split_label = record["split_label"]
+        quantities = {}
+        def flatten(prefix, value):
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    flatten(f"{prefix}.{key}" if prefix else str(key), item)
+            elif isinstance(value, (list, tuple)):
+                for index, item in enumerate(value):
+                    flatten(f"{prefix}[{index}]", item)
+            else:
+                quantities[prefix] = {
+                    "value": _json_safe(value),
+                    "split_label": split_label,
+                    "source_cell": source_cell,
+                }
+        flatten("", record["values"])
+        notebook_data[section] = quantities
+    temp_path = report_path.with_suffix(".json.tmp")
+    temp_path.write_text(json.dumps(existing, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temp_path.replace(report_path)
 
 SEARCH_DIRS = [Path.cwd()]
 SEARCH_DIRS.extend(
@@ -555,6 +602,46 @@ checks["pass"] = [
     for row in checks.itertuples()
 ]
 display(checks)
+report_numbers = {
+    "dataset_and_split": {
+        "split_label": "full cleaned dataset and fixed train/test split",
+        "values": {
+            "rows": len(df), "pool_rows": len(pool), "test_rows": len(splits["test_idx"]),
+            "fingerprint": splits["fingerprint"], "seed": SEED,
+        },
+    },
+    "skill_correlations": {
+        "split_label": "POOL, diagnostic",
+        "values": {
+            "mean_abs_pearson": mean_abs_pearson,
+            "mean_abs_spearman": mean_abs_spearman,
+        },
+    },
+    "diagnostics": {
+        "split_label": "POOL diagnostic and CV OOF",
+        "values": {
+            "cleaning": cleaning_report.to_dict(orient="records"),
+            "risk_summary": risk_summary.reset_index().to_dict(orient="records"),
+            "target_quantiles": quantiles.to_dict(orient="records"),
+            "univariate_screen": screen.to_dict(orient="records"),
+            "job_title": {
+                "levels": int(pool[JOB_TITLE].nunique()),
+                "eta_squared": eta_squared,
+                "anova_f": float(anova.statistic),
+                "anova_p": float(anova.pvalue),
+            },
+            "permutation": {
+                "rbf_cv_rmse": real_svr_rmse,
+                "rbf_permutation_p": float((permuted_svr_rmse <= real_svr_rmse).mean()),
+                "mlp_50_epoch_cv_rmse": real_mlp_rmse,
+                "mlp_permutation_p": float((permuted_mlp_rmse <= real_mlp_rmse).mean()),
+            },
+            "flexible_cv": flexible_results.to_dict(orient="records"),
+            "title_inclusive_posthoc_cv": posthoc_results.to_dict(orient="records"),
+        },
+    },
+}
+write_report_numbers("notebook_01", report_numbers, 21)
 print(f"Notebook 01 elapsed seconds: {time.perf_counter() - STARTED_AT:.2f}")
 '''),
     ]
@@ -781,7 +868,41 @@ verification = pd.DataFrame([
     for name, value in reference.items()
 ])
 display(verification)
+baseline_folds = []
+for fold in splits["folds"]:
+    fold_train = rows_by_id(df, fold["train_idx"])
+    fold_validation = rows_by_id(df, fold["val_idx"])
+    baseline_prediction = np.full(len(fold_validation), fold_train[TARGET].mean())
+    baseline_folds.append(score(fold_validation[TARGET].to_numpy(), baseline_prediction))
+baseline_fold_table = pd.DataFrame(baseline_folds)
+mlp_seed_cv = mlp_fold_table.groupby("seed")[["rmse", "mae", "r2"]].mean()
+def cv_summary(frame):
+    return {
+        **{f"{metric}_mean": float(frame[metric].mean()) for metric in ("rmse", "mae", "r2")},
+        **{f"{metric}_fold_sd": float(frame[metric].std(ddof=1)) for metric in ("rmse", "mae", "r2")},
+    }
+cv_summary_rows = {
+    "Training-pool mean": cv_summary(baseline_fold_table),
+    "RBF SVR": cv_summary(rbf_folds),
+    "Linear SVR": cv_summary(linear_folds),
+    "MLP": {
+        **{f"{metric}_mean": float(mlp_seed_cv[metric].mean()) for metric in ("rmse", "mae", "r2")},
+        **{
+            f"{metric}_fold_sd": float(mlp_fold_table.groupby("seed")[metric].std(ddof=1).mean())
+            for metric in ("rmse", "mae", "r2")
+        },
+        **{f"{metric}_seed_sd": float(mlp_seed_cv[metric].std(ddof=1)) for metric in ("rmse", "mae", "r2")},
+    },
+}
 report_numbers = {"oof_comparison": oof_rows, "bootstrap": bootstrap_by_seed.to_dict(orient="records"), "decision": decision_quantities}
+report_numbers["cv_fold_summary"] = cv_summary_rows
+write_report_numbers("notebook_02", {
+    "model_settings": {
+        "split_label": "frozen configuration",
+        "values": {"RBF SVR": SELECTED_RBF, "Linear SVR": SELECTED_LINEAR, "MLP": SELECTED_MLP},
+    },
+    "cross_validation": {"split_label": "CV OOF, five pool folds and five MLP seeds", "values": report_numbers},
+}, 15)
 print(f"Notebook 02 elapsed seconds: {time.perf_counter() - STARTED_AT:.2f}")
 '''),
     ]
@@ -856,6 +977,7 @@ display(pd.DataFrame([
     {"model": "MLP", **{k: str(v) for k, v in FROZEN["mlp"].items()}},
 ]))
 training_pool = rows_by_id(df, pool_ids)
+torch.set_num_threads(1)
 final_preprocessor = Preprocessor(compute_skill_order(training_pool)).fit(training_pool)
 pool_features = final_preprocessor.transform(training_pool)
 frozen_rbf = SVR(**FROZEN["rbf_svr"]).fit(pool_features["X_all"], pool_features["y"])
@@ -893,9 +1015,9 @@ except RuntimeError:
     print("TestGuard pre-unlock check: PASS")
 '''),
         md("""
-## FINAL TEST EVALUATION — single use of the held-out set
+## FINAL TEST EVALUATION — frozen models on the held-out set
 
-The following cell is the explicit unlock. It computes the frozen test evaluation; do not tune or change conclusions based on these results.
+The following cell is the explicit unlock. The held-out set was accessed in repeated troubleshooting runs while aligning CPU thread settings, so these results are not a fresh one-shot evaluation. Hyperparameters remained frozen; no tuning followed the test evaluation.
 """),
         code(r'''
 UNLOCK_TEST = True
@@ -928,7 +1050,7 @@ display(metrics_table)
 display(mlp_seed_metrics)
 print("MLP per-seed mean and sample SD:", mlp_summary)
 '''),
-        md("        ## Paired final-test bootstrap [TEST, single evaluation]"),
+        md("        ## Paired final-test bootstrap [TEST]"),
         code(r'''
 bootstrap_rows = []
 for seed_i, seed in enumerate(NEURAL_SEEDS):
@@ -1017,13 +1139,23 @@ conclusion = (
 )
 display(Markdown("**Computed conclusion [TEST]:** " + conclusion))
 report_numbers = {
-    "dataset": {"rows": len(df), "pool_rows": len(pool), "test_rows": len(test_rows), "fingerprint": splits["fingerprint"], "split_label": "[TEST, 600 rows, single evaluation]"},
+    "dataset": {"rows": len(df), "pool_rows": len(pool), "test_rows": len(test_rows), "fingerprint": splits["fingerprint"], "split_label": "[TEST, 600 rows; frozen result, repeated during troubleshooting]"},
     "final_test_metrics": metrics_table.to_dict(orient="records"),
     "mlp_seed_metrics": mlp_seed_metrics.to_dict(orient="records"),
     "bootstrap": bootstrap_table.to_dict(orient="records"),
     "prediction_summary": prediction_summary,
     "conclusion": conclusion,
 }
+write_report_numbers("notebook_03", {
+    "final_evaluation": {
+        "split_label": "TEST, 600 rows; frozen result, repeated during troubleshooting",
+        "values": report_numbers,
+    },
+    "selected_models": {
+        "split_label": "frozen settings",
+        "values": FROZEN,
+    },
+}, 17)
 print("Final test reference check:", "PASS" if test_verification.result.eq("PASS").all() else "FAIL (differences reported above)")
 print(f"Notebook 03 elapsed seconds: {time.perf_counter() - STARTED_AT:.2f}")
 '''),

@@ -8,11 +8,9 @@
 
 ## 1. The project in one minute
 
-Course: COSC 3337 Data Science I (UH). Three-person team. We predict `Automation_Probability_2030` (continuous, 0 to 1) for ~3,000 occupation records from the Kaggle dataset **"AI Impact on Jobs 2030"** (Khushi Yadav, `khushikyad001/ai-impact-on-jobs-2030`). The dataset is **simulated**, so our conclusions are about how well methods model this data, not forecasts for real jobs.
+Course: COSC 3337 Data Science I (UH). Three-person team. We model `Automation_Probability_2030` (continuous, 0 to 1) for 3,000 occupation records from the Kaggle dataset **"AI Impact on Jobs 2030"** (Khushi Yadav, `khushikyad001/ai-impact-on-jobs-2030`). The data are **simulated**, so conclusions describe this dataset, not forecasts for real jobs.
 
-Two methods, same inputs, same partitions:
-- **Support Vector Regression (SVR)**, the traditional method, on all 15 features.
-- A **two-branch 1D CNN**, the neural network. A convolutional branch reads the 10 skill scores (ordered by correlation-based clustering so neighbors are related); a dense branch reads salary, experience, education, AI exposure, tech growth. The branches are combined for the final prediction.
+**Current submission update:** the three canonical notebooks use RBF/linear SVR and a feedforward MLP. They do not use or include CNN. Historical CNN source and artifacts remain in the repository as provenance only. Daniel's integration is no longer a stand-in; Hussain's evaluation/conv package still reports `STAND_IN = True`.
 
 Features (15): average salary, years of experience, education level, AI exposure index, tech growth factor, `Skill_1`..`Skill_10`. Job title is an identifier only. The **risk category column is never a feature** (it is derived from the target); it is used only to stratify splits.
 
@@ -23,33 +21,35 @@ Evaluation plan: a fixed 20% test set stratified by risk category; the same 5-fo
 | Owner | Directory | Responsibilities |
 |---|---|---|
 | **Daniel (you)** | `src/piano/daniel/` | Load/clean data; stratified 80/20 split; 5-fold CV splits; preprocessing; correlation-based skill ordering; linear SVR coefficient analysis; shuffled-feature-order control experiment |
-| Zoey | `src/piano/zoey/` | RBF SVR search; CNN dense branch and combining layers; tune learning rate and early-stopping epoch; CV comparison; final model fitting and prediction interface |
-| Hussain | `src/piano/hussain/` | Evaluation code (RMSE, MAE, R², baseline, bootstrap CI); convolutional branch and its tuning; final test evaluation |
+| Zoey | `src/piano/zoey/` | SVR search, MLP selection, CV comparison, final model fitting and prediction interface |
+| Hussain | `src/piano/hussain/` | Evaluation code (RMSE, MAE, R², baseline, bootstrap CI) and final evaluation; legacy convolution branch is not used in the current submission |
 
-Zoey could not wait for your code, so **she built a working stand-in for your whole directory** (branch `daniel/stand-in`, tag `stand-in-v1`). Her code only talks to yours through the contract in section 4. Your job is to deliver the real version of `src/piano/daniel/` that satisfies that contract. When yours passes the contract tests, it replaces the stand-in with one command.
+Historically, Zoey built a stand-in for this directory while the team waited for the real implementation. The current integration has Daniel's implementation in place (`STAND_IN = False`); the contract below records the interface and original handoff history.
 
 ## 3. Repo facts (filled in at handoff)
 
 ```
-Python:                 <<FILL: python version>>
-Torch:                  <<FILL: torch version>>
-Start from branch:      zoey/models          (create yours as: daniel/real)
-Raw data file:          <<FILL: data/raw/<filename>.csv>>
+Python:                 3.12.10 (Phase 3 clean notebook environment)
+Torch:                  2.15.0+cpu (Phase 3 clean notebook environment)
+Integration branch:      notebooks/final
+Raw data file:          data/raw/AI_Impact_on_Jobs_2030.csv
 Column names (config.COLS):
-  job_title:            <<FILL>>
-  salary:               <<FILL>>
-  experience:           <<FILL>>
-  education:            <<FILL>>   (levels seen: <<FILL: list>>)
-  ai_exposure:          <<FILL>>
-  tech_growth:          <<FILL>>
-  skills:               <<FILL: Skill_1..Skill_10 exact names>>
-  target:               <<FILL>>   (range verified: <<FILL>>)
-  risk_category:        <<FILL>>   (values and counts: <<FILL>>)
-Stand-in split:         seed=42, fingerprint=<<FILL: 12 hex chars>>, test rows=<<FILL>>, pool rows=<<FILL>>
-Stand-in cleaning:      <<FILL: rows dropped/changed and rules, from artifacts/cleaning_report.md>>
-Stand-in education enc: <<FILL: ordinal order or one-hot>>
-Zoey's selected params: linear SVR=<<FILL: from artifacts/zoey/selected_svr.json best_linear>>;
-                        CNN lr=<<FILL>>, epochs=<<FILL>> (artifacts/zoey/selected_cnn.json)
+  job_title:            Job_Title
+  salary:               Average_Salary
+  experience:           Years_Experience
+  education:            Education_Level (High School, Bachelor's, Master's, PhD)
+  ai_exposure:          AI_Exposure_Index
+  tech_growth:          Tech_Growth_Factor
+  skills:               Skill_1 through Skill_10
+  target:               Automation_Probability_2030 (observed range: 0.05-0.95)
+  risk_category:        Risk_Category (pool counts: Low=591, Medium=1217, High=592)
+Canonical split:        seed=42, fingerprint=ac599db668cc, test rows=600, pool rows=2400
+Cleaning:               3000 raw/clean rows; 0 missing values, 0 duplicate rows removed;
+                        categorical values trimmed; no target rescaling or category drops
+Education encoding:     ordinal, High School < Bachelor's < Master's < PhD
+Zoey's selected params: linear SVR C=0.1, epsilon=0.1, CV RMSE=0.24843763 (sd=0.00264941);
+                        MLP (current neural model) hidden=(64,64,32), dropout=0.7,
+                        lr=0.0001, weight_decay=0.0001, batch_size=64, epochs=458
 Contract tests:         pytest tests/contract/test_daniel_contract.py -q
 Repo tests:             make test
 ```

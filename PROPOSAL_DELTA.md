@@ -1,14 +1,35 @@
-# Proposal deviation: neural model comparison
+# Proposal delta: current no-CNN submission
 
-The proposal specified a 1D CNN using correlation-ordered skill features. We retained that model and its clustered, natural, and shuffled ordering controls, and added a feedforward MLP using all standardized tabular and skill inputs without assuming an ordering among skills.
+The proposal's convolutional model is not used in the current submission. Per the project
+decision, the three submission notebooks report RBF/linear SVR and the feedforward MLP;
+they contain no CNN code or results. Historical CNN artifacts are retained in
+`artifacts/` for provenance and are not part of the current comparison tables.
 
-On the 80% training pool, five-fold CV with five seeds found a close MLP/CNN tie (`d = -0.00000720`, `s = 0.00017703`; paired bootstrap counts `k=0`, `k'=0`). The clustered CNN did not outperform the shuffled-order control, and mean absolute skill correlations were low (Pearson 0.020362; Spearman 0.020421). The preregistered rule therefore selected **Path A**: designate the MLP as the team's neural model. This is a rule-based designation, not evidence that it outperforms the CNN or RBF SVR.
+The registered neural designation is MLP (Path A in the historical decision record).
+That designation is not evidence that MLP outperforms the historical CNN or RBF SVR;
+the CNN-dependent decision rule is not recomputed in the no-CNN notebooks.
 
-The selected MLP uses 15 standardized features, hidden layers (64, 64, 32), dropout 0.7, weight decay 0.0001, learning rate 0.0001, and 458 epochs. Tuning used one seed per configuration because of the CPU budget; the final CV comparison used five seeds for each neural model. The MLP had a separate architecture search (24 configurations, 125 runs); the CNN had 10 matched Phase 3 configurations plus prior work (250 total runs). Results are from simulated data, and the held-out test set remains unused.
+## Verified CV and final-test results
 
-| Model | CV RMSE mean | Fold SD | CV MAE mean | CV R² mean | Seed RMSE SD |
+The cross-validation values below use the fixed 2,400-row pool and five folds. Final-test
+numbers come from the frozen references and are compared to the executed notebook output
+in [NOTEBOOK_VERIFICATION.md](NOTEBOOK_VERIFICATION.md). Report writers should copy
+numbers only from [REPORT_NUMBERS.md](REPORT_NUMBERS.md).
+
+| Model | CV RMSE mean | CV fold SD | Final-test RMSE | Final-test MAE | Final-test R² |
 |---|---:|---:|---:|---:|---:|
-| MLP (Path A designation) | 0.247633 | 0.001952 | 0.209197 | -0.000729 | 0.000177 |
-| CNN, clustered | 0.247640 | 0.001977 | 0.209081 | -0.000788 | 0.000079 |
-| CNN, shuffled | 0.247573 | 0.001893 | 0.208957 | -0.000254 | 0.000033 |
-| RBF SVR | 0.247380 | 0.001905 | 0.209055 | 0.001315 | — |
+| Training-pool mean | 0.247616 | 0.001707 | 0.248824 | 0.212698 | -0.000058 |
+| RBF SVR | 0.247380 | 0.001905 | 0.249863 | 0.213469 | -0.008430 |
+| Linear SVR | 0.248438 | 0.002649 | 0.251644 | 0.214516 | -0.022854 |
+| MLP (designated neural model) | 0.247634 | 0.001959 | 0.250095 | 0.213841 | -0.010300 |
+
+No fitted model beats the training-pool-mean baseline on the final test RMSE, and all
+fitted-model R² values are negative. The dataset is simulated, so these results do not
+support real-world occupational forecasts.
+
+## Test-set caveat
+
+The final models and settings were frozen before scoring, but the held-out set was accessed
+in repeated troubleshooting runs while aligning CPU thread settings. The current values
+are therefore not a fresh one-shot evaluation. `artifacts/TEST_USED.lock` is unchanged;
+that unchanged hash does not undo the prior evaluations.

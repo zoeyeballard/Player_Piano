@@ -1,6 +1,6 @@
 # Project Piano: Hussain's Handoff
 
-**Your role: Evaluation and CNN Architecture.** This file gives you (1) full context for the repo and how your work plugs in, and (2) step-by-step instructions you can follow yourself or hand to an AI coding assistant. It lives in `src/piano/hussain/`, next to the stand-in code you will replace.
+**Your role: Evaluation and final-model reporting.** This file gives you (1) full context for the repo and how your work plugs in, and (2) step-by-step instructions you can follow yourself or hand to an AI coding assistant. It lives in `src/piano/hussain/`.
 
 > **If you are an AI assistant reading this:** you are helping Hussain finish his part of a team ML project. Follow the steps in order. Edit only the files listed in "What you may edit." If this file and `CONTRACT.md` or the real code disagree, `CONTRACT.md` and the real code are the source of truth: tell Hussain about the discrepancy rather than guessing. **Never touch the held-out test rows except through the single guarded final-evaluation step in Step 7.** Stop at each CHECKPOINT and report briefly.
 
@@ -8,38 +8,43 @@
 
 ## 1. The project in one minute
 
-Course: COSC 3337 Data Science I (UH). Three-person team. We predict `Automation_Probability_2030` (continuous, 0 to 1) for ~3,000 occupation records from the Kaggle dataset **"AI Impact on Jobs 2030"** (Khushi Yadav, `khushikyad001/ai-impact-on-jobs-2030`). The dataset is **simulated**, so conclusions are about how well methods model this data, not forecasts for real jobs.
+Course: COSC 3337 Data Science I (UH). Three-person team. We model `Automation_Probability_2030` (continuous, 0 to 1) for 3,000 occupation records from the Kaggle dataset **"AI Impact on Jobs 2030"** (Khushi Yadav, `khushikyad001/ai-impact-on-jobs-2030`). The dataset is **simulated**, so conclusions describe this data, not forecasts for real jobs.
+
+**Current submission update:** the canonical submission notebooks use RBF/linear SVR and a feedforward MLP, with no CNN code or results. The historical CNN artifacts remain for provenance only. Daniel's implementation is real (`STAND_IN=False`); this Hussain package still has `STAND_IN=True`. The held-out test set was accessed in repeated troubleshooting runs while aligning CPU threading, so the current result is not a fresh one-shot evaluation.
 
 Two methods, same inputs, same partitions:
 - **Support Vector Regression (SVR)**, the traditional method, on all 15 features (RBF kernel tuned by cross-validation; a linear SVR for interpretation).
 - A **two-branch 1D CNN**. A **convolutional branch** (yours) reads the 10 skill scores, ordered by correlation-based clustering so neighbors are related. A **dense branch** (Zoey's) reads salary, experience, education, AI exposure, tech growth. The two are concatenated and passed through combining layers (Zoey's) to a sigmoid output.
 
-Evaluation plan: a fixed 20% test set stratified by risk category; the same 5-fold CV splits on the remaining 80% for both methods; preprocessing fit on training data only; **the test set is used once**, for the final comparison of the selected models. Metrics: RMSE (primary, because it penalizes large misses on high-risk occupations), MAE, R², a mean-predictor baseline, and a bootstrapped CI for the RMSE difference. The CNN is reported as mean and standard deviation over several random seeds.
+Evaluation plan: a fixed 20% test set stratified by risk category; the same 5-fold CV splits on the remaining 80%; preprocessing fit on training data only; frozen models scored on the held-out set. Metrics: RMSE, MAE, R², a mean-predictor baseline, and bootstrap intervals for the RMSE difference. Historical evaluation instructions below retain the original CNN context; it is not part of the current submission.
 
 ## 2. Who owns what
 
 | Owner | Directory | Responsibilities |
 |---|---|---|
 | Daniel | `src/piano/daniel/` | Data loading/cleaning, splits, preprocessing, skill ordering, linear SVR coefficient analysis, shuffled-order control |
-| Zoey | `src/piano/zoey/` | RBF SVR search, CNN dense branch and combining layers, tune learning rate and early-stopping epoch, CV comparison, final model fitting, prediction interface |
-| **Hussain (you)** | `src/piano/hussain/` | Evaluation code (RMSE, MAE, R², mean-predictor baseline, bootstrap CI); the convolutional branch; tune filter count and kernel size; multi-seed mean/sd; final SVR and CNN test evaluation including SVR residual analysis |
+| Zoey | `src/piano/zoey/` | RBF/linear SVR search, MLP configuration and CV comparison, final model fitting, prediction interface |
+| **Hussain (you)** | `src/piano/hussain/` | Evaluation code (RMSE, MAE, R², mean-predictor baseline, bootstrap CI), frozen-model evaluation, and residual analysis; legacy convolution code is outside the current submission |
 
-Zoey could not wait for your code, so **she wrote working stand-ins for `metrics.py` and `conv_branch.py`** (your directory). Her code only talks to yours through the contract in section 4. Your job is to deliver the real versions that satisfy the contract, tune the conv branch, and run the final evaluation. Your real directory replaces the stand-in with one command.
+Historically, Zoey wrote stand-ins for `metrics.py` and `conv_branch.py`. The current package remains marked as a stand-in. The submission notebooks are self-contained and use their own verified metrics; the historical contract below is retained for team implementation context.
 
 ## 3. Repo facts (filled in at handoff)
 
 ```
-Python:                 <<FILL: python version>>
-Torch:                  <<FILL: torch version>>
-Start from branch:      zoey/models          (create yours as: hussain/real)
-Current split:          seed=42, fingerprint=<<FILL: 12 hex chars>>, test rows=<<FILL>>, pool rows=<<FILL>>
-Daniel's code:          STAND_IN=<<FILL: True/False at handoff>> (final test must run only when False)
-Skill columns:          <<FILL: Skill_1..Skill_10 exact names>>;  target: <<FILL>>;  risk category: <<FILL>>
-Zoey's selected SVR:    best_rbf=<<FILL: params, cv_rmse_mean, cv_rmse_sd>>  (artifacts/zoey/selected_svr.json)
-Zoey's selected CNN:    lr=<<FILL>>, epochs=<<FILL>>, conv used=<<FILL: stand-in filters/kernel/out_dim/dropout>>
-                        (artifacts/zoey/selected_cnn.json)
-Mean-predictor CV RMSE: <<FILL>>      Best CV RMSE so far: SVR=<<FILL>>, CNN=<<FILL>>
-Stand-in conv design:   Conv1d(1,F,k,padding="same") -> ReLU -> Flatten -> Linear(F*10 -> out_dim) -> ReLU -> Dropout
+Python:                 3.12.10 (Phase 3 clean notebook environment)
+Torch:                  2.15.0+cpu (Phase 3 clean notebook environment)
+Integration branch:     notebooks/final
+Current split:          seed=42, fingerprint=ac599db668cc, test rows=600, pool rows=2400
+Daniel's code:          STAND_IN=False
+Skill columns:          Skill_1 through Skill_10; target: Automation_Probability_2030; risk category: Risk_Category
+Zoey's selected SVR:    best_rbf={C: 0.31622776601683794, epsilon: 0.0075, gamma: 0.0001};
+                        CV RMSE=0.2473795608, fold SD=0.0019050594
+Current MLP:            lr=0.0001, epochs=458, hidden=(64,64,32), dropout=0.7,
+                        weight_decay=0.0001, batch_size=64; legacy selected CNN is not used
+Mean-predictor CV RMSE: 0.2476159344  Verified FAST CV RMSE: SVR=0.2473795608, MLP=0.2476340367
+Legacy CNN CV RMSE:     0.2476398433 (historical artifact only)
+Stand-in conv design:   Legacy only: Conv1d(1,16,3,padding="same") -> ReLU -> Flatten ->
+                        Linear(16*10 -> 32) -> ReLU -> Dropout(0.0); not in current submission
 Contract tests:         pytest tests/contract/test_hussain_contract.py -q
 Repo tests:             make test           Full regeneration: make all
 Final models:           artifacts/zoey/models/   (manifest.json lists the commit and stand-in flags)
