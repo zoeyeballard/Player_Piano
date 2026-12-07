@@ -896,7 +896,7 @@
         "source_cell": 21
       },
       "flexible_cv[0].rmse_sd": {
-        "value": 0.0022368343478945474,
+        "value": 0.002236834347894536,
         "split_label": "POOL diagnostic and CV OOF",
         "source_cell": 21
       },
@@ -956,7 +956,7 @@
         "source_cell": 21
       },
       "title_inclusive_posthoc_cv[1].rmse_sd": {
-        "value": 0.003010684441911895,
+        "value": 0.0030106844419118916,
         "split_label": "POOL diagnostic and CV OOF",
         "source_cell": 21
       },
@@ -1542,465 +1542,465 @@
     "final_evaluation": {
       "dataset.rows": {
         "value": 3000,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "dataset.pool_rows": {
         "value": 2400,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "dataset.test_rows": {
         "value": 600,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "dataset.fingerprint": {
         "value": "ac599db668cc",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "dataset.split_label": {
-        "value": "[TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection]",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "value": "[TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection]",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[0].model": {
         "value": "Training-pool mean",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[0].rmse": {
         "value": 0.24882385680734243,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[0].mae": {
         "value": 0.2126983326859772,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[0].r2": {
         "value": -5.780162327595484e-05,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[1].model": {
         "value": "RBF SVR",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[1].rmse": {
         "value": 0.2498632365676879,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[1].mae": {
         "value": 0.21346867099082908,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[1].r2": {
         "value": -0.008430075973827611,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[2].model": {
         "value": "Linear SVR",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[2].rmse": {
         "value": 0.25164380135951225,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[2].mae": {
         "value": 0.2145161517720687,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[2].r2": {
         "value": -0.022853749408483948,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[3].model": {
         "value": "MLP mean",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[3].rmse": {
         "value": 0.2500947392527048,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[3].mae": {
         "value": 0.21384117815767728,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "final_test_metrics[3].r2": {
         "value": -0.010299786819404976,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[0].seed": {
         "value": 0,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[0].rmse": {
         "value": 0.2502319555559765,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[0].mae": {
         "value": 0.21395928479110202,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[0].r2": {
         "value": -0.01140851867834769,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[1].seed": {
         "value": 1,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[1].rmse": {
         "value": 0.25005663910223863,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[1].mae": {
         "value": 0.21378575932855406,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[1].r2": {
         "value": -0.009991797628520205,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[2].seed": {
         "value": 2,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[2].rmse": {
         "value": 0.25016486401847776,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[2].mae": {
         "value": 0.2139709157931308,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[2].r2": {
         "value": -0.010866238971566355,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[3].seed": {
         "value": 3,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[3].rmse": {
         "value": 0.25010735745318935,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[3].mae": {
         "value": 0.21382355537886422,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[3].r2": {
         "value": -0.010401547304141667,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[4].seed": {
         "value": 4,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[4].rmse": {
         "value": 0.24991288013364185,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[4].mae": {
         "value": 0.21366637549673517,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "mlp_seed_metrics[4].r2": {
         "value": -0.008830831514448967,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[0].comparison": {
         "value": "RBF SVR minus MLP seed 0",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[0].seed": {
         "value": 0,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[0].diff": {
         "value": -0.00036871898828857996,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[0].lo": {
         "value": -0.0011810069508610467,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[0].hi": {
         "value": 0.0004826771646574119,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[0].excludes_zero": {
         "value": false,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[1].comparison": {
         "value": "RBF SVR minus MLP seed 1",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[1].seed": {
         "value": 1,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[1].diff": {
         "value": -0.00019340253455071843,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[1].lo": {
         "value": -0.001092981453543112,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[1].hi": {
         "value": 0.0006857750309002203,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[1].excludes_zero": {
         "value": false,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[2].comparison": {
         "value": "RBF SVR minus MLP seed 2",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[2].seed": {
         "value": 2,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[2].diff": {
         "value": -0.00030162745078984865,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[2].lo": {
         "value": -0.0011785535579912903,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[2].hi": {
         "value": 0.0005904964841296485,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[2].excludes_zero": {
         "value": false,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[3].comparison": {
         "value": "RBF SVR minus MLP seed 3",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[3].seed": {
         "value": 3,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[3].diff": {
         "value": -0.0002441208855014365,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[3].lo": {
         "value": -0.001244971260527944,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[3].hi": {
         "value": 0.0007583245841276639,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[3].excludes_zero": {
         "value": false,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[4].comparison": {
         "value": "RBF SVR minus MLP seed 4",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[4].seed": {
         "value": 4,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[4].diff": {
         "value": -4.9643565953938484e-05,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[4].lo": {
         "value": -0.0008363928949263154,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[4].hi": {
         "value": 0.0007858268485005469,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "bootstrap[4].excludes_zero": {
         "value": false,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "prediction_summary.minimum": {
         "value": 0.4701615151207648,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "prediction_summary.maximum": {
         "value": 0.5391722265144347,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "prediction_summary.sd": {
         "value": 0.011359270609770761,
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       },
       "conclusion": {
-        "value": "Across 600 held-out rows, any model RMSE below the training-mean baseline: False; any model R-squared positive: False. SVR-versus-MLP paired intervals exclude zero for 0 of 5 seeds. The frozen models show no predictive skill beyond the training mean.",
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
-        "source_cell": 17
+        "value": "Across 600 held-out rows, any model RMSE below the training-mean baseline: False; any model R-squared positive: False. Final-test paired bootstrap 95% CIs exclude zero in RBF's favor for 0 of 5 seeds ([]) and in MLP's favor for 0 ([]). The frozen models show negligible signal beyond the training-mean baseline.",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
+        "source_cell": 19
       }
     },
     "selected_models": {
       "manifest_commit": {
         "value": "acc4d3d44b8304522fe406e7f6d2d542337ca0c3",
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "split_fingerprint": {
         "value": "ac599db668cc",
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "rbf_svr.kernel": {
         "value": "rbf",
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "rbf_svr.C": {
         "value": 0.31622776601683794,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "rbf_svr.epsilon": {
         "value": 0.0075,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "rbf_svr.gamma": {
         "value": 0.0001,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "linear_svr.kernel": {
         "value": "linear",
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "linear_svr.C": {
         "value": 0.1,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "linear_svr.epsilon": {
         "value": 0.1,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "mlp.lr": {
         "value": 0.0001,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "mlp.weight_decay": {
         "value": 0.0001,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "mlp.batch_size": {
         "value": 64,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "mlp.epochs": {
         "value": 458,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "mlp.hidden[0]": {
         "value": 64,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "mlp.hidden[1]": {
         "value": 64,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "mlp.hidden[2]": {
         "value": 32,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       },
       "mlp.dropout": {
         "value": 0.7,
         "split_label": "frozen settings",
-        "source_cell": 17
+        "source_cell": 19
       }
     }
   }

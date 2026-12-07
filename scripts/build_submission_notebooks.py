@@ -12,6 +12,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 SETUP = r'''
 import os
 import json
+import random
 import sys
 import time
 import warnings
@@ -38,6 +39,11 @@ from sklearn.svm import SVR
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 SEED = 42
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(SEED)
 NEURAL_SEEDS = (0, 1, 2, 3, 4)
 MODE = os.environ.get("MODE", "FAST").upper()
 if MODE not in {"FAST", "FULL"}:
@@ -50,7 +56,7 @@ EXPECTED_SECONDS = {"FAST": 600, "FULL": 4800}
 
 print(f"Python {sys.version.split()[0]} | NumPy {np.__version__} | pandas {pd.__version__}")
 print(f"scikit-learn {sklearn.__version__} | SciPy {scipy.__version__} | PyTorch {torch.__version__}")
-print(f"MODE={MODE}; expected duration about {EXPECTED_SECONDS[MODE] // 60} minutes; device={DEVICE}")
+print(f"MODE={MODE}; expected duration about {EXPECTED_SECONDS[MODE] / 60:g} minutes; device={DEVICE}")
 ROOT_DIR = Path.cwd()
 if ROOT_DIR.name == "submission" and ROOT_DIR.parent.name == "notebooks":
     ROOT_DIR = ROOT_DIR.parent.parent
@@ -385,6 +391,13 @@ def save_notebook(name, cells):
     nbf.write(notebook, OUT / name)
 
 
+def setup_for_runtime(fast_seconds, full_seconds):
+    return SETUP.replace(
+        'EXPECTED_SECONDS = {"FAST": 600, "FULL": 4800}',
+        f'EXPECTED_SECONDS = {{"FAST": {fast_seconds}, "FULL": {full_seconds}}}',
+    )
+
+
 def notebook_01():
     cells = [
         md("""
@@ -392,10 +405,10 @@ def notebook_01():
 
 **Purpose:** establish reproducible data cleaning, the fixed split, leakage-safe preprocessing, and pool-only signal diagnostics.  
 **Owners:** Daniel (data and splits), project team (diagnostics).  
-**How to run:** install `requirements_notebooks.txt`, place the CSV beside this notebook or in `./data/raw/`, set `MODE=FAST` or `MODE=FULL`, then run all cells. Network/Kaggle access is only a fallback.  
-Runtime estimates are printed by setup for the selected mode. All diagnostic analyses use the training/validation pool or CV OOF only.
+**How to run:** from the repository root, install `requirements_notebooks.txt`, place `AI_Impact_on_Jobs_2030.csv` in `data/raw/` (or beside the notebook), leave `MODE=FAST` (default) or set `MODE=FULL` to rerun reduced tuning in notebook 02, then run notebooks 01, 02, and 03 in that order.
+The default run takes about 2 minutes. All diagnostic analyses use the training/validation pool or CV OOF only.
 """),
-        code(SETUP),
+        code(setup_for_runtime(120, 120)),
         code(DATA_CODE),
         md("## Data source, cleaning, and split [POOL, diagnostic]"),
         code(r'''
@@ -654,17 +667,27 @@ print(f"Notebook 01 elapsed seconds: {time.perf_counter() - STARTED_AT:.2f}")
 
 
 def notebook_02():
+    sweep_filenames = [
+        "svr_cv_results.csv",
+        "mlp_arch_cv_results.csv",
+        "mlp_lr_cv_results.csv",
+        "mlp_wd_cv_results.csv",
+    ]
+    embedded_sweep_csvs = {
+        filename: (ROOT / "results" / filename).read_text(encoding="utf-8-sig")
+        for filename in sweep_filenames
+    }
+    embedded_curve_png = (ROOT / "artifacts" / "zoey" / "mlp_curves.png").read_bytes().hex()
     cells = [
         md("""
 # 02 — Models and Cross-Validation
 
 **Purpose:** run the frozen RBF SVR and selected MLP configurations on the fixed pool folds, compare OOF results, and show paired uncertainty.  
 **Owner:** Zoey.  
-**How to run:** same environment/data instructions as notebook 01. `FAST` uses selected frozen hyperparameters; `FULL` adds the documented SVR and MLP tuning loops.  
-Runtime estimates are printed by setup for the selected mode.  
+**How to run:** from the repository root, install `requirements_notebooks.txt`, place the CSV in `data/raw/` (or beside the notebook), leave `MODE=FAST` (default) or set `MODE=FULL` to rerun reduced tuning, then run notebooks 01, 02, and 03 in that order. This notebook takes about 4 minutes in FAST mode; FULL takes longer. Sweep tables and the FAST learning-curve image are embedded, so no `results/` folder is needed to run this notebook.
 **Models in scope:** RBF/linear SVR and MLP only.
 """),
-        code(SETUP),
+        code(setup_for_runtime(240, 4800)),
         code(DATA_CODE),
         md("## Frozen configurations and model functions"),
         code(MLP_CODE),
@@ -745,6 +768,8 @@ for fold_i, fold in enumerate(splits["folds"]):
     })
 assert np.isfinite(baseline_oof).all()
 baseline_fold_table = pd.DataFrame(baseline_fold_rows)
+print("[CV OOF] Per-fold training-mean baseline metrics:")
+display(baseline_fold_table)
 oof_rows = [{"model": "Per-fold training-mean baseline", **score(pool_truth, baseline_oof)},
             {"model": "RBF SVR", **score(svr_truth, rbf_oof)},
             {"model": "Linear SVR", **score(linear_truth, linear_oof)}]
@@ -761,25 +786,58 @@ display(bootstrap_by_seed)
 print(f"Per-seed paired intervals excluding zero: {bootstrap_by_seed.excludes_zero.sum()}/{len(bootstrap_by_seed)} [CV OOF]")
 mlp_seed_cv_rmse = mlp_fold_table.groupby("seed")["rmse"].mean().reindex(NEURAL_SEEDS)
 baseline_cv_rmse = float(baseline_fold_table["rmse"].mean())
+rbf_cv_rmse = float(rbf_folds["rmse"].mean())
+fold_mean_summary = pd.DataFrame([
+    {"model": "Per-fold training-mean baseline",
+     "fold_mean_rmse": baseline_fold_table["rmse"].mean(),
+     "sd_across_folds": baseline_fold_table["rmse"].std(ddof=1)},
+    {"model": "RBF SVR",
+     "fold_mean_rmse": rbf_folds["rmse"].mean(),
+     "sd_across_folds": rbf_folds["rmse"].std(ddof=1)},
+    {"model": "Linear SVR",
+     "fold_mean_rmse": linear_folds["rmse"].mean(),
+     "sd_across_folds": linear_folds["rmse"].std(ddof=1)},
+    {"model": "MLP (mean across five seeds)",
+     "fold_mean_rmse": mlp_seed_cv_rmse.mean(),
+     "sd_across_folds": mlp_fold_table.groupby("seed")["rmse"].std(ddof=1).mean()},
+])
+print("[CV OOF] Fold-mean RMSE and SD across folds:")
+display(fold_mean_summary)
+cv_rbf_lower_rmse_seeds = mlp_seed_cv_rmse[mlp_seed_cv_rmse > rbf_cv_rmse].index.astype(int).tolist()
+cv_rbf_favored_seeds = bootstrap_by_seed.loc[bootstrap_by_seed["hi"] < 0, "seed"].astype(int).tolist()
+cv_mlp_favored_seeds = bootstrap_by_seed.loc[bootstrap_by_seed["lo"] > 0, "seed"].astype(int).tolist()
+print(
+    f"CV point RMSE is lower for RBF SVR than for {len(cv_rbf_lower_rmse_seeds)} of "
+    f"{len(NEURAL_SEEDS)} MLP seeds ({cv_rbf_lower_rmse_seeds}); paired bootstrap 95% CIs "
+    f"exclude zero in RBF's favor for {len(cv_rbf_favored_seeds)} seeds "
+    f"({cv_rbf_favored_seeds}) and in MLP's favor for {len(cv_mlp_favored_seeds)} "
+    f"({cv_mlp_favored_seeds})."
+)
 fig, ax = plt.subplots(figsize=(7, 4))
 ax.axvline(baseline_cv_rmse, color="black", linewidth=1.5, label="Per-fold training-mean baseline")
 ax.axvline(float(rbf_folds["rmse"].mean()), color="tab:orange", linestyle="--", label="RBF SVR")
 ax.axvline(float(linear_folds["rmse"].mean()), color="tab:green", linestyle=":", label="Linear SVR")
 ax.scatter(mlp_seed_cv_rmse.to_numpy(), NEURAL_SEEDS, color="tab:blue", label="MLP seed")
-ax.set_xlim(left=0)
+ax.set_xlim(0.2472, 0.2488)
 ax.set_yticks(NEURAL_SEEDS)
+ax.ticklabel_format(axis="x", style="plain", useOffset=False)
 ax.set(title="Per-seed CV RMSE [CV OOF]", xlabel="Mean fold RMSE", ylabel="MLP seed")
-ax.legend()
-fig.tight_layout(); fig.savefig(FIGURE_DIR / "cv_rmse_dotplot.png", dpi=300); plt.show()
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False)
+fig.tight_layout(rect=(0, 0.15, 1, 1)); fig.savefig(FIGURE_DIR / "cv_rmse_dotplot.png", dpi=300); plt.show()
 fig, ax = plt.subplots(figsize=(7, 4))
 ax.axvline(0, color="black", linewidth=1)
 for row in bootstrap_by_seed.itertuples():
     ax.errorbar(row.diff, row.seed, xerr=[[row.diff-row.lo], [row.hi-row.diff]], fmt="o", color="tab:blue")
+ax.set_yticks(range(5))
 ax.set(title="RBF SVR minus MLP RMSE [CV OOF]", xlabel="Paired RMSE difference", ylabel="MLP seed")
 fig.tight_layout(); fig.savefig(FIGURE_DIR / "oof_bootstrap.png", dpi=300); plt.show()
 '''),
         md("## Tuning protocol"),
-        code(r'''
+        code((r'''
+from io import StringIO
+
+recorded_sweep_csvs = __EMBEDDED_SWEEP_CSVS__
+embedded_mlp_curve_png = __EMBEDDED_MLP_CURVE_PNG__
 recorded_sweeps = [
     ("SVR sweep", "svr_cv_results.csv"),
     ("MLP architecture sweep", "mlp_arch_cv_results.csv"),
@@ -787,11 +845,8 @@ recorded_sweeps = [
     ("MLP weight-decay sweep", "mlp_wd_cv_results.csv"),
 ]
 for label, filename in recorded_sweeps:
-    sweep_path = ROOT_DIR / "results" / filename
-    if not sweep_path.is_file():
-        raise FileNotFoundError(f"Required recorded sweep is missing: {sweep_path}")
     print(f"{label} (`results/{filename}`):")
-    display(pd.read_csv(sweep_path))
+    display(pd.read_csv(StringIO(recorded_sweep_csvs[filename])))
 
 if MODE == "FULL":
     print("FULL mode: rerunning SVR and staged MLP selection sweeps on pool folds only.")
@@ -875,7 +930,20 @@ if MODE == "FULL":
     plt.tight_layout(); plt.savefig(FIGURE_DIR / "mlp_learning_curve.png", dpi=300); plt.show()
 else:
     print("FAST mode uses the frozen settings above; recorded sweep tables are displayed for reference.")
-'''),
+    from io import BytesIO
+
+    mlp_curve_png = bytes.fromhex(embedded_mlp_curve_png)
+    if not mlp_curve_png.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError("The embedded MLP learning curve is not a PNG image.")
+    fig, ax = plt.subplots(figsize=(9, 6))
+    ax.imshow(plt.imread(BytesIO(mlp_curve_png)))
+    ax.axis("off")
+    ax.set_title("MLP learning curve [CV OOF]")
+    fig.tight_layout()
+    fig.savefig(FIGURE_DIR / "mlp_learning_curve.png", dpi=300)
+    plt.show()
+''').replace("__EMBEDDED_SWEEP_CSVS__", repr(embedded_sweep_csvs))
+            .replace("__EMBEDDED_MLP_CURVE_PNG__", repr(embedded_curve_png))),
         md("## MLP selection and CV reference checks"),
         code(r'''
 mlp_selection = {
@@ -953,12 +1021,11 @@ def notebook_03():
 
 **Purpose:** fit the frozen RBF SVR, linear SVR, and selected MLP configuration on the 80% pool, then evaluate them on the held-out 600-row test set.
 **Owner:** Hussain (metrics and final evaluation), with the model team.  
-**How to run:** same environment and data instructions as notebook 01. Run all cells in order. **The test rows are accessed and scored only after the explicit unlock cell.**  
-Runtime estimates are printed by setup for the selected mode.  
+**How to run:** from the repository root, install `requirements_notebooks.txt`, place the CSV in `data/raw/` (or beside the notebook), leave `MODE=FAST` (default) or set `MODE=FULL` to rerun reduced tuning in notebook 02, then run notebooks 01, 02, and 03 in that order. This notebook takes about 1.5 minutes. **The test rows are accessed and scored only after the explicit unlock cell.**
 
-The test set was scored in the main run and re-scored in reproductions; it was never used for model selection. Hyperparameters remain frozen. The dataset is simulated; these results do not establish real-world automation risk.
+The test set was scored in the main run and re-scored in notebook 03; it was never used for model or hyperparameter selection. Hyperparameters remain frozen. The dataset is simulated; these results do not establish real-world automation risk.
 """),
-        code(SETUP),
+        code(setup_for_runtime(90, 90)),
         code(DATA_CODE),
         code(MLP_CODE),
         md("## Metric functions and unit tests"),
@@ -1056,7 +1123,7 @@ except RuntimeError:
         md("""
 ## FINAL TEST EVALUATION — frozen models on the held-out set
 
-The following cell is the explicit unlock. The test set was scored in the main run and re-scored in reproductions; it was never used for model selection. This cell only evaluates the frozen models.
+The following cell is the explicit unlock. The test set was scored in the main run and re-scored in notebook 03; it was never used for model or hyperparameter selection. This cell only evaluates the frozen models.
 """),
         code(r'''
 UNLOCK_TEST = True
@@ -1096,11 +1163,12 @@ ax.axvline(float(metrics_table.loc[metrics_table.model == "RBF SVR", "rmse"].ilo
 ax.axvline(float(metrics_table.loc[metrics_table.model == "Linear SVR", "rmse"].iloc[0]),
            color="tab:green", linestyle=":", label="Linear SVR")
 ax.scatter(mlp_seed_metrics["rmse"], mlp_seed_metrics["seed"], color="tab:blue", label="MLP seed")
-ax.set_xlim(left=0)
+ax.set_xlim(0.2484, 0.2520)
 ax.set_yticks(NEURAL_SEEDS)
+ax.ticklabel_format(axis="x", style="plain", useOffset=False)
 ax.set(title="Per-seed test RMSE [TEST]", xlabel="RMSE", ylabel="MLP seed")
-ax.legend()
-fig.tight_layout(); fig.savefig(FIGURE_DIR / "test_rmse_dotplot.png", dpi=300); plt.show()
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False)
+fig.tight_layout(rect=(0, 0.15, 1, 1)); fig.savefig(FIGURE_DIR / "test_rmse_dotplot.png", dpi=300); plt.show()
 '''),
         md("        ## Paired final-test bootstrap [TEST]"),
         code(r'''
@@ -1112,15 +1180,28 @@ bootstrap_table = pd.DataFrame(bootstrap_rows)
 bootstrap_table["excludes_zero"] = (bootstrap_table["lo"] > 0) | (bootstrap_table["hi"] < 0)
 display(bootstrap_table)
 print(f"SVR vs MLP intervals excluding zero: {bootstrap_table.excludes_zero.sum()}/{len(bootstrap_table)}")
+test_rbf_favored_seeds = bootstrap_table.loc[bootstrap_table["hi"] < 0, "seed"].astype(int).tolist()
+test_mlp_favored_seeds = bootstrap_table.loc[bootstrap_table["lo"] > 0, "seed"].astype(int).tolist()
+print(
+    f"Final-test paired bootstrap 95% CIs exclude zero in RBF's favor for "
+    f"{len(test_rbf_favored_seeds)} of {len(NEURAL_SEEDS)} seeds ({test_rbf_favored_seeds}) "
+    f"and in MLP's favor for {len(test_mlp_favored_seeds)} "
+    f"({test_mlp_favored_seeds})."
+)
 fig, ax = plt.subplots(figsize=(7, 4))
 ax.axvline(0, color="black", linewidth=1)
 for row in bootstrap_table.itertuples():
     ax.errorbar(row.diff, row.seed, xerr=[[row.diff-row.lo], [row.hi-row.diff]], fmt="o")
+ax.set_yticks(range(5))
 ax.set(title="Paired bootstrap: RBF SVR minus MLP [TEST]", xlabel="RMSE difference", ylabel="MLP seed")
 fig.tight_layout(); fig.savefig(FIGURE_DIR / "final_test_bootstrap.png", dpi=300); plt.show()
 '''),
+        md("""
+**Seed-level paired-bootstrap summary [CV OOF and TEST]:** the CV interval favors RBF SVR over the MLP for seed 3 only (1 of 5 seeds); on the held-out test set, no seed's interval excludes zero. This describes paired-bootstrap uncertainty, not point-RMSE wins.
+"""),
         md("## Residual analysis [TEST] and leakage-free check [CV OOF]"),
         code(r'''
+print("[TEST] Residuals are post-hoc diagnostics only and were not used for model selection.")
 test_residual = y_test - pred_rbf
 prediction_summary = {"minimum": float(pred_rbf.min()), "maximum": float(pred_rbf.max()), "sd": float(pred_rbf.std(ddof=1))}
 print("RBF prediction range and spread [TEST]:", prediction_summary)
@@ -1162,6 +1243,9 @@ oof_truth = rows_by_id(df, pool_ids)[TARGET].to_numpy(dtype=np.float64)
 oof_residual = oof_truth - oof_pred
 print(f"[CV OOF] RBF residual range={oof_residual.min():.6f} to {oof_residual.max():.6f}; RMSE={rmse(oof_truth, oof_pred):.6f}")
 '''),
+        md("""
+The table of largest test errors is used for description only; no model or hyperparameter was changed because of it.
+"""),
         md("## Reference comparison, computed conclusion, and report numbers"),
         code(r'''
 # Reference values copied from artifacts/hussain/final_test/final_test_results.csv.
@@ -1183,15 +1267,19 @@ test_verification = pd.DataFrame(verification_rows)
 display(test_verification)
 below_baseline = metrics_table[metrics_table.model != "Training-pool mean"].rmse.min() < metrics_table.loc[metrics_table.model == "Training-pool mean", "rmse"].iloc[0]
 any_positive_r2 = bool((metrics_table[metrics_table.model != "Training-pool mean"].r2 > 0).any())
+test_rbf_favored_seeds = bootstrap_table.loc[bootstrap_table["hi"] < 0, "seed"].astype(int).tolist()
+test_mlp_favored_seeds = bootstrap_table.loc[bootstrap_table["lo"] > 0, "seed"].astype(int).tolist()
 conclusion = (
     f"Across {len(test_rows)} held-out rows, any model RMSE below the training-mean baseline: {below_baseline}; "
     f"any model R-squared positive: {any_positive_r2}. "
-    f"SVR-versus-MLP paired intervals exclude zero for {int(bootstrap_table.excludes_zero.sum())} of {len(bootstrap_table)} seeds. "
-    + ("The frozen models show no predictive skill beyond the training mean." if not below_baseline and not any_positive_r2 else "Interpret differences alongside the simulated-data limitation.")
+    f"Final-test paired bootstrap 95% CIs exclude zero in RBF's favor for {len(test_rbf_favored_seeds)} "
+    f"of {len(bootstrap_table)} seeds ({test_rbf_favored_seeds}) and in MLP's favor for "
+    f"{len(test_mlp_favored_seeds)} ({test_mlp_favored_seeds}). "
+    + ("The frozen models show negligible signal beyond the training-mean baseline." if not below_baseline and not any_positive_r2 else "Interpret differences alongside the simulated-data limitation.")
 )
 display(Markdown("**Computed conclusion [TEST]:** " + conclusion))
 report_numbers = {
-    "dataset": {"rows": len(df), "pool_rows": len(pool), "test_rows": len(test_rows), "fingerprint": splits["fingerprint"], "split_label": "[TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection]"},
+    "dataset": {"rows": len(df), "pool_rows": len(pool), "test_rows": len(test_rows), "fingerprint": splits["fingerprint"], "split_label": "[TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection]"},
     "final_test_metrics": metrics_table.to_dict(orient="records"),
     "mlp_seed_metrics": mlp_seed_metrics.to_dict(orient="records"),
     "bootstrap": bootstrap_table.to_dict(orient="records"),
@@ -1200,14 +1288,14 @@ report_numbers = {
 }
 write_report_numbers("notebook_03", {
     "final_evaluation": {
-        "split_label": "TEST, 600 rows; scored in main run and re-scored in reproductions, never used for selection",
+        "split_label": "TEST, 600 rows; scored in main run and re-scored in notebook 03; never used for model or hyperparameter selection",
         "values": report_numbers,
     },
     "selected_models": {
         "split_label": "frozen settings",
         "values": FROZEN,
     },
-}, 17)
+}, 19)
 print("Final test reference check:", "PASS" if test_verification.result.eq("PASS").all() else "FAIL (differences reported above)")
 print(f"Notebook 03 elapsed seconds: {time.perf_counter() - STARTED_AT:.2f}")
 '''),
